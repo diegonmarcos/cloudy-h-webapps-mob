@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cloudy-all-mcp - Cloud service</title>
-<meta name="description" content="Fleet MCP router: list_servers, list_tools(server), call(server, tool, args)">
+<meta name="description" content="Fleet MCP router (#2110): the ONE server agents load. tools/list = search_tools, describe_tool, call_tool, list_servers over a generated catalogue (src/catalogue, TOOLS.md); the old list_tools/call stay callable; GET /probe = deployed healt">
 <style>
 :root{--bg:#0b0f17;--fg:#e6e9ef;--mut:#9aa4b2;--card:#141a26;--bd:#243049;--ac:#4cc2ff}
 @media (prefers-color-scheme:light){:root{--bg:#f6f8fb;--fg:#162033;--mut:#5a6579;--card:#fff;--bd:#d6dde9;--ac:#0a6fb8}}
@@ -21,7 +21,7 @@ h1{font-size:2rem;margin:.2em 0}h2{font-size:1.2rem;margin:1.8em 0 .6em;border-b
 <main>
 <nav class="crumbs"><a href="/cloud-webapps/">Cloud apps</a> / cloudy-all-mcp</nav>
 <h1>cloudy-all-mcp</h1>
-<p class="lead">Fleet MCP router: list_servers, list_tools(server), call(server, tool, args)</p>
+<p class="lead">Fleet MCP router (#2110): the ONE server agents load. tools/list = search_tools, describe_tool, call_tool, list_servers over a generated catalogue (src/catalogue, TOOLS.md); the old list_tools/call stay callable; GET /probe = deployed healt</p>
 <p>You reached this page because the service answered 401 or 403 for this browser. Here is how to get in.</p>
 <h2>Join the mesh</h2><div class="card"><p>Private name on the mesh: <code>cloudy-all-mcp.mesh.diegonmarcos.com</code>. Join the WireGuard mesh (or enrol the device in Cloudflare WARP) and the name resolves; off the mesh it answers 403. How to join: <a href="/cloud-webapps/c3-security-network/">Security &amp; Network</a>.</p></div>
 <h2>API access (bearer)</h2><div class="card"><p>Clients authenticate with <code>Authorization: Bearer &lt;token&gt;</code>; tokens are issued after an owner sign-in through the auth portal. Non-browser clients keep the plain 401/403 status and are never redirected here. Details: <a href="/cloud-webapps/c3-mcp-apis/">MCP &amp; APIs</a>.</p></div>
