@@ -12,6 +12,26 @@
     {
       "id": "configs-ui",
       "reason": "Cloud > App Setup row: Quick Actions and UI merged into one Launcher tile (#1929/#1943)"
+    },
+    {
+      "id": "myhealth",
+      "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
+    },
+    {
+      "id": "myexperiences",
+      "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
+    },
+    {
+      "id": "myroadmap",
+      "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
+    },
+    {
+      "id": "myduties",
+      "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
+    },
+    {
+      "id": "myllc",
+      "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
     }
   ],
   "tiles_moved": [
