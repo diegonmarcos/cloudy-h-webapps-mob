@@ -148,6 +148,17 @@
   --fleet-bottom-cell: 56px;
   --fleet-bottom-collapsed-cell: 44px;
   --fleet-bottom-collapsed-height: 52px;
+  --fleet-bottom-dot: 5px;
+  --fleet-bottom-dot-bottom: 3px;
+  --fleet-bottom-dot-gap: 5px;
+  --fleet-bottom-dot-on-scale: 1.15;
+  --fleet-bottom-expanded-name: 11px;
+  --fleet-bottom-expanded-name-room: 16px;
+  --fleet-bottom-expanded-pad: 8px;
+  --fleet-bottom-handle-height: 4px;
+  --fleet-bottom-handle-room: 10px;
+  --fleet-bottom-handle-touch-width: 64px;
+  --fleet-bottom-handle-width: 32px;
   --fleet-bottom-height: 64px;
   --fleet-bottom-icon: 24px;
   --fleet-bottom-inner-pad: 8px;
@@ -156,6 +167,7 @@
   --fleet-bottom-label-min: 9px;
   --fleet-bottom-lift: 6px;
   --fleet-bottom-max-width: 440px;
+  --fleet-bottom-pager-room: 8px;
   --fleet-bottom-radius: 32px;
   --fleet-bottom-side-gutter: 16px;
   --fleet-searchhtml-accent-dark: #0a84ff;

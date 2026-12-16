@@ -230,7 +230,8 @@
           "ssh",
           "data"
         ],
-        "groups_from": "network_table"
+        "groups_from": "network_table",
+        "board": "boards/network"
       },
       {
         "id": "right_system",
@@ -243,6 +244,7 @@
           "cpu",
           "fps"
         ],
+        "board": "boards/device",
         "groups": [
           {
             "id": "m1_profile_scan",
@@ -607,6 +609,7 @@
         "opened_by": [
           "battery"
         ],
+        "board": "boards/battery",
         "groups": [
           {
             "id": "since_charge_usage",
@@ -960,6 +963,7 @@
     ]
   },
   "tasksPopup": {
+    "board": "boards/tasks",
     "label": "Tasks",
     "default_view": "calendar",
     "views": [

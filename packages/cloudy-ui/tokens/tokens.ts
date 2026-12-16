@@ -216,6 +216,17 @@ export const tokens = {
       "CELL": 56,
       "COLLAPSED_CELL": 44,
       "COLLAPSED_HEIGHT": 52,
+      "DOT": 5,
+      "DOT_BOTTOM": 3,
+      "DOT_GAP": 5,
+      "DOT_ON_SCALE": 1.15,
+      "EXPANDED_NAME": 11,
+      "EXPANDED_NAME_ROOM": 16,
+      "EXPANDED_PAD": 8,
+      "HANDLE_HEIGHT": 4,
+      "HANDLE_ROOM": 10,
+      "HANDLE_TOUCH_WIDTH": 64,
+      "HANDLE_WIDTH": 32,
       "HEIGHT": 64,
       "ICON": 24,
       "INNER_PAD": 8,
@@ -224,6 +235,7 @@ export const tokens = {
       "LABEL_MIN": 9,
       "LIFT": 6,
       "MAX_WIDTH": 440,
+      "PAGER_ROOM": 8,
       "RADIUS": 32,
       "SIDE_GUTTER": 16
     },
@@ -579,4 +591,4 @@ export type Tokens = typeof tokens;
 export const THEME_IDS = ["cloud","cloud_minimalist_black"] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 export const PALETTE_ROLES = ["window","surface","surface_selected","text_primary","text_secondary","accent","hairline","tile_ink"] as const;
-export const TOKEN_COUNT = 415;
+export const TOKEN_COUNT = 427;

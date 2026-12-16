@@ -55,7 +55,7 @@
         },
         {
           "id": "element",
-          "label": "Messenger",
+          "label": "Messagr",
           "icon": "ic_p_chat_matrix",
           "target": "extapp:cloud-matrix"
         },
@@ -156,55 +156,50 @@
       "tiles": [
         {
           "id": "me",
-          "label": "Lnktree",
+          "label": "Me - Lnktree",
           "icon": "ic_tree",
-          "target": "extapp:cloud-me"
-        },
-        {
-          "id": "me-sep-1",
-          "label": "|",
-          "separator": true
-        },
-        {
-          "id": "myhealth",
-          "label": "Me-Pers",
-          "icon": "ic_heart",
-          "target": "extapp:cloud-me#page:pers/pers-profiles"
-        },
-        {
-          "id": "myexperiences",
-          "label": "Me-Prof",
-          "icon": "ic_file_stack",
-          "target": "extapp:cloud-me#page:prof/prof-web"
-        },
-        {
-          "id": "myroadmap",
-          "label": "Me-Prj",
-          "icon": "ic_vcard",
-          "target": "extapp:cloud-me#page:proj/pj-home"
-        },
-        {
-          "id": "me-sep-2",
-          "label": "|",
-          "separator": true
-        },
-        {
-          "id": "myduties",
-          "label": "Me-Invent.",
-          "icon": "ic_check_all",
-          "target": "extapp:cloud-me#page:tasks/backlogs"
+          "target": "extapp:cloud-me#page:lnktree/lt-lnktree-site",
+          "aliases": [
+            "myhealth",
+            "myexperiences",
+            "myroadmap"
+          ]
         },
         {
           "id": "myburo",
-          "label": "Me-Buro",
+          "label": "Me - Buro",
           "icon": "ic_p_folder",
-          "target": "extapp:cloud-me#page:buro/ids"
+          "target": "extapp:cloud-me#page:buro/accounts",
+          "aliases": [
+            "myllc"
+          ]
         },
         {
-          "id": "myllc",
-          "label": "Me-LLC",
-          "icon": "ic_p_llc",
-          "target": "extapp:cloud-me#page:llc/employed"
+          "id": "myvault",
+          "label": "Me - Vault",
+          "icon": "ic_p_vault_pw",
+          "target": "extapp:cloud-me#page:secrets/logins"
+        },
+        {
+          "id": "mydata",
+          "label": "Me - Data",
+          "icon": "ic_p_vault_db",
+          "target": "extapp:cloud-me#page:text/data-browser"
+        },
+        {
+          "id": "myconfigs",
+          "label": "Me - Configs",
+          "icon": "ic_settings",
+          "target": "extapp:cloud-me#page:declarative/repos"
+        },
+        {
+          "id": "myprofile",
+          "label": "Me - Profile",
+          "icon": "ic_account_circle",
+          "target": "extapp:cloud-me#page:me-profile/connect",
+          "aliases": [
+            "myconnect"
+          ]
         }
       ]
     },

@@ -2115,6 +2115,109 @@
       }
     },
     "cloud-tasks": {
+      "clock_modes_doc": "#1987 the Clock pages Cloud Calc no longer shows (owner-named removals there), declared HERE with the numbers Calc declared (snooze choices, timer and wheel presets, interval presets, sleep choices, Pomodoro lengths). Cloud Tasks shows every Clock page (libs:clock-tools FullClock, ClockSubpages.IDS); NavDeclTest holds ClockConfig.parse(these) equal to ClockConfig.DEFAULT, the numbers the lib hands this app.",
+      "clock_modes": [
+        {
+          "id": "alarms",
+          "label": "Alarms",
+          "kind": "alarms",
+          "clock": {
+            "snooze_choices": [
+              5,
+              10,
+              15,
+              20,
+              30
+            ],
+            "snooze_default": 10,
+            "ring_minutes": 10,
+            "vibrate_default": true
+          }
+        },
+        {
+          "id": "timers",
+          "label": "Timers",
+          "kind": "timers",
+          "clock": {
+            "presets": [
+              60,
+              180,
+              300,
+              600,
+              900,
+              1800,
+              3600
+            ],
+            "wheel_presets": [
+              600,
+              900,
+              1800
+            ]
+          }
+        },
+        {
+          "id": "stopwatch",
+          "label": "Stopwatch",
+          "kind": "stopwatch",
+          "clock": {}
+        },
+        {
+          "id": "interval",
+          "label": "Interval",
+          "kind": "interval",
+          "clock": {
+            "presets": [
+              {
+                "label": "Pomodoro",
+                "work": 1500,
+                "rest": 300,
+                "long_rest": 900,
+                "long_every": 4,
+                "rounds": 4
+              },
+              {
+                "label": "HIIT 30/30",
+                "work": 30,
+                "rest": 30,
+                "rounds": 10
+              },
+              {
+                "label": "Tabata",
+                "work": 20,
+                "rest": 10,
+                "rounds": 8
+              }
+            ]
+          }
+        },
+        {
+          "id": "bedtime",
+          "label": "Bedtime",
+          "kind": "bedtime",
+          "clock": {
+            "sleep_choices": [
+              15,
+              30,
+              45,
+              60,
+              90
+            ],
+            "bedtime_default": "23:00"
+          }
+        },
+        {
+          "id": "pomodoro",
+          "label": "Pomodoro",
+          "kind": "pomodoro",
+          "clock": {
+            "work": 25,
+            "short_break": 5,
+            "long_break": 15,
+            "long_every": 4,
+            "auto_advance": true
+          }
+        }
+      ],
       "calendar_views": [
         {
           "id": "month",
@@ -2143,15 +2246,13 @@
       "nav_mapping": {
         "inboxes/notes": "inboxes/notes",
         "inboxes/synced": "inboxes/synced",
-        "backlogs/backlogs": "backlogs/backlogs",
+        "backlogs/backlogs": "tasks/backlog",
         "tasks/calendar": "tasks/calendar",
         "tasks/list": "tasks/list",
         "tasks/gantt": "tasks/gantt",
         "tasks/kanban": "tasks/kanban",
         "tasks/mindmap": "tasks/mindmap",
-        "tasks/clock": "clock/clock",
-        "library/library": "home/library",
-        "projects/projects": "home/projects",
+        "tasks/clock": "clock/world",
         "settings/general": "settings/general",
         "settings/perms": "settings/perms",
         "settings/about": "settings/about",
@@ -2160,14 +2261,50 @@
         "settings/inbox": "settings/inbox",
         "settings/feeds": "settings/feeds"
       },
+      "nav_removed": {
+        "projects/projects": "#1974 owner-named removal of Home > Projects",
+        "library/library": "#1974 owner-named removal of Home > Library (content re-homed under Files > Assets > Library)"
+      },
       "route_aliases": {
         "library": [
+          "files",
+          "assets"
+        ],
+        "library/library": [
+          "files",
+          "assets"
+        ],
+        "home/library": [
+          "files",
+          "assets"
+        ],
+        "home/projects": [
           "home",
-          "library"
+          "overview"
+        ],
+        "projects": [
+          "home",
+          "overview"
+        ],
+        "backlogs": [
+          "tasks",
+          "backlog"
+        ],
+        "backlogs/backlogs": [
+          "tasks",
+          "backlog"
         ],
         "tasks/clock": [
           "clock",
-          "clock"
+          "world"
+        ],
+        "clock/clock": [
+          "clock",
+          "world"
+        ],
+        "clock/worldclock": [
+          "clock",
+          "world"
         ]
       },
       "configs_ui": [
@@ -2181,6 +2318,16 @@
       ]
     },
     "cloud-wiki": {
+      "home": {
+        "start_page": "home",
+        "view_modes": [
+          "planet",
+          "list",
+          "table",
+          "graph"
+        ],
+        "default_view": "planet"
+      },
       "configs_ui": [
         "nav_ui"
       ]
@@ -2357,6 +2504,114 @@
       "me_app_package": "com.diegonmarcos.cloudme"
     },
     "cloud-me": {
+      "account": {
+        "device_aliases": {
+          "galaxy": "galaxy-s21"
+        },
+        "forges": [
+          {
+            "id": "github",
+            "api": "https://api.github.com",
+            "repo": "diegonmarcos/cloud-me-pvt-vault",
+            "auth": "bearer",
+            "ways": [
+              "gh_auth_login",
+              "github_pat",
+              "github_ssh"
+            ]
+          },
+          {
+            "id": "gitea",
+            "api": "https://git.diegonmarcos.com/api/v1",
+            "repo": null,
+            "auth": "token",
+            "ways": [
+              "gitea_token",
+              "authelia_web"
+            ]
+          }
+        ],
+        "vault": {
+          "branch": "main",
+          "devices_dir": "Shared/configs/devices",
+          "secrets_file": "Shared/configs/profile-secrets.json",
+          "sources": [
+            {
+              "kind": "git_clone",
+              "label": "Git clone (forge)",
+              "repo_dir": "cloud-me-pvt-vault",
+              "hint": "reads the vault repo through the primary forge with the token filed under Sign-in (the contents API, or a shallow SSH clone)"
+            },
+            {
+              "kind": "drive_mount",
+              "label": "Mounted drive folder",
+              "repo_dir": "cloud-me-pvt-vault",
+              "hint": "pick the folder that holds the repos (a Cloud Drive folder, or an external drive mounted through Cloud Drive), or the vault repo folder itself"
+            }
+          ]
+        },
+        "runbook": {
+          "steps": [
+            "connected",
+            "profile",
+            "shell",
+            "store",
+            "apps",
+            "configs",
+            "perms",
+            "verified"
+          ]
+        },
+        "connect": {
+          "file": {
+            "kind": "vault_file",
+            "label": "Import file"
+          }
+        },
+        "perms": {
+          "shell_verbs": {
+            "runtime": "pm grant {pkg} {perm}",
+            "appop": "appops set {pkg} {op} allow",
+            "listener": "cmd notification allow_listener {component}",
+            "role": "cmd role add-role-holder {role} {pkg}",
+            "battery": "dumpsys deviceidle whitelist +{pkg}",
+            "verifier": "PackageVerifier"
+          },
+          "readback": {
+            "appop": "appops get {pkg} {op}",
+            "role": "cmd role get-role-holders {role}",
+            "listener": "settings get secure enabled_notification_listeners"
+          },
+          "appops": {
+            "SYSTEM_ALERT_WINDOW": {
+              "opstr": "android:system_alert_window",
+              "permission": "android.permission.SYSTEM_ALERT_WINDOW"
+            },
+            "GET_USAGE_STATS": {
+              "opstr": "android:get_usage_stats",
+              "permission": "android.permission.PACKAGE_USAGE_STATS"
+            },
+            "REQUEST_INSTALL_PACKAGES": {
+              "opstr": "android:request_install_packages",
+              "permission": "android.permission.REQUEST_INSTALL_PACKAGES"
+            },
+            "ACTIVATE_VPN": {
+              "opstr": "android:activate_vpn",
+              "permission": "android.permission.BIND_VPN_SERVICE"
+            }
+          },
+          "roles": {
+            "dialer": "android.app.role.DIALER",
+            "sms": "android.app.role.SMS",
+            "browser": "android.app.role.BROWSER",
+            "home": "android.app.role.HOME"
+          },
+          "needs_user": {
+            "device_admin": "android.settings.SECURITY_SETTINGS",
+            "accessibility": "android.settings.ACCESSIBILITY_SETTINGS"
+          }
+        }
+      },
       "profile_default": {
         "name": "Diego Coelho Marcos",
         "email": "me@diegonmarcos.com",
@@ -2410,16 +2665,156 @@
         },
         {
           "id": "cloud-account",
-          "package": "com.diegonmarcos.cloudaccount"
+          "package": "com.diegonmarcos.cloudaccount",
+          "hint_extras": [
+            "section",
+            "page"
+          ]
+        },
+        {
+          "id": "cloud-browser",
+          "package": "com.diegonmarcos.cloudbrowser",
+          "label": "cloud-browser"
+        },
+        {
+          "id": "cloud-mail",
+          "package": "com.diegonmarcos.comms.mail",
+          "label": "cloud-mail"
+        },
+        {
+          "id": "cloud-notes",
+          "package": "com.diegonmarcos.cloudnotes",
+          "label": "cloud-notes"
+        },
+        {
+          "id": "cloud-gallery",
+          "package": "com.diegonmarcos.mediacenter",
+          "label": "cloud-gallery"
+        },
+        {
+          "id": "cloud-drive",
+          "package": "com.diegonmarcos.clouddrive",
+          "label": "cloud-drive"
+        },
+        {
+          "id": "cloud-store",
+          "package": "com.diegonmarcos.cloudstore",
+          "label": "cloud-store"
+        },
+        {
+          "id": "cloud-vault",
+          "package": "com.diegonmarcos.cloudvault",
+          "label": "cloud-vault"
+        },
+        {
+          "id": "cloud-c3-webserver",
+          "package": "com.diegonmarcos.cloudwebserver",
+          "label": "cloud-c3-webserver"
         }
       ],
+      "external_links": {
+        "app_hosts": [
+          "wa.me",
+          "api.whatsapp.com",
+          "chat.whatsapp.com",
+          "t.me",
+          "telegram.me",
+          "ig.me",
+          "m.me",
+          "signal.me"
+        ]
+      },
+      "bottom_nav_paging": {
+        "pages": [
+          [
+            "prof",
+            "lnktree",
+            "pers"
+          ],
+          [
+            "inventory",
+            "buro",
+            "llc"
+          ],
+          [
+            "id",
+            "secrets",
+            "money"
+          ],
+          [
+            "text",
+            "media",
+            "bin"
+          ],
+          [
+            "declarative"
+          ],
+          [
+            "me-profile"
+          ]
+        ],
+        "names": [
+          "Lnktree",
+          "Buro",
+          "Vault",
+          "Data",
+          "Configs",
+          "Profile"
+        ]
+      },
+      "published_datasets": {
+        "group": "trackers",
+        "authority": "com.diegonmarcos.cloudme.fleet",
+        "method": "fleet.ipc.v1",
+        "gateway": "/app/cloud-me/api/trackers/<op>",
+        "datasets": [
+          {
+            "id": "nav",
+            "title": "Nav",
+            "page": "pers/trk-nav",
+            "asset": "trackers/nav.json"
+          },
+          {
+            "id": "health",
+            "title": "Health",
+            "page": "pers/trk-health",
+            "asset": "health_tracked.json"
+          },
+          {
+            "id": "money",
+            "title": "Money",
+            "page": "pers/trk-money",
+            "asset": "trackers/money-mock.json",
+            "mock": true
+          },
+          {
+            "id": "media",
+            "title": "Media",
+            "page": "pers/trk-media",
+            "asset": "trackers/media.json"
+          }
+        ]
+      },
       "renamed": {
         "sections": {
           "health": "pers",
           "experiences": "prof",
-          "socials": "proj"
+          "socials": "lnktree",
+          "proj": "lnktree"
         },
         "pages": {
+          "lnktree/lt-professional": "prof/prof-linkedin",
+          "lnktree/lt-leafy": "prof/leafy",
+          "lnktree/lt-nexus": "prof/nexus",
+          "lnktree/lt-stark": "prof/stark",
+          "lnktree/lt-personal": "pers/ig0",
+          "lnktree/lt-social": "pers/social",
+          "lnktree/lt-health": "pers/health-profile",
+          "lnktree/lt-dd": "id/due-diligence",
+          "lnktree/lt-astro": "pers/astro",
+          "lnktree/lt-vcard-professional": "prof/contact-vcard-professional",
+          "lnktree/lt-vcard-personal": "pers/pers-vcard-personal",
+          "lnktree/lt-qrcode": "pers/pers-qrcode",
           "health/tracked": "pers/tracked",
           "health/activities": "pers/activities",
           "health/bodycomp": "pers/bodycomp",
@@ -2439,11 +2834,14 @@
           "health/shop": "pers/shop",
           "health/dossier": "pers/dossier",
           "health/workout": "pers/workout",
-          "experiences/work": "prof/prof-web",
-          "experiences/study": "prof/prof-web",
-          "experiences/cv": "prof/prof-web",
-          "experiences/roadmap": "prof/prof-web",
-          "experiences/achieves": "pers/achieves",
+          "experiences/work": "prof/prof-professional",
+          "experiences/study": "prof/prof-professional",
+          "experiences/cv": "prof/prof-professional",
+          "experiences/roadmap": "prof/prof-professional",
+          "experiences/achieves": "pers/geo",
+          "pers/pers-instagram": "pers/ig0",
+          "pers/pers-social": "pers/face0",
+          "pers/achieves": "pers/geo",
           "experiences/geo": "pers/geo",
           "experiences/endurance": "pers/endurance",
           "experiences/growth": "pers/growth",
@@ -2451,39 +2849,332 @@
           "experiences/by30": "pers/by30",
           "experiences/by40": "pers/by40",
           "experiences/by50": "pers/by50",
-          "socials/socials-professional": "prof/prof-web",
-          "prof/prof-profiles": "prof/prof-web",
-          "prof/professional": "prof/prof-web",
-          "prof/work": "prof/prof-web",
-          "prof/study": "prof/prof-web",
-          "prof/cv": "prof/prof-web",
-          "prof/roadmap": "prof/prof-web",
+          "socials/socials-professional": "prof/prof-professional",
+          "prof/prof-web": "prof/prof-professional",
+          "prof/prof-profiles": "prof/prof-professional",
+          "prof/professional": "prof/prof-professional",
+          "prof/work": "prof/prof-professional",
+          "prof/study": "prof/prof-professional",
+          "prof/cv": "prof/prof-professional",
+          "prof/roadmap": "prof/prof-professional",
           "socials/socials-personal": "pers/ig0",
           "pers/instagram": "pers/ig0",
-          "pers/social": "pers/ig0",
+          "pers/pers-profiles/shelf": "pers/shelf",
+          "pers/pers-profiles/vinyl": "pers/vinyl",
+          "pers/pers-profiles/bar": "pers/bar",
+          "pers/pers-profiles/menu": "pers/menu",
+          "pers/pers-profiles/theater": "pers/theater",
           "proj/lnktree-site": "lnktree/lt-lnktree-site",
-          "proj/area-unix": "proj/pj-unix",
-          "proj/area-cg": "proj/pj-cg",
-          "proj/area-capital": "proj/pj-capital",
-          "proj/area-hardtech": "proj/pj-hardtech",
-          "proj/area-lecole42": "proj/pj-lecole42",
-          "proj/area-front": "proj/pj-projects",
-          "lnktree/professional": "lnktree/lt-professional",
-          "lnktree/leafy": "lnktree/lt-leafy",
-          "lnktree/nexus": "lnktree/lt-nexus",
-          "lnktree/stark": "lnktree/lt-stark",
-          "lnktree/personal": "lnktree/lt-personal",
-          "lnktree/social": "lnktree/lt-social",
-          "lnktree/health": "lnktree/lt-health",
-          "lnktree/dd": "lnktree/lt-dd",
-          "lnktree/astro": "lnktree/lt-astro",
+          "proj/area-unix": "lnktree/pj-unix",
+          "proj/area-cg": "lnktree/pj-cg",
+          "proj/area-capital": "lnktree/pj-capital",
+          "proj/area-hardtech": "lnktree/pj-hardtech",
+          "proj/area-lecole42": "lnktree/pj-lecole42",
+          "proj/area-front": "lnktree/pj-projects",
+          "lnktree/professional": "prof/prof-linkedin",
+          "lnktree/leafy": "prof/leafy",
+          "lnktree/nexus": "prof/nexus",
+          "lnktree/stark": "prof/stark",
+          "lnktree/personal": "pers/ig0",
+          "lnktree/social": "pers/social",
+          "lnktree/health": "pers/health-profile",
+          "lnktree/dd": "id/due-diligence",
+          "lnktree/astro": "pers/astro",
           "lnktree/lnktree-site": "lnktree/lt-lnktree-site",
           "lnktree/area-unix": "lnktree/lt-area-unix",
           "lnktree/area-cg": "lnktree/lt-area-cg",
           "lnktree/area-capital": "lnktree/lt-area-capital",
           "lnktree/area-hardtech": "lnktree/lt-area-hardtech",
           "lnktree/area-lecole42": "lnktree/lt-area-lecole42",
-          "lnktree/area-front": "lnktree/lt-area-front"
+          "lnktree/area-front": "lnktree/lt-area-front",
+          "lnktree/qrcode": "pers/pers-qrcode",
+          "lnktree/vcard-personal": "pers/pers-vcard-personal",
+          "lnktree/vcard-professional": "prof/contact-vcard-professional",
+          "pers/dd": "id/due-diligence",
+          "pers/health": "pers/trk-health",
+          "pers/geo-timeline": "pers/trk-nav",
+          "buro/ids": "id/ids",
+          "buro/due-diligence": "id/due-diligence",
+          "buro/dd-shareholder": "id/dd-shareholder",
+          "buro/personal-dd": "id/personal-dd",
+          "buro/autocomplete": "id/autocomplete",
+          "buro/wallet": "id/wallet",
+          "buro/account": "id/account",
+          "buro/paycards": "money/paycards",
+          "buro/logins": "secrets/logins",
+          "buro/totp": "secrets/totp",
+          "buro/passkeys": "secrets/passkeys",
+          "buro/ssh": "secrets/ssh",
+          "buro/apitokens": "secrets/apitokens",
+          "buro/jwt": "secrets/jwt",
+          "buro/certs": "secrets/certs",
+          "buro/repos": "declarative/repos",
+          "buro/android": "declarative/android",
+          "buro/desktop": "declarative/desktop",
+          "buro/c3": "declarative/c3",
+          "buro/backup": "declarative/backup",
+          "declarative/connect": "me-profile/connect",
+          "declarative/connect-signin": "me-profile/connect-signin",
+          "declarative/connect-signin-providers": "me-profile/connect-signin-providers",
+          "declarative/connect-signin-hub": "me-profile/connect-signin-hub",
+          "declarative/connect-signin-way": "me-profile/connect-signin-way",
+          "declarative/connect-signin-settings": "me-profile/connect-signin-settings",
+          "declarative/connect-keys": "me-profile/connect-keys",
+          "declarative/connect-repos": "me-profile/connect-repos",
+          "declarative/connect-drive": "me-profile/connect-drive",
+          "declarative/connect-drive-setup": "me-profile/connect-drive-setup",
+          "declarative/connect-git": "me-profile/connect-git",
+          "declarative/connect-rclone": "me-profile/connect-rclone",
+          "declarative/connect-fuse": "me-profile/connect-fuse",
+          "declarative/connect-fsync": "me-profile/connect-fsync",
+          "declarative/sync": "me-profile/sync",
+          "declarative/sync-drift": "me-profile/sync-drift",
+          "declarative/sync-now": "me-profile/sync-now",
+          "declarative/sync-health": "me-profile/sync-health",
+          "declarative/sync-activity": "me-profile/sync-activity",
+          "declarative/me-profile": "me-profile/connect"
+        }
+      },
+      "account_parity": {
+        "vault/ids": {
+          "me": "id/acct-ids",
+          "mode": "native",
+          "ui_section": "personal",
+          "ui_page": "ids"
+        },
+        "vault/cards": {
+          "me": "id/acct-cards",
+          "mode": "native",
+          "ui_section": "personal",
+          "ui_page": "cards"
+        },
+        "vault/personal": {
+          "me": "id/acct-autocomplete-personal",
+          "mode": "native",
+          "ui_section": "personal",
+          "ui_page": "personal"
+        },
+        "vault/sites": {
+          "me": "id/acct-autocomplete-sites",
+          "mode": "native",
+          "ui_section": "personal",
+          "ui_page": "sites"
+        },
+        "vault/snippets": {
+          "me": "id/acct-autocomplete-snippets",
+          "mode": "native",
+          "ui_section": "personal",
+          "ui_page": "snippets"
+        },
+        "vault/entries": {
+          "me": "secrets/acct-entries",
+          "mode": "native",
+          "ui_section": "personal",
+          "ui_page": "entries"
+        },
+        "vault/providers": {
+          "me": "secrets/acct-providers",
+          "mode": "native_page",
+          "account_page": "providers"
+        },
+        "vault/keys": {
+          "me": "secrets/acct-keys",
+          "mode": "native_page",
+          "account_page": "keys"
+        },
+        "vault/tokens": {
+          "me": "secrets/acct-tokens",
+          "mode": "native_page",
+          "account_page": "tokens"
+        },
+        "vault/grants": {
+          "me": "secrets/acct-grants",
+          "mode": "native_page",
+          "account_page": "grants"
+        },
+        "vault/import": {
+          "me": "secrets/acct-import",
+          "mode": "native_page",
+          "account_page": "import"
+        },
+        "config/cloud-apps": {
+          "me": "declarative/cfg-cloud-apps",
+          "mode": "native",
+          "ui_section": "configs",
+          "ui_page": "cloud-apps"
+        },
+        "config/phone-apps": {
+          "me": "declarative/cfg-phone-apps",
+          "mode": "native",
+          "ui_section": "configs",
+          "ui_page": "phone-apps"
+        },
+        "config/runbook": {
+          "me": "declarative/cfg-runbook",
+          "mode": "native",
+          "ui_section": "configs",
+          "ui_page": "runbook"
+        },
+        "config/desktop": {
+          "me": "declarative/cfg-desktop",
+          "mode": "native",
+          "ui_section": "configs",
+          "ui_page": "desktop"
+        },
+        "config/infra": {
+          "me": "declarative/cfg-infra",
+          "mode": "native",
+          "ui_section": "configs",
+          "ui_page": "infra"
+        },
+        "config/containers": {
+          "me": "declarative/cfg-containers",
+          "mode": "native",
+          "ui_section": "configs",
+          "ui_page": "containers"
+        },
+        "config/repos": {
+          "me": "me-profile/connect-repos",
+          "mode": "native",
+          "ui_section": "configs",
+          "ui_page": "repos"
+        },
+        "connect/hub": {
+          "me": "me-profile/connect-signin-hub",
+          "mode": "native_page",
+          "account_page": "signin_hub"
+        },
+        "connect/signin": {
+          "me": "me-profile/connect-signin-way",
+          "mode": "native_page",
+          "account_page": "signin"
+        },
+        "connect/settings": {
+          "me": "me-profile/connect-signin-settings",
+          "mode": "native_page",
+          "account_page": "signin_settings"
+        },
+        "connect/import-configs": {
+          "me": "me-profile/sync-now",
+          "mode": "native_page",
+          "account_page": "sync_now",
+          "tab": "import-configs"
+        },
+        "connect/push": {
+          "me": "me-profile/sync-now",
+          "mode": "native_page",
+          "account_page": "sync_now",
+          "tab": "push"
+        },
+        "connect/connections": {
+          "me": "me-profile/sync-health",
+          "mode": "native_page",
+          "account_page": "health",
+          "tab": "connections"
+        },
+        "connect/apps": {
+          "me": "me-profile/sync-health",
+          "mode": "native_page",
+          "account_page": "health",
+          "tab": "apps"
+        },
+        "connect/endpoints": {
+          "me": "me-profile/sync-health",
+          "mode": "native_page",
+          "account_page": "health",
+          "tab": "endpoints"
+        },
+        "connect/drive": {
+          "me": "me-profile/connect-drive-setup",
+          "mode": "native_page",
+          "account_page": "drive"
+        },
+        "connect/services": {
+          "me": "declarative/devices-setup",
+          "mode": "native_page",
+          "account_page": "setup",
+          "tab": "services"
+        },
+        "connect/perms": {
+          "me": "declarative/devices-setup",
+          "mode": "native_page",
+          "account_page": "setup",
+          "tab": "perms"
+        },
+        "connect/adb-shell": {
+          "me": "declarative/devices-setup",
+          "mode": "native_page",
+          "account_page": "setup",
+          "tab": "adb-shell"
+        },
+        "devices/mesh": {
+          "me": "declarative/devices-mesh",
+          "mode": "native_page",
+          "account_page": "mesh"
+        },
+        "devices/peer-control": {
+          "me": "declarative/devices-peer-control",
+          "mode": "native_page",
+          "account_page": "peer-control"
+        },
+        "devices/databases": {
+          "me": "declarative/devices-backup",
+          "mode": "native_page",
+          "account_page": "backup",
+          "tab": "databases"
+        },
+        "devices/bundle": {
+          "me": "declarative/devices-backup",
+          "mode": "native_page",
+          "account_page": "backup",
+          "tab": "bundle"
+        },
+        "devices/me": {
+          "me": "declarative/devices-backup",
+          "mode": "native_page",
+          "account_page": "backup",
+          "tab": "me"
+        },
+        "devices/files": {
+          "me": "me-profile/sync-drift",
+          "mode": "native_page",
+          "account_page": "drift",
+          "tab": "files"
+        },
+        "devices/working": {
+          "me": "me-profile/sync-drift",
+          "mode": "native_page",
+          "account_page": "drift",
+          "tab": "working"
+        },
+        "devices/diff": {
+          "me": "me-profile/sync-drift",
+          "mode": "native_page",
+          "account_page": "drift",
+          "tab": "diff"
+        },
+        "activity/activity": {
+          "me": "me-profile/sync-activity",
+          "mode": "native_page",
+          "account_page": "activity"
+        },
+        "activity/fleetdata": {
+          "me": "me-profile/sync-activity",
+          "mode": "native_page",
+          "account_page": "activity",
+          "tab": "fleetdata"
+        },
+        "configs/general": {
+          "me": "configs/general",
+          "mode": "native_existing"
+        },
+        "configs/perms": {
+          "me": "configs/perms",
+          "mode": "native_existing"
+        },
+        "configs/about": {
+          "me": "account:about",
+          "mode": "account_about"
         }
       },
       "configs_ui": [
@@ -2537,12 +3228,20 @@
           "label": "Projects",
           "icon": "account_tree",
           "section": "lnktree",
-          "group": "proj"
+          "group": "projects",
+          "pages": [
+            "lt-area-unix",
+            "lt-area-cg",
+            "lt-area-capital",
+            "lt-area-hardtech",
+            "lt-area-lecole42",
+            "lt-area-front"
+          ]
         }
       },
       "repo_tree": {
         "outline_asset": "repos.outline.json",
-        "group": "proj",
+        "group": "projects",
         "areas": [
           {
             "page": "area-unix",
@@ -2573,27 +3272,77 @@
       "lnktree_cache": {
         "strategy": "cache_ttl",
         "cross_origin": true,
-        "cache_version": "1957",
+        "cache_version": "2023",
+        "embed_query": {
+          "rules": [
+            {
+              "prefix": "https://diegonmarcos.github.io/mySocials/",
+              "param": "embed",
+              "value": "1"
+            }
+          ]
+        },
         "intercept_timeout_ms": 2000,
         "enabled": true,
-        "section": "proj",
+        "section": "lnktree",
         "sections": [
           "pers",
           "prof",
           "tasks",
-          "proj",
           "lnktree",
           "inventory",
           "buro",
           "llc",
+          "id",
+          "secrets",
+          "money",
+          "declarative",
           "profile",
           "configs"
         ],
-        "ttl_days": 7,
+        "ttl_days": 30,
         "max_cache_mb": 512,
+        "evict_by_size": false,
+        "cache_version_wipes": false,
+        "manager": {
+          "scan_timeout_s": 10
+        },
+        "site_storage": {
+          "max_mb_per_origin": 50
+        },
+        "webview_http_cache": {
+          "max_mb": 64
+        },
+        "invalidate": {
+          "rules": []
+        },
+        "assets": {
+          "permanent": true,
+          "documents": {
+            "mime_contains": [
+              "html",
+              "json"
+            ],
+            "path_suffixes": [
+              ".html",
+              ".htm",
+              ".json",
+              ".json.js"
+            ]
+          }
+        },
+        "background": {
+          "enabled": true,
+          "network": "unmetered",
+          "attempts_per_page_per_day": 4,
+          "retry_failed_after_days": 1,
+          "cross_origin": true,
+          "harvest": false,
+          "min_free_mb": 1024
+        },
         "video": {
-          "max_file_mb": 8,
-          "max_total_mb": 96
+          "max_file_mb": 0,
+          "max_total_mb": 0
         },
         "holder_max_webviews": 8,
         "hard_refresh_scope": "page",
@@ -2605,15 +3354,19 @@
         "prefetch": {
           "enabled": true,
           "concurrency": 3,
-          "network": "connected",
-          "max_pages": 0,
-          "max_subresources_per_page": 0,
+          "network": "unmetered",
+          "max_pages": 200,
+          "max_subresources_per_page": 20000,
           "refresh_hours": 0,
           "start_delay_s": 0,
           "subresource_concurrency": 8,
           "script_urls": true,
-          "harvest_timeout_s": 20,
-          "max_script_media_per_page": 2500
+          "harvest_timeout_s": 8,
+          "max_script_media_per_page": 20000,
+          "fetch_deadline_s": 60,
+          "max_file_mb": 32,
+          "stream_to_disk": true,
+          "max_scan_mb": 8
         }
       },
       "settings": [
@@ -5100,28 +5853,286 @@
           "path": "profile/identities.json"
         }
       },
-      "aliases": {
-        "sections": {
-          "topology": "containers",
-          "apps": "ops",
-          "observ": "ops"
+      "home": {
+        "default": "declared",
+        "section_rows": {
+          "infra": "infra_vms",
+          "containers": "containers_project",
+          "stores": "stores_runs",
+          "ops": "ops_reports",
+          "configs": "declared"
+        },
+        "section_pages": {
+          "containers": "containers_project"
         },
         "pages": {
+          "machines": "infra_vms",
+          "providers": "infra_vms",
+          "domains": "infra_domains",
+          "domains_public": "infra_domains",
+          "projects": "projects_status",
+          "stores_home": "stores_runs",
+          "stores_workflows": "stores_runs",
+          "stores_gh_releases": "stores_runs",
+          "stores_dagu": "dagu_runs",
+          "mail": "mail_state",
+          "mail_tables": "mail_state",
+          "mail_topology_inbound": "mail_state",
+          "mail_topology_outbound": "mail_state",
+          "ops_health": "ops_uptime",
+          "ops_health_uptime": "ops_uptime",
+          "ops_health_health": "ops_reports",
+          "ops_health_tests": "ops_reports"
+        }
+      },
+      "aliases": {
+        "sections": {
+          "orch": "stores",
+          "topology": "containers",
+          "apps": "ops",
+          "observ": "ops",
+          "services": "projects"
+        },
+        "pages": {
+          "analytics_matomo": "ops/analytics",
+          "analytics_umami": "ops/analytics",
           "public": "containers/all_table",
           "private": "containers/all_table",
           "table": "containers/all_table",
           "stack": "infra/providers",
-          "service": "orch/orch_service",
-          "infrastructure": "orch/orch_infrastructure",
-          "orchestration": "orch/orch_orchestration",
-          "network": "ops/net_network",
-          "mail_map": "ops/mail_tables",
-          "release": "orch/orch_release",
-          "agents": "orch/orch_agents",
-          "observability": "ops/obs_stack",
+          "service": "containers/all_table",
+          "infrastructure": "containers/all_table",
+          "orchestration": "containers/all_table",
+          "net_wg": "network/net_wgmesh",
+          "net_auth": "network/net_security",
+          "vpn": "network/vpn",
+          "vpn_tiers": "network/vpn_tiers",
+          "vpn_health": "network/vpn_health",
+          "vpn_peers": "network/vpn_peers",
+          "vpn_probes": "network/vpn_probes",
+          "vpn_keys": "network/vpn_keys",
+          "mail_map": "projects/mail_tables",
+          "mail": "projects/mail",
+          "mail_tables": "projects/mail_tables",
+          "mail_topology_inbound": "projects/mail_topology_inbound",
+          "mail_topology_outbound": "projects/mail_topology_outbound",
+          "mail_topo": "projects/mail",
+          "release": "stores/stores_gh_releases",
+          "agents": "stores/stores_agents",
+          "observability": "ops/alerts_stack",
           "health": "ops/ops_health_health",
-          "dagu": "orch/orch_dagu",
-          "mesh": "ops/net_mesh"
+          "dagu": "stores/stores_dagu",
+          "mesh": "network/net_wgmesh",
+          "net_mesh": "network/net_wgmesh",
+          "lib": "containers/pj-wiki-modernsc_topology",
+          "pj-lib": "containers/pj-wiki-modernsc_topology",
+          "lib_topology": "containers/pj-wiki-modernsc_topology",
+          "lib_table": "containers/pj-wiki-modernsc_table",
+          "api_mcp": "infra/api_endpoints",
+          "orch_infrastructure": "containers/all_table",
+          "orch_service": "containers/all_table",
+          "orch_orchestration": "containers/all_table",
+          "orch_release": "stores/stores_gh_releases",
+          "orch_flow": "stores/stores_home",
+          "orch_home": "stores/stores_home",
+          "orch_workflows": "stores/stores_workflows",
+          "orch_deploys": "stores/stores_deploys",
+          "orch_gh_releases": "stores/stores_gh_releases",
+          "orch_ghcr": "stores/stores_ghcr",
+          "orch_dagu": "stores/stores_dagu",
+          "orch_agents": "stores/stores_agents",
+          "control": "infra/gadgets",
+          "net": "network/net",
+          "topo": "network/net",
+          "net_wgmesh": "network/net_wgmesh",
+          "net_network": "network/net_network",
+          "net_security": "network/net_security",
+          "obs_metrics": "ops/ops_health_metrics",
+          "obs_alerts": "ops/alerts_alerts",
+          "obs_notify": "ops/alerts_notify",
+          "obs_stack": "ops/alerts_stack"
+        }
+      },
+      "projects_nav": {
+        "source": {
+          "build_json": "../ac_cloud-me/build.json",
+          "section": "lnktree",
+          "group": "projects",
+          "page_files": "data/ui/lnktree"
+        },
+        "id_prefix": {
+          "from": "pj-",
+          "to": "prj-"
+        },
+        "keep_keys": [
+          "label",
+          "icon",
+          "separator_before",
+          "emoji_only"
+        ],
+        "top_kinds": {
+          "pj-home": "home",
+          "pj-repos": "repos"
+        },
+        "service_icon": "ic_p_c3_workflows",
+        "link_label": "Open the Network tab",
+        "no_services_label": "No service",
+        "project_pages": [
+          {
+            "id": "readme",
+            "label": "README",
+            "icon": "ic_code",
+            "kind": "readme"
+          },
+          {
+            "id": "docs",
+            "label": "Docs",
+            "icon": "info",
+            "pages": [
+              {
+                "id": "decl",
+                "label": "Declaration",
+                "icon": "info",
+                "kind": "decl"
+              },
+              {
+                "id": "topology",
+                "label": "Topology",
+                "icon": "ic_p_c3_stack",
+                "kind": "topology"
+              },
+              {
+                "id": "table",
+                "label": "Table",
+                "icon": "ic_link_tile",
+                "kind": "project_table"
+              }
+            ]
+          },
+          {
+            "id": "services",
+            "label": "Services",
+            "icon": "ic_p_c3_workflows",
+            "kind": "services"
+          }
+        ],
+        "service_pages": [
+          {
+            "id": "docs",
+            "label": "Docs",
+            "icon": "info",
+            "kind": "svc_docs"
+          },
+          {
+            "id": "containers",
+            "label": "Containers",
+            "icon": "ic_p_c3_stack",
+            "pages": [
+              {
+                "id": "table",
+                "label": "Table",
+                "icon": "ic_link_tile",
+                "kind": "svc_table"
+              },
+              {
+                "id": "graphic",
+                "label": "Graphic",
+                "icon": "ic_p_c3_stack",
+                "kind": "svc_graphic"
+              }
+            ]
+          }
+        ],
+        "declared_services": {
+          "pj-unix-cloudy": [
+            {
+              "id": "svc_drive",
+              "label": "Drive",
+              "icon": "ic_p_sol_cloud",
+              "group": "User",
+              "nav_view": "svc_drive"
+            },
+            {
+              "id": "svc_mail",
+              "label": "Mail",
+              "icon": "ic_rss",
+              "group": "User",
+              "nav_view": "svc_mail"
+            },
+            {
+              "id": "svc_chat",
+              "label": "Chat",
+              "icon": "ic_robot",
+              "group": "User",
+              "nav_view": "svc_chat"
+            },
+            {
+              "id": "svc_analytics",
+              "label": "Analytics",
+              "icon": "ic_p_c3_reports",
+              "group": "User",
+              "nav_view": "svc_analytics"
+            },
+            {
+              "id": "svc_others",
+              "label": "Others",
+              "icon": "ic_link_tile",
+              "group": "User",
+              "nav_view": "svc_others"
+            },
+            {
+              "id": "svc_dns",
+              "label": "DNS & Caddy",
+              "icon": "ic_link_tile",
+              "group": "Infra",
+              "separator_before": true,
+              "nav_view": "svc_dns"
+            },
+            {
+              "id": "svc_c3",
+              "label": "C3",
+              "icon": "ic_p_c3_stack",
+              "group": "Infra",
+              "nav_view": "svc_c3"
+            },
+            {
+              "id": "svc_network",
+              "label": "Network",
+              "icon": "ic_wg",
+              "group": "Infra",
+              "nav_view": "svc_network_containers",
+              "link": "page:network/vpn"
+            }
+          ]
+        },
+        "attach": {
+          "svc_mail": [
+            {
+              "id": "mail",
+              "label": "Mail-Topo",
+              "icon": "mail",
+              "pages": [
+                {
+                  "id": "mail_tables",
+                  "label": "Tables",
+                  "icon": "mail",
+                  "kind": "mail_tables"
+                },
+                {
+                  "id": "mail_topology_inbound",
+                  "label": "Topology-Inbound",
+                  "icon": "mail",
+                  "kind": "mail_inbound"
+                },
+                {
+                  "id": "mail_topology_outbound",
+                  "label": "Topology-Outbound",
+                  "icon": "mail",
+                  "kind": "mail_outbound"
+                }
+              ]
+            }
+          ]
         }
       },
       "icon_default": "ic_p_c3_stack",
@@ -5782,6 +6793,7 @@
           "health_dns",
           "health_resources",
           "health_containers",
+          "health_targets",
           "health_report_cloud-health-full-daily",
           "health_report_cloud-health-full-2",
           "health_report_cloud-mail-health-full",
@@ -5810,6 +6822,7 @@
           "health_dns": "DNS resolution checks",
           "health_resources": "VM disk, memory and CPU",
           "health_containers": "Container health checks",
+          "health_targets": "Health (targets) · the hourly probe report of every app, website and web service",
           "health_report_cloud-health-full-daily": "Daily full cloud health report",
           "health_report_cloud-health-full-2": "Secondary full health report",
           "health_report_cloud-mail-health-full": "Mail stack health report",
@@ -5847,6 +6860,7 @@
           "health_dns": "=",
           "health_resources": "=",
           "health_containers": "=",
+          "health_targets": "=",
           "health_report_cloud-health-full-daily": "=",
           "health_report_cloud-health-full-2": "=",
           "health_report_cloud-mail-health-full": "=",
@@ -8497,43 +9511,23 @@
           "kind": "camera_text"
         },
         {
-          "id": "wifi_scan",
-          "label": "Scan",
+          "id": "wifi_providers",
+          "label": "Providers",
           "icon": "wifi",
           "tab": "wifi",
           "kind": "wifi",
           "spec": {
-            "tab": "scan"
+            "tab": "providers"
           }
         },
         {
-          "id": "wifi_channels",
-          "label": "Channels",
-          "icon": "chart",
-          "tab": "wifi",
-          "kind": "wifi",
-          "spec": {
-            "tab": "channels"
-          }
-        },
-        {
-          "id": "wifi_link",
-          "label": "Link",
+          "id": "wifi_network",
+          "label": "Network",
           "icon": "network",
           "tab": "wifi",
           "kind": "wifi",
           "spec": {
-            "tab": "link"
-          }
-        },
-        {
-          "id": "wifi_tools",
-          "label": "Tools",
-          "icon": "build",
-          "tab": "wifi",
-          "kind": "wifi",
-          "spec": {
-            "tab": "tools"
+            "tab": "network"
           }
         },
         {
@@ -8701,94 +9695,6 @@
           }
         },
         {
-          "id": "alarms",
-          "label": "Alarms",
-          "tab": "clock",
-          "kind": "alarms",
-          "clock": {
-            "snooze_choices": [
-              5,
-              10,
-              15,
-              20,
-              30
-            ],
-            "snooze_default": 10,
-            "ring_minutes": 10,
-            "vibrate_default": true
-          }
-        },
-        {
-          "id": "timers",
-          "label": "Timers",
-          "tab": "clock",
-          "kind": "timers",
-          "clock": {
-            "presets": [
-              60,
-              180,
-              300,
-              600,
-              900,
-              1800,
-              3600
-            ]
-          }
-        },
-        {
-          "id": "stopwatch",
-          "label": "Stopwatch",
-          "tab": "clock",
-          "kind": "stopwatch",
-          "clock": {}
-        },
-        {
-          "id": "interval",
-          "label": "Interval",
-          "tab": "clock",
-          "kind": "interval",
-          "clock": {
-            "presets": [
-              {
-                "label": "Pomodoro",
-                "work": 1500,
-                "rest": 300,
-                "long_rest": 900,
-                "long_every": 4,
-                "rounds": 4
-              },
-              {
-                "label": "HIIT 30/30",
-                "work": 30,
-                "rest": 30,
-                "rounds": 10
-              },
-              {
-                "label": "Tabata",
-                "work": 20,
-                "rest": 10,
-                "rounds": 8
-              }
-            ]
-          }
-        },
-        {
-          "id": "bedtime",
-          "label": "Bedtime",
-          "tab": "clock",
-          "kind": "bedtime",
-          "clock": {
-            "sleep_choices": [
-              15,
-              30,
-              45,
-              60,
-              90
-            ],
-            "bedtime_default": "23:00"
-          }
-        },
-        {
           "id": "sheet",
           "label": "Sheet",
           "tab": "sheet",
@@ -8849,6 +9755,13 @@
           "icon": "psychology",
           "tab": "configs",
           "kind": "fleet_agents"
+        },
+        {
+          "id": "configs_cache",
+          "label": "Cache & Data",
+          "icon": "storage",
+          "tab": "configs",
+          "kind": "fleet_cache"
         },
         {
           "id": "configs_permissions",
@@ -9122,6 +10035,42 @@
       ]
     },
     "cloud-account": {
+      "fleet_alert": {
+        "service": "c3-public-api",
+        "path": "/fleet/alert",
+        "codes": [
+          "bundle_stale",
+          "write_back_needed",
+          "token_mismatch",
+          "sync_failed",
+          "drive_unreachable",
+          "vault_unreadable"
+        ],
+        "backoff_s": [
+          30,
+          120,
+          600,
+          3600
+        ],
+        "max_queue": 50,
+        "ttl_s": 86400
+      },
+      "connect_link": {
+        "package": "com.diegonmarcos.cloudme",
+        "activity": ".MainActivity",
+        "extra": "shortcut_action",
+        "target": "page:me-profile/connect",
+        "caption": "Open Cloud Me > Profile > Connect",
+        "missing": "Cloud Me is not installed"
+      },
+      "sync_link": {
+        "package": "com.diegonmarcos.cloudme",
+        "activity": ".MainActivity",
+        "extra": "shortcut_action",
+        "target": "page:me-profile/sync",
+        "caption": "Open Cloud Me > Profile > Sync",
+        "missing": "Cloud Me is not installed"
+      },
       "configs_ui": [
         "nav_ui"
       ],
@@ -9155,7 +10104,21 @@
         "vault": {
           "branch": "main",
           "devices_dir": "Shared/configs/devices",
-          "secrets_file": "Shared/configs/profile-secrets.json"
+          "secrets_file": "Shared/configs/profile-secrets.json",
+          "sources": [
+            {
+              "kind": "git_clone",
+              "label": "Git clone (forge)",
+              "repo_dir": "cloud-me-pvt-vault",
+              "hint": "reads the vault repo through the primary forge with the token filed under Sign-in (the contents API, or a shallow SSH clone)"
+            },
+            {
+              "kind": "drive_mount",
+              "label": "Mounted drive folder",
+              "repo_dir": "cloud-me-pvt-vault",
+              "hint": "pick the folder that holds the repos (a Cloud Drive folder, or an external drive mounted through Cloud Drive), or the vault repo folder itself"
+            }
+          ]
         },
         "runbook": {
           "steps": [
@@ -9269,6 +10232,47 @@
         "fleet": "c3-webserver",
         "activity": ".MainActivity",
         "fallback_url": "http://localhost:8002"
+      },
+      "connect_link": {
+        "fleet": "me",
+        "activity": ".MainActivity",
+        "extra": "shortcut_action",
+        "caption": "Open in Cloud Me > Profile > Connect",
+        "missing": "Cloud Me is not installed",
+        "pages": {
+          "drive": "page:me-profile/connect-drive",
+          "git": "page:me-profile/connect-git",
+          "fsync": "page:me-profile/connect-fsync",
+          "mounts": "page:me-profile/connect-rclone"
+        }
+      },
+      "repo_door": {
+        "verbs": [
+          "status",
+          "readFile",
+          "writeFile",
+          "commit",
+          "push",
+          "handKeys",
+          "heldRepos",
+          "cloneRepo"
+        ],
+        "async": [
+          "commit",
+          "push",
+          "cloneRepo"
+        ],
+        "file_max_bytes": 1048576,
+        "commit_message_max": 500,
+        "forbidden_path_segments": [
+          ".git"
+        ],
+        "hold": {
+          "registry": "data/repos.sot.json",
+          "name_prefix": "cloud-me-",
+          "skip_archived_prefix": "z-archived"
+        },
+        "callers": "signature:com.diegonmarcos.cloud.permission.CONSTELLATION_DATA"
       },
       "general": {
         "anchors": [
