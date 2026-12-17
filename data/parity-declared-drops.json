@@ -306,6 +306,10 @@
   {
    "prefix": "cloud-c3/ops/ops_health/ops_health_uptime/",
    "reason": "the Health page of Cloud C3 Ops dropped its Uptime tab in the SuperApp declaration (ac_cloud-c3-webserver build.json); the site mirrors that declaration"
+  },
+  {
+   "prefix": "actions/quick-actions/",
+   "reason": "#2148 Cloud SuperApp > Actions page is now two rows of sub pages (actions/act-all, act-modes, act-modes-all, act-sandboxes, act-themes, act-battery, act-security, act-ui, act-network, act-others; SuperApp declaration); the single quick-actions page left"
   }
  ]
 }
