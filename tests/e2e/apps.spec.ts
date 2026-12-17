@@ -68,12 +68,12 @@ test('cloud-c3: home stats and the containers table', async ({ page }, info) => 
   await page.goto(`${BASE}/cloud-c3/`);
   await expect(page.locator('[data-testid="app-body"]')).toContainText('machines');
   await shot(page, info, 'c3-app-home');
-  await page.goto(`${BASE}/cloud-c3/containers/all/all_table/`);
+  await page.goto(`${BASE}/cloud-c3/projects/all/all_table/`);
   await expect(page.getByTestId('c3-list').locator('[data-testid="list-row"]').first()).toBeVisible();
   await shot(page, info, 'c3-app-table');
 });
 
-for (const p of ['cloud-calc/calculator/calc/', 'cloud-tasks/tasks/calendar/', 'cloud-c3/containers/all/all_table/']) {
+for (const p of ['cloud-calc/calculator/calc/', 'cloud-tasks/tasks/calendar/', 'cloud-c3/projects/all/all_table/']) {
   test(`a11y: no critical axe violation on ${p}`, async ({ page }) => {
     await page.goto(`${BASE}/${p}`);
     const r = await new AxeBuilder({ page }).analyze();

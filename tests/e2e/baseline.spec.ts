@@ -15,7 +15,7 @@ const SHOTS: [string, string][] = [
   ['kit-cloud_minimalist_black', '/_gallery/kit/?theme=cloud_minimalist_black'],
   ['fleet-cloud-calc', '/cloud-calc/calculator/calc/'],
   ['fleet-cloud-tasks', '/cloud-tasks/tasks/calendar/'],
-  ['fleet-cloud-c3', '/cloud-c3/containers/all/all_table/'],
+  ['fleet-cloud-c3', '/cloud-c3/projects/all/all_table/'],
   ['launcher-home', '/'],
   ['launcher-cloud-apps', '/cloud/apps/'],
   ['launcher-notify', '/communication/'],
