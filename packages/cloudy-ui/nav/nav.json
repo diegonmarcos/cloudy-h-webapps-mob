@@ -1110,12 +1110,84 @@
         "label": "Actions",
         "icon": "bolt",
         "module": null,
-        "single_page": true,
+        "tabs": true,
+        "page_aliases": {
+          "quick-actions": "act-all"
+        },
+        "row_groups": [
+          {
+            "id": "modes",
+            "label": "Modes",
+            "pages": [
+              "act-modes-all",
+              "act-sandboxes",
+              "act-themes",
+              "act-modes"
+            ]
+          },
+          {
+            "id": "actions",
+            "label": "Actions",
+            "pages": [
+              "act-all",
+              "act-battery",
+              "act-security",
+              "act-ui",
+              "act-network",
+              "act-others"
+            ]
+          }
+        ],
         "pages": [
           {
-            "id": "quick-actions",
-            "label": "Quick Actions",
+            "id": "act-modes-all",
+            "label": "All",
+            "icon": "ic_p_sol_personal"
+          },
+          {
+            "id": "act-sandboxes",
+            "label": "Sandboxes",
+            "icon": "ic_p_folder"
+          },
+          {
+            "id": "act-themes",
+            "label": "Themes",
+            "icon": "ic_sparkles"
+          },
+          {
+            "id": "act-modes",
+            "label": "Modes",
+            "icon": "ic_nav_powersave"
+          },
+          {
+            "id": "act-all",
+            "label": "All",
             "icon": "ic_home"
+          },
+          {
+            "id": "act-battery",
+            "label": "Battery",
+            "icon": "ic_battery"
+          },
+          {
+            "id": "act-security",
+            "label": "Security",
+            "icon": "ic_lock"
+          },
+          {
+            "id": "act-ui",
+            "label": "UI",
+            "icon": "ic_ctl_brightness"
+          },
+          {
+            "id": "act-network",
+            "label": "Network",
+            "icon": "ic_wifi"
+          },
+          {
+            "id": "act-others",
+            "label": "Others",
+            "icon": "ic_apps"
           }
         ]
       },
@@ -16133,140 +16205,127 @@
           "id": "stores",
           "label": "Stores",
           "icon": "ic_p_c3_stack",
+          "nav_mode": "horizontal_two_rows",
+          "groups": [
+            {
+              "id": "workflows",
+              "label": "Workflows",
+              "icon": "ic_p_c3_workflows",
+              "pages": [
+                "stores_workflows",
+                "stores_commits",
+                "stores_queues",
+                "stores_builds",
+                "stores_containers"
+              ]
+            },
+            {
+              "id": "releases",
+              "label": "Releases",
+              "icon": "ic_code",
+              "pages": [
+                "stores_releases",
+                "stores_images",
+                "stores_release_topology"
+              ]
+            },
+            {
+              "id": "deployments",
+              "label": "Deployments",
+              "icon": "ic_p_c3_reports",
+              "pages": [
+                "stores_deployments",
+                "stores_deploy_history"
+              ]
+            }
+          ],
           "pages": [
+            {
+              "id": "stores_workflows",
+              "label": "Workflows",
+              "icon": "ic_p_c3_workflows",
+              "datasets": [
+                "gha_workflows",
+                "dagu_dags",
+                "pipeline_stages",
+                "flow_map",
+                "agents"
+              ]
+            },
+            {
+              "id": "stores_commits",
+              "label": "Commits",
+              "icon": "ic_code",
+              "datasets": [
+                "commits"
+              ]
+            },
+            {
+              "id": "stores_queues",
+              "label": "Queues",
+              "icon": "ic_p_c3_workflows",
+              "datasets": [
+                "ship_queue"
+              ]
+            },
+            {
+              "id": "stores_builds",
+              "label": "Builds",
+              "icon": "ic_p_c3_workflows",
+              "datasets": [
+                "ship_builds"
+              ]
+            },
+            {
+              "id": "stores_containers",
+              "label": "Containers",
+              "icon": "ic_p_c3_stack",
+              "datasets": [
+                "ship_apps",
+                "container_builds"
+              ]
+            },
             {
               "id": "stores_releases",
               "label": "Releases",
               "icon": "ic_code",
-              "pages": [
-                {
-                  "id": "stores_releases_binaries",
-                  "datasets": [
-                    "binaries"
-                  ],
-                  "label": "Binaries",
-                  "icon": "ic_code"
-                },
-                {
-                  "id": "stores_gh_releases",
-                  "datasets": [
-                    "releases_table",
-                    "release_topology"
-                  ],
-                  "label": "GH Releases",
-                  "icon": "ic_code"
-                },
-                {
-                  "id": "stores_ghcr",
-                  "datasets": [
-                    "ghcr_packages"
-                  ],
-                  "label": "GHCR",
-                  "icon": "ic_p_c3_stack"
-                }
+              "datasets": [
+                "releases_table",
+                "binaries_assets"
               ]
             },
             {
-              "id": "stores_workflow",
-              "label": "Workflow",
-              "icon": "ic_p_c3_workflows",
-              "pages": [
-                {
-                  "id": "stores_workflow_commits",
-                  "datasets": [
-                    "commits"
-                  ],
-                  "label": "Commits",
-                  "icon": "ic_code"
-                },
-                {
-                  "id": "stores_workflow_queue",
-                  "datasets": [
-                    "ship_queue"
-                  ],
-                  "label": "Queue",
-                  "icon": "ic_p_c3_workflows"
-                },
-                {
-                  "id": "stores_builds",
-                  "datasets": [
-                    "ship_builds"
-                  ],
-                  "label": "Builds",
-                  "icon": "ic_p_c3_workflows"
-                },
-                {
-                  "id": "stores_workflow_apps",
-                  "datasets": [
-                    "ship_apps"
-                  ],
-                  "label": "Apps",
-                  "icon": "ic_p_c3_stack"
-                },
-                {
-                  "id": "stores_home",
-                  "datasets": [
-                    "pipeline_stages",
-                    "flow_map"
-                  ],
-                  "label": "Home",
-                  "icon": "ic_home"
-                },
-                {
-                  "id": "stores_workflows",
-                  "datasets": [
-                    "gha_workflows"
-                  ],
-                  "label": "Workflows",
-                  "icon": "ic_p_c3_workflows"
-                },
-                {
-                  "id": "stores_dagu",
-                  "datasets": [
-                    "dagu_dags"
-                  ],
-                  "label": "Dagu",
-                  "icon": "ic_robot"
-                },
-                {
-                  "id": "stores_agents",
-                  "datasets": [
-                    "agents"
-                  ],
-                  "label": "Agents",
-                  "icon": "ic_robot"
-                }
+              "id": "stores_images",
+              "label": "Images",
+              "icon": "ic_p_c3_stack",
+              "datasets": [
+                "binaries_images",
+                "ghcr_packages"
+              ]
+            },
+            {
+              "id": "stores_release_topology",
+              "label": "Topology",
+              "icon": "ic_p_c3_reports",
+              "datasets": [
+                "release_topology"
               ]
             },
             {
               "id": "stores_deployments",
               "label": "Deployments",
+              "icon": "ic_p_c3_stack",
+              "datasets": [
+                "host_drift",
+                "ship_installs"
+              ]
+            },
+            {
+              "id": "stores_deploy_history",
+              "label": "History",
               "icon": "ic_p_c3_reports",
-              "pages": [
-                {
-                  "id": "stores_deployments_drift",
-                  "datasets": [
-                    "host_drift"
-                  ],
-                  "label": "Drift",
-                  "icon": "ic_p_c3_stack"
-                },
-                {
-                  "id": "stores_installs",
-                  "datasets": [
-                    "ship_installs"
-                  ],
-                  "label": "Installs",
-                  "icon": "ic_robot"
-                },
-                {
-                  "id": "stores_deploys",
-                  "datasets": [
-                    "deploy_history"
-                  ],
-                  "label": "Deploy history",
-                  "icon": "ic_p_c3_reports"
-                }
+              "datasets": [
+                "deploy_history"
               ]
             }
           ]
