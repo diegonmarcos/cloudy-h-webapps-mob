@@ -106,6 +106,9 @@ export function webappsGroups(base: string): TileGroup[] {
     }
     if (tiles.length) groups.push({ title: g.title, ...(g.glyph ? { glyph: g.glyph } : {}), tiles });
   }
+  // A Kotlin/Wasm build with no tile in the Cloud > Apps groups (e.g. cloud-account) still gets its icon: the list is the 17 builds, not the tiled subset.
+  const rest = APPS.filter((a) => a.wasm && !seen.has(a.id)).map((a): TileItem => ({ id: `webapp-${a.id}`, label: a.label || a.name, icon: a.icon ?? 'ic_account_circle', href: `${WASM_BASE}/${a.wasm}/`, external: true }));
+  if (rest.length) groups.push({ title: 'More', tiles: rest });
   return groups;
 }
 
