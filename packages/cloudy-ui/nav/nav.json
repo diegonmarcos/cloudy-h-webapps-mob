@@ -16683,6 +16683,19 @@
                 "topo_svc_mail_out",
                 "topo_svc_mail_map"
               ]
+            },
+            {
+              "id": "topo_psvc",
+              "label": "Project services",
+              "icon": "ic_p_c3_workflows",
+              "pages": [
+                "topo_psvc_all",
+                "topo_psvc_prj-unix-superapp_svc_infra-api-cloud-superapp-mcp_containers_graphic",
+                "topo_psvc_prj-unix-cloudme_svc_infra-api-cloud-me-api_containers_graphic",
+                "topo_psvc_prj-capital-finterm_svc_infra-obs-ntfy_containers_graphic",
+                "topo_psvc_prj-capital-finterm_svc_user-fin-fin-api_containers_graphic",
+                "topo_psvc_prj-capital-finterm_svc_user-news-news-gdelt_containers_graphic"
+              ]
             }
           ],
           "pages": [
@@ -16915,6 +16928,36 @@
               "id": "topo_svc_mail_map",
               "label": "Mail map",
               "icon": "mail"
+            },
+            {
+              "id": "topo_psvc_all",
+              "label": "All",
+              "icon": "ic_p_c3_workflows"
+            },
+            {
+              "id": "topo_psvc_prj-unix-superapp_svc_infra-api-cloud-superapp-mcp_containers_graphic",
+              "label": "Unix_SuperApp cloud-superapp-mcp",
+              "icon": "ic_p_c3_stack"
+            },
+            {
+              "id": "topo_psvc_prj-unix-cloudme_svc_infra-api-cloud-me-api_containers_graphic",
+              "label": "Unix_Cloud-me cloud-me-api",
+              "icon": "ic_p_c3_stack"
+            },
+            {
+              "id": "topo_psvc_prj-capital-finterm_svc_infra-obs-ntfy_containers_graphic",
+              "label": "Capital_FinTerm ntfy",
+              "icon": "ic_p_c3_stack"
+            },
+            {
+              "id": "topo_psvc_prj-capital-finterm_svc_user-fin-fin-api_containers_graphic",
+              "label": "Capital_FinTerm fin-api",
+              "icon": "ic_p_c3_stack"
+            },
+            {
+              "id": "topo_psvc_prj-capital-finterm_svc_user-news-news-gdelt_containers_graphic",
+              "label": "Capital_FinTerm news-gdelt",
+              "icon": "ic_p_c3_stack"
             }
           ]
         },
