@@ -384,6 +384,7 @@
     {
       "title": "Setup",
       "store_apps": [
+        "account",
         "c3-webserver",
         "morpheus",
         "watchtower",

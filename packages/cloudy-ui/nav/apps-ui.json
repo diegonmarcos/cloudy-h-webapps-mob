@@ -5921,11 +5921,15 @@
           "orchestration": "containers/all_table",
           "net_wg": "network/net_wgmesh",
           "net_auth": "network/net_security",
-          "vpn": "network/vpn",
+          "vpn": "network/vpn_health",
           "vpn_tiers": "network/vpn_tiers",
           "vpn_health": "network/vpn_health",
           "vpn_peers": "network/vpn_peers",
-          "vpn_probes": "network/vpn_probes",
+          "vpn_probes": "network/vpn_health",
+          "net_public_auth": "network/rt_public",
+          "net_public_open": "network/rt_public",
+          "net_c3": "network/rt_private",
+          "net_dns": "network/rt_dns",
           "vpn_keys": "network/vpn_keys",
           "mail_map": "projects/mail_tables",
           "mail": "projects/mail",
@@ -6313,7 +6317,7 @@
           },
           {
             "id": "http-to-smtp-proxy-api",
-            "source": "services.http-to-smtp-proxy-api"
+            "source": "services.cloudy-mail-http-to-smtp-api"
           }
         ],
         "services": [

@@ -2060,6 +2060,7 @@
           {
             "title": "Setup",
             "store_apps": [
+              "account",
               "c3-webserver",
               "morpheus",
               "watchtower",
@@ -12859,81 +12860,99 @@
           "id": "network",
           "label": "Network",
           "icon": "ic_wg",
-          "pages": [
+          "nav_mode": "horizontal_two_rows",
+          "groups": [
             {
               "id": "vpn",
               "label": "VPN",
               "icon": "ic_wg",
               "pages": [
+                "vpn_health",
+                "net",
+                "vpn_tiers",
+                "vpn_peers",
+                "vpn_keys"
+              ]
+            },
+            {
+              "id": "routing",
+              "label": "Routing",
+              "icon": "ic_link_tile",
+              "pages": [
+                "rt_public",
+                "rt_private",
+                "rt_dns",
+                "rt_caddy"
+              ]
+            }
+          ],
+          "pages": [
+            {
+              "id": "vpn_health",
+              "label": "Health",
+              "icon": "ic_p_c3_health"
+            },
+            {
+              "id": "net",
+              "label": "Topo",
+              "icon": "ic_wg",
+              "pages": [
                 {
-                  "id": "net",
-                  "label": "Topo",
-                  "icon": "ic_wg",
-                  "pages": [
-                    {
-                      "id": "net_wgmesh",
-                      "label": "Mesh WG WS CF1",
-                      "icon": "ic_wg"
-                    },
-                    {
-                      "id": "net_network",
-                      "label": "Routes",
-                      "icon": "ic_wg"
-                    },
-                    {
-                      "id": "net_security",
-                      "label": "Security",
-                      "icon": "security"
-                    }
-                  ]
-                },
-                {
-                  "id": "vpn_tiers",
-                  "label": "Tiers",
+                  "id": "net_hub",
+                  "label": "Hub",
                   "icon": "ic_wg"
                 },
                 {
-                  "id": "vpn_health",
-                  "label": "Health",
-                  "icon": "ic_p_c3_health"
-                },
-                {
-                  "id": "vpn_peers",
-                  "label": "Peers",
+                  "id": "net_wgmesh",
+                  "label": "Mesh WG WS CF1",
                   "icon": "ic_wg"
                 },
                 {
-                  "id": "vpn_probes",
-                  "label": "Probes",
-                  "icon": "ic_robot"
+                  "id": "net_network",
+                  "label": "Routes",
+                  "icon": "ic_wg"
                 },
                 {
-                  "id": "vpn_keys",
-                  "label": "Keys",
+                  "id": "net_security",
+                  "label": "Security",
                   "icon": "security"
                 }
               ]
             },
             {
-              "id": "net_public_auth",
-              "label": "Public Auth",
+              "id": "vpn_tiers",
+              "label": "Tiers",
+              "icon": "ic_wg"
+            },
+            {
+              "id": "vpn_peers",
+              "label": "Peers",
+              "icon": "ic_wg"
+            },
+            {
+              "id": "vpn_keys",
+              "label": "Keys",
               "icon": "security"
             },
             {
-              "id": "net_public_open",
-              "label": "Public Open",
+              "id": "rt_public",
+              "label": "Public",
+              "icon": "security"
+            },
+            {
+              "id": "rt_private",
+              "label": "Private",
+              "icon": "ic_wg"
+            },
+            {
+              "id": "rt_dns",
+              "label": "DNS",
               "icon": "ic_link_tile"
             },
             {
-              "id": "net_c3",
-              "label": "C3",
-              "icon": "ic_p_c3_stack",
-              "separator_before": true
-            },
-            {
-              "id": "net_dns",
-              "label": "DNS & Caddy",
-              "icon": "ic_link_tile"
+              "id": "rt_caddy",
+              "label": "Caddy",
+              "icon": "ic_p_c3_stack"
             }
           ]
         },
