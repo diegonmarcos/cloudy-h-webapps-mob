@@ -29,8 +29,8 @@ describe('nav.json', () => {
     const sections = new Set(nav.superapp.sections.map((s: { id: string }) => s.id));
     for (const id of appIds) expect(sections.has(id), id).toBe(false);
   });
-  it('icon sprites: 225 SuperApp glyphs (#2148 resync with the 2026-12-17 SuperApp; was 179: #1958 regenerated; #2132 two glyphs joined with the 2026-12-16 sync; #1756: ic_writer left with the cloud-writer retirement; #1777 the Wiki and Canvas glyphs joined), the UiIcons catalog, a fallback', () => {
-    expect(icons.sa.length).toBe(225);
+  it('icon sprites: 227 SuperApp glyphs (#2148 ic_output_switch and ic_shuffle joined with the SuperApp main; #2148 resync with the 2026-12-17 SuperApp; was 179: #1958 regenerated; #2132 two glyphs joined with the 2026-12-16 sync; #1756: ic_writer left with the cloud-writer retirement; #1777 the Wiki and Canvas glyphs joined), the UiIcons catalog, a fallback', () => {
+    expect(icons.sa.length).toBe(227);
     expect(Object.keys(icons.ui).length).toBeGreaterThanOrEqual(150);
     expect(icons.fallback).toBe('tab');
   });
