@@ -1,303 +1,311 @@
 {
-  "_doc": "#1958 what the regenerated site no longer carries compared with data/parity-baseline-1958.json, each with the reason. The site mirrors the SuperApp declaration (aa_cloud-superapp/build.json and the ac_* build.json files of cloudy-u-android); an entry here is something that declaration dropped or moved, never something the web side removed by itself. scripts/webapps-parity.test.ts fails on any loss not listed here AND on any entry listed here that is still present (a stale declaration).",
-  "tiles": [
-    {
-      "id": "tools-account",
-      "reason": "Cloud > App Me row: the Profile tile was replaced by Me-Pers | Me-Prof | Me-Prj (#1956); Profile still exists in the Setup row (id configs-profile)"
-    },
-    {
-      "id": "configs-controls",
-      "reason": "Cloud > App Setup row: Quick Actions and UI merged into one Launcher tile (#1929/#1943)"
-    },
-    {
-      "id": "configs-ui",
-      "reason": "Cloud > App Setup row: Quick Actions and UI merged into one Launcher tile (#1929/#1943)"
-    },
-    {
-      "id": "myhealth",
-      "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
-    },
-    {
-      "id": "myexperiences",
-      "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
-    },
-    {
-      "id": "myroadmap",
-      "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
-    },
-    {
-      "id": "myduties",
-      "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
-    },
-    {
-      "id": "myllc",
-      "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
-    }
-  ],
-  "tiles_moved": [
-    {
-      "id": "drive-conn",
-      "from": "Primary",
-      "to": "Data",
-      "reason": "#1916 Drive, Browser and Wallet moved from Primary to Data"
-    },
-    {
-      "id": "browser",
-      "from": "Primary",
-      "to": "Data",
-      "reason": "#1916 Drive, Browser and Wallet moved from Primary to Data"
-    },
-    {
-      "id": "wallet",
-      "from": "Primary",
-      "to": "Data",
-      "reason": "#1916 Drive, Browser and Wallet moved from Primary to Data"
-    }
-  ],
-  "nav_slugs": [
-    {
-      "slug": "cloud-writer",
-      "reason": "no Cloud > App tile targets extapp:cloud-writer any more (Writer lives in Keyboard); the old stub URL redirects to cloud-keyboard/writer/ (STUB_RENAMES)"
-    }
-  ],
-  "cloud_pages": [
-    {
-      "id": "lnktree",
-      "reason": "#1930 the Linktree pane left the Cloud strip (App | WebApps | Setup); its id is a page alias of apps (targets.json page:cloud/lnktree -> cloud/apps/, old URL redirect in SA_RENAMES)"
-    }
-  ],
-  "routes": [
-    {
-      "prefix": "cloud-tasks/library/",
-      "reason": "#1964 Cloud Tasks opens on Home and Library lives under Home (cloud-tasks/home/library/; ac_cloud-tasks build.json)"
-    },
-    {
-      "prefix": "cloud-tasks/tasks/clock/",
-      "reason": "#1964 Clock is its own page of Cloud Tasks (cloud-tasks/clock/clock/; ac_cloud-tasks build.json)"
-    },
-    {
-      "prefix": "cloud/lnktree/",
-      "reason": "#1930 page alias of cloud/apps/ (target and old-URL redirect keep the link alive)"
-    },
-    {
-      "prefix": "cloud-me/pers/pers-profiles/",
-      "reason": "#1956 Me-Pers pages reorganised; social profiles moved into the Me row (ac_cloud-me build.json no longer declares these pages)"
-    },
-    {
-      "prefix": "cloud-me/prof/prof-profiles/",
-      "reason": "#1937 Prof > More removed; Me-Prof targets Prof > Profiles (ac_cloud-me build.json)"
-    },
-    {
-      "prefix": "cloud-me/proj/area-",
-      "reason": "#1931 Me-Prj opens Cloud Me Proj Home; the area pages are no longer declared (ac_cloud-me build.json)"
-    },
-    {
-      "prefix": "cloud-me/proj/lnktree-site/",
-      "reason": "#1930/#1956 Lnktree is its own folder of Cloud Me (cloud-me/lnktree/lt-lnktree-site/)"
-    },
-    {
-      "prefix": "cloud-gallery/timeline/",
-      "reason": "no longer declared in ac_cloud-gallery build.json ui.sections"
-    },
-    {
-      "prefix": "cloud-c3/containers/",
-      "reason": "per-project container pages (capital, cg, cloud_me, cloudy, hardtech, others) no longer declared in ac_cloud-c3 build.json ui.sections; containers/all stays"
-    },
-    {
-      "prefix": "cloud-c3/observ/",
-      "reason": "the observ section left ac_cloud-c3 build.json; Observability is ops/obs (old stub c3-observability now redirects to /cloudy-c3/ops/obs/)"
-    },
-    {
-      "prefix": "cloud-c3/ops/orch/",
-      "reason": "Orchestration became its own ac_cloud-c3 section (cloud-c3/orch/, with Dagu, GH Releases and GHCR added)"
-    },
-    {
-      "prefix": "cloud-c3/ops/mail/mail_map/",
-      "reason": "no longer declared in ac_cloud-c3 build.json ui.sections"
-    },
-    {
-      "prefix": "boards/resources/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "cloud-account/activity/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "cloud-account/config/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "cloud-account/connect/auth/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-c3-webserver/api/auth/"
-    },
-    {
-      "prefix": "cloud-account/connect/fleetsetup/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "cloud-account/connect/status/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now wg/status/"
-    },
-    {
-      "prefix": "cloud-account/devices/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/declarative/devices/"
-    },
-    {
-      "prefix": "cloud-account/vault/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "cloud-c3/infra/api_mcp/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "cloud-c3/infra/control/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "cloud-c3/ops/mail/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-c3/projects/prj-unix/prj-unix-cloudy/prj-unix-cloudy_services/svc_mail/mail/"
-    },
-    {
-      "prefix": "cloud-c3/ops/net/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-c3/network/vpn/net/"
-    },
-    {
-      "prefix": "cloud-c3/ops/obs/obs_alerts/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "cloud-c3/ops/obs/obs_metrics/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "cloud-c3/ops/obs/obs_notify/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "cloud-keyboard/writer/writer_tools/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-keyboard/writer/writer_configs/"
-    },
-    {
-      "prefix": "cloud-me/buro/account/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/id/account/"
-    },
-    {
-      "prefix": "cloud-me/buro/android/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/declarative/android/"
-    },
-    {
-      "prefix": "cloud-me/buro/apitokens/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/secrets/apitokens/"
-    },
-    {
-      "prefix": "cloud-me/buro/autocomplete/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/id/autocomplete/"
-    },
-    {
-      "prefix": "cloud-me/buro/backup/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/declarative/backup/"
-    },
-    {
-      "prefix": "cloud-me/buro/c3/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/declarative/c3/"
-    },
-    {
-      "prefix": "cloud-me/buro/certs/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/secrets/certs/"
-    },
-    {
-      "prefix": "cloud-me/buro/desktop/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/declarative/desktop/"
-    },
-    {
-      "prefix": "cloud-me/buro/ids/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/id/ids/"
-    },
-    {
-      "prefix": "cloud-me/buro/jwt/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/secrets/jwt/"
-    },
-    {
-      "prefix": "cloud-me/buro/logins/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/secrets/logins/"
-    },
-    {
-      "prefix": "cloud-me/buro/passkeys/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/secrets/passkeys/"
-    },
-    {
-      "prefix": "cloud-me/buro/paycards/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/money/paycards/"
-    },
-    {
-      "prefix": "cloud-me/buro/personal-dd/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/id/due-diligence/personal-dd/"
-    },
-    {
-      "prefix": "cloud-me/buro/repos/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/declarative/repos/"
-    },
-    {
-      "prefix": "cloud-me/buro/ssh/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/secrets/ssh/"
-    },
-    {
-      "prefix": "cloud-me/buro/totp/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/secrets/totp/"
-    },
-    {
-      "prefix": "cloud-me/buro/wallet/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/id/wallet/"
-    },
-    {
-      "prefix": "cloud-me/pers/achieves/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/pers/"
-    },
-    {
-      "prefix": "cloud-me/pers/dd/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "cloud-me/pers/health/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/pers/trackers-top/trk-health/"
-    },
-    {
-      "prefix": "cloud-me/proj/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "cloud-superintel/cgcs/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-superintel/context/cgcs/"
-    },
-    {
-      "prefix": "cloud-tasks/backlogs/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/tasks/backlogs/"
-    },
-    {
-      "prefix": "cloud-tasks/home/projects/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "communication/boards-resources/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "config/wifi-channels/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "config/wifi-link/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "config/wifi-scan/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    },
-    {
-      "prefix": "config/wifi-tools/",
-      "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
-    }
-  ]
+ "_doc": "#1958 what the regenerated site no longer carries compared with data/parity-baseline-1958.json, each with the reason. The site mirrors the SuperApp declaration (aa_cloud-superapp/build.json and the ac_* build.json files of cloudy-u-android); an entry here is something that declaration dropped or moved, never something the web side removed by itself. scripts/webapps-parity.test.ts fails on any loss not listed here AND on any entry listed here that is still present (a stale declaration).",
+ "tiles": [
+  {
+   "id": "tools-account",
+   "reason": "Cloud > App Me row: the Profile tile was replaced by Me-Pers | Me-Prof | Me-Prj (#1956); Profile still exists in the Setup row (id configs-profile)"
+  },
+  {
+   "id": "configs-controls",
+   "reason": "Cloud > App Setup row: Quick Actions and UI merged into one Launcher tile (#1929/#1943)"
+  },
+  {
+   "id": "configs-ui",
+   "reason": "Cloud > App Setup row: Quick Actions and UI merged into one Launcher tile (#1929/#1943)"
+  },
+  {
+   "id": "myhealth",
+   "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
+  },
+  {
+   "id": "myexperiences",
+   "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
+  },
+  {
+   "id": "myroadmap",
+   "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
+  },
+  {
+   "id": "myduties",
+   "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
+  },
+  {
+   "id": "myllc",
+   "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
+  }
+ ],
+ "tiles_moved": [
+  {
+   "id": "drive-conn",
+   "from": "Primary",
+   "to": "Data",
+   "reason": "#1916 Drive, Browser and Wallet moved from Primary to Data"
+  },
+  {
+   "id": "browser",
+   "from": "Primary",
+   "to": "Data",
+   "reason": "#1916 Drive, Browser and Wallet moved from Primary to Data"
+  },
+  {
+   "id": "wallet",
+   "from": "Primary",
+   "to": "Data",
+   "reason": "#1916 Drive, Browser and Wallet moved from Primary to Data"
+  }
+ ],
+ "nav_slugs": [
+  {
+   "slug": "cloud-writer",
+   "reason": "no Cloud > App tile targets extapp:cloud-writer any more (Writer lives in Keyboard); the old stub URL redirects to cloud-keyboard/writer/ (STUB_RENAMES)"
+  }
+ ],
+ "cloud_pages": [
+  {
+   "id": "lnktree",
+   "reason": "#1930 the Linktree pane left the Cloud strip (App | WebApps | Setup); its id is a page alias of apps (targets.json page:cloud/lnktree -> cloud/apps/, old URL redirect in SA_RENAMES)"
+  }
+ ],
+ "routes": [
+  {
+   "prefix": "cloud-tasks/library/",
+   "reason": "#1964 Cloud Tasks opens on Home and Library lives under Home (cloud-tasks/home/library/; ac_cloud-tasks build.json)"
+  },
+  {
+   "prefix": "cloud-tasks/tasks/clock/",
+   "reason": "#1964 Clock is its own page of Cloud Tasks (cloud-tasks/clock/clock/; ac_cloud-tasks build.json)"
+  },
+  {
+   "prefix": "cloud/lnktree/",
+   "reason": "#1930 page alias of cloud/apps/ (target and old-URL redirect keep the link alive)"
+  },
+  {
+   "prefix": "cloud-me/pers/pers-profiles/",
+   "reason": "#1956 Me-Pers pages reorganised; social profiles moved into the Me row (ac_cloud-me build.json no longer declares these pages)"
+  },
+  {
+   "prefix": "cloud-me/prof/prof-profiles/",
+   "reason": "#1937 Prof > More removed; Me-Prof targets Prof > Profiles (ac_cloud-me build.json)"
+  },
+  {
+   "prefix": "cloud-me/proj/area-",
+   "reason": "#1931 Me-Prj opens Cloud Me Proj Home; the area pages are no longer declared (ac_cloud-me build.json)"
+  },
+  {
+   "prefix": "cloud-me/proj/lnktree-site/",
+   "reason": "#1930/#1956 Lnktree is its own folder of Cloud Me (cloud-me/lnktree/lt-lnktree-site/)"
+  },
+  {
+   "prefix": "cloud-gallery/timeline/",
+   "reason": "no longer declared in ac_cloud-gallery build.json ui.sections"
+  },
+  {
+   "prefix": "cloud-c3/containers/",
+   "reason": "per-project container pages (capital, cg, cloud_me, cloudy, hardtech, others) no longer declared in ac_cloud-c3 build.json ui.sections; containers/all stays"
+  },
+  {
+   "prefix": "cloud-c3/observ/",
+   "reason": "the observ section left ac_cloud-c3 build.json; Observability is ops/obs (old stub c3-observability now redirects to /cloudy-c3/ops/obs/)"
+  },
+  {
+   "prefix": "cloud-c3/ops/orch/",
+   "reason": "Orchestration became its own ac_cloud-c3 section (cloud-c3/orch/, with Dagu, GH Releases and GHCR added)"
+  },
+  {
+   "prefix": "cloud-c3/ops/mail/mail_map/",
+   "reason": "no longer declared in ac_cloud-c3 build.json ui.sections"
+  },
+  {
+   "prefix": "boards/resources/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "cloud-account/activity/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "cloud-account/config/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "cloud-account/connect/auth/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-c3-webserver/api/auth/"
+  },
+  {
+   "prefix": "cloud-account/connect/fleetsetup/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "cloud-account/connect/status/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now wg/status/"
+  },
+  {
+   "prefix": "cloud-account/devices/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/declarative/devices/"
+  },
+  {
+   "prefix": "cloud-account/vault/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "cloud-c3/infra/api_mcp/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "cloud-c3/infra/control/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "cloud-c3/ops/mail/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-c3/projects/prj-unix/prj-unix-cloudy/prj-unix-cloudy_services/svc_mail/mail/"
+  },
+  {
+   "prefix": "cloud-c3/ops/net/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-c3/network/vpn/net/"
+  },
+  {
+   "prefix": "cloud-c3/ops/obs/obs_alerts/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "cloud-c3/ops/obs/obs_metrics/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "cloud-c3/ops/obs/obs_notify/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "cloud-keyboard/writer/writer_tools/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-keyboard/writer/writer_configs/"
+  },
+  {
+   "prefix": "cloud-me/buro/account/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/id/account/"
+  },
+  {
+   "prefix": "cloud-me/buro/android/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/declarative/android/"
+  },
+  {
+   "prefix": "cloud-me/buro/apitokens/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/secrets/apitokens/"
+  },
+  {
+   "prefix": "cloud-me/buro/autocomplete/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/id/autocomplete/"
+  },
+  {
+   "prefix": "cloud-me/buro/backup/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/declarative/backup/"
+  },
+  {
+   "prefix": "cloud-me/buro/c3/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/declarative/c3/"
+  },
+  {
+   "prefix": "cloud-me/buro/certs/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/secrets/certs/"
+  },
+  {
+   "prefix": "cloud-me/buro/desktop/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/declarative/desktop/"
+  },
+  {
+   "prefix": "cloud-me/buro/ids/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/id/ids/"
+  },
+  {
+   "prefix": "cloud-me/buro/jwt/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/secrets/jwt/"
+  },
+  {
+   "prefix": "cloud-me/buro/logins/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/secrets/logins/"
+  },
+  {
+   "prefix": "cloud-me/buro/passkeys/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/secrets/passkeys/"
+  },
+  {
+   "prefix": "cloud-me/buro/paycards/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/money/paycards/"
+  },
+  {
+   "prefix": "cloud-me/buro/personal-dd/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/id/due-diligence/personal-dd/"
+  },
+  {
+   "prefix": "cloud-me/buro/repos/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/declarative/repos/"
+  },
+  {
+   "prefix": "cloud-me/buro/ssh/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/secrets/ssh/"
+  },
+  {
+   "prefix": "cloud-me/buro/totp/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/secrets/totp/"
+  },
+  {
+   "prefix": "cloud-me/buro/wallet/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/id/wallet/"
+  },
+  {
+   "prefix": "cloud-me/pers/achieves/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/pers/"
+  },
+  {
+   "prefix": "cloud-me/pers/dd/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "cloud-me/pers/health/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/pers/trackers-top/trk-health/"
+  },
+  {
+   "prefix": "cloud-me/proj/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "cloud-superintel/cgcs/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-superintel/context/cgcs/"
+  },
+  {
+   "prefix": "cloud-tasks/backlogs/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): the page left its #1958 path in the app's declared ui tree (ac_*/build.json ui.sections); its route is now cloud-me/tasks/backlogs/"
+  },
+  {
+   "prefix": "cloud-tasks/home/projects/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "communication/boards-resources/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "config/wifi-channels/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "config/wifi-link/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "config/wifi-scan/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "config/wifi-tools/",
+   "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
+  },
+  {
+   "prefix": "cloud-c3/ops/ops_health/ops_health_tests/",
+   "reason": "the Health page of Cloud C3 Ops dropped its Tests tab in the SuperApp declaration (ac_cloud-c3-webserver build.json); the site mirrors that declaration"
+  },
+  {
+   "prefix": "cloud-c3/ops/ops_health/ops_health_uptime/",
+   "reason": "the Health page of Cloud C3 Ops dropped its Uptime tab in the SuperApp declaration (ac_cloud-c3-webserver build.json); the site mirrors that declaration"
+  }
+ ]
 }
