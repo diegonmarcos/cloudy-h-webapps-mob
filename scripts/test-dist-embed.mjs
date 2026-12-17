@@ -10,7 +10,7 @@ const committed = process.argv.includes('--committed');
 const css = committed
   ? execSync(`git ls-tree -r --name-only HEAD ${dir}`, { encoding: 'utf8' }).split('\n').filter((f) => f.endsWith('.css')).map((f) => execSync(`git show HEAD:${f}`, { encoding: 'utf8' })).join('\n')
   : readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => readFileSync(`${dir}/${f}`, 'utf8')).join('\n');
-const RULE = /html\.embed\s+\.shell\s+\.page-tabs-bar\s*\{[^}]*display:\s*none\s*!important[^}]*\}/;
+const RULE = /html\.embed\s+\.shell(?:\.svelte-[\w-]+)?\s+\.page-tabs-bar\s*\{[^}]*display:\s*none\s*!important[^}]*\}/;
 if (!css.length) { console.error('FAIL: no dist css found'); process.exit(1); }
 if (!RULE.test(css)) { console.error(`FAIL: the ${committed ? 'committed' : 'built'} dist lacks the html.embed .page-tabs-bar { display:none } rule that the source declares`); process.exit(1); }
 if (RULE.test(css.replace(new RegExp(RULE.source, 'g'), ''))) { console.error('FAIL: mutation (rule removed) was not caught'); process.exit(1); }
