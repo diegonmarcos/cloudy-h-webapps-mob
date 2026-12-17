@@ -2753,10 +2753,14 @@
             "bin"
           ],
           [
-            "declarative"
+            "cfg-android",
+            "cfg-desktop",
+            "cfg-infra"
           ],
           [
-            "me-profile"
+            "me-connect",
+            "me-repos",
+            "me-sync"
           ]
         ],
         "names": [
@@ -3243,6 +3247,124 @@
             "lt-area-front"
           ]
         }
+      },
+      "cloud_me_repos": {
+        "prefixes": [
+          "cloud-me-",
+          "cloud-me_"
+        ],
+        "roles": [
+          {
+            "role": "lnktree",
+            "label": "Lnktree",
+            "repo": "cloud-me-pub-profiles-_lnktree",
+            "target": "cloud-me_lnktree",
+            "visibility": "public",
+            "online": true,
+            "sections": [
+              {
+                "section": "prof",
+                "folder": ""
+              },
+              {
+                "section": "lnktree",
+                "folder": ""
+              },
+              {
+                "section": "pers",
+                "folder": ""
+              }
+            ]
+          },
+          {
+            "role": "buro",
+            "label": "Buro",
+            "repo": "cloud-me-pvt-buro",
+            "target": "cloud-me_buro",
+            "visibility": "private",
+            "online": false,
+            "sections": [
+              {
+                "section": "inventory",
+                "folder": "Inventory"
+              },
+              {
+                "section": "buro",
+                "folder": "Buro"
+              },
+              {
+                "section": "llc",
+                "folder": "LLC"
+              }
+            ]
+          },
+          {
+            "role": "vault",
+            "label": "Vault",
+            "repo": "cloud-me-pvt-vault",
+            "target": "cloud-me_vault",
+            "visibility": "private",
+            "online": false,
+            "sections": [
+              {
+                "section": "id",
+                "folder": "Identity"
+              },
+              {
+                "section": "secrets",
+                "folder": "Shared"
+              },
+              {
+                "section": "money",
+                "folder": "Identity"
+              }
+            ]
+          },
+          {
+            "role": "data",
+            "label": "Data",
+            "repo": "cloud-me-pvt-data",
+            "target": "cloud-me_data",
+            "visibility": "private",
+            "online": false,
+            "sections": [
+              {
+                "section": "text",
+                "folder": "journal"
+              },
+              {
+                "section": "media",
+                "folder": "Media"
+              },
+              {
+                "section": "bin",
+                "folder": "Bin"
+              }
+            ]
+          },
+          {
+            "role": "configs",
+            "label": "Configs",
+            "repo": "cloud-me-pvt-configs",
+            "target": "cloud-me_configs",
+            "visibility": "private",
+            "online": false,
+            "sections": [
+              {
+                "section": "cfg-android",
+                "folder": "Apks"
+              },
+              {
+                "section": "cfg-desktop",
+                "folder": "Linux-Desktop"
+              },
+              {
+                "section": "cfg-infra",
+                "folder": "Linux-Containers"
+              }
+            ]
+          }
+        ]
       },
       "repo_tree": {
         "outline_asset": "repos.outline.json",

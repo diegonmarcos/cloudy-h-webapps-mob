@@ -1938,13 +1938,13 @@
                 "id": "myconfigs",
                 "label": "Me - Configs",
                 "icon": "ic_settings",
-                "target": "extapp:cloud-me#page:declarative/repos"
+                "target": "extapp:cloud-me#page:cfg-infra/ha-repos"
               },
               {
                 "id": "myprofile",
                 "label": "Me - Profile",
                 "icon": "ic_account_circle",
-                "target": "extapp:cloud-me#page:me-profile/connect",
+                "target": "extapp:cloud-me#page:me-connect/pf-connect",
                 "aliases": [
                   "myconnect"
                 ]
@@ -10505,8 +10505,12 @@
         "text",
         "media",
         "bin",
-        "declarative",
-        "me-profile"
+        "cfg-android",
+        "cfg-desktop",
+        "cfg-infra",
+        "me-connect",
+        "me-repos",
+        "me-sync"
       ],
       "top_bar": null,
       "nav_ui": null,
@@ -11726,6 +11730,11 @@
               "id": "calendar",
               "label": "Calendar",
               "icon": "calendar_month"
+            },
+            {
+              "id": "buro-repo",
+              "label": "Repo",
+              "icon": "account_tree"
             }
           ],
           "groups": [
@@ -11761,6 +11770,14 @@
               "pages": [
                 "events-list",
                 "calendar"
+              ]
+            },
+            {
+              "id": "repo",
+              "label": "Repo",
+              "icon": "account_tree",
+              "pages": [
+                "buro-repo"
               ]
             }
           ]
@@ -11839,6 +11856,11 @@
               "label": "Account",
               "icon": "account_circle",
               "action": "extapp:cloud-account"
+            },
+            {
+              "id": "vault-repo",
+              "label": "Repo",
+              "icon": "account_tree"
             }
           ]
         },
@@ -11992,6 +12014,11 @@
               "id": "data-notes",
               "label": "Notes",
               "icon": "edit_note"
+            },
+            {
+              "id": "data-repo",
+              "label": "Repo",
+              "icon": "account_tree"
             }
           ]
         },
@@ -12133,7 +12160,8 @@
               "label": "Memory",
               "icon": "psychology"
             }
-          ]
+          ],
+          "hosted": true
         },
         {
           "id": "me-profile",
@@ -12372,6 +12400,154 @@
               "file": "sync/sync-fleetdata",
               "group": "Activity",
               "caption": "the fleet data browser"
+            }
+          ],
+          "hosted": true
+        },
+        {
+          "id": "me-connect",
+          "label": "Connect",
+          "icon": "link",
+          "pages": [
+            {
+              "id": "pf-connect",
+              "label": "Connect",
+              "icon": "link"
+            }
+          ]
+        },
+        {
+          "id": "me-repos",
+          "label": "Repos",
+          "icon": "account_tree",
+          "pages": [
+            {
+              "id": "pf-repos-all",
+              "label": "All",
+              "icon": "account_tree"
+            },
+            {
+              "id": "pf-repos-cloudme",
+              "label": "Cloud Me",
+              "icon": "cloud"
+            }
+          ]
+        },
+        {
+          "id": "me-sync",
+          "label": "Sync",
+          "icon": "sync",
+          "pages": [
+            {
+              "id": "pf-sync",
+              "label": "Sync",
+              "icon": "sync"
+            }
+          ]
+        },
+        {
+          "id": "cfg-android",
+          "label": "Android",
+          "icon": "smartphone",
+          "pages": [
+            {
+              "id": "ha-android",
+              "label": "Android",
+              "icon": "smartphone"
+            },
+            {
+              "id": "ha-cloud-apps",
+              "label": "Cloud Apps",
+              "icon": "apps"
+            },
+            {
+              "id": "ha-phone-apps",
+              "label": "Phone Apps",
+              "icon": "smartphone"
+            },
+            {
+              "id": "ha-runbook",
+              "label": "Runbook",
+              "icon": "menu_book"
+            }
+          ]
+        },
+        {
+          "id": "cfg-desktop",
+          "label": "Desktop",
+          "icon": "computer",
+          "pages": [
+            {
+              "id": "ha-desktop",
+              "label": "Desktop",
+              "icon": "computer"
+            },
+            {
+              "id": "ha-cfg-desktop",
+              "label": "Fleet desktop",
+              "icon": "desktop_windows"
+            }
+          ]
+        },
+        {
+          "id": "cfg-infra",
+          "label": "Infra",
+          "icon": "dns",
+          "pages": [
+            {
+              "id": "ha-c3",
+              "label": "C3",
+              "icon": "cloud"
+            },
+            {
+              "id": "ha-cfg-infra",
+              "label": "Infra",
+              "icon": "dns"
+            },
+            {
+              "id": "ha-cfg-containers",
+              "label": "Containers",
+              "icon": "inventory_2"
+            },
+            {
+              "id": "ha-repos",
+              "label": "Repos",
+              "icon": "account_tree"
+            },
+            {
+              "id": "ha-backup",
+              "label": "Import / Export",
+              "icon": "folder"
+            },
+            {
+              "id": "ha-devices-mesh",
+              "label": "Mesh",
+              "icon": "lan"
+            },
+            {
+              "id": "ha-devices-peer-control",
+              "label": "Peer Control",
+              "icon": "lan"
+            },
+            {
+              "id": "ha-devices-backup",
+              "label": "Device backup",
+              "icon": "backup"
+            },
+            {
+              "id": "ha-devices-setup",
+              "label": "Setup",
+              "icon": "build"
+            },
+            {
+              "id": "ha-memory",
+              "label": "Memory",
+              "icon": "psychology"
+            },
+            {
+              "id": "configs-repo",
+              "label": "Repo",
+              "icon": "account_tree"
             }
           ]
         },

@@ -190,13 +190,13 @@
           "id": "myconfigs",
           "label": "Me - Configs",
           "icon": "ic_settings",
-          "target": "extapp:cloud-me#page:declarative/repos"
+          "target": "extapp:cloud-me#page:cfg-infra/ha-repos"
         },
         {
           "id": "myprofile",
           "label": "Me - Profile",
           "icon": "ic_account_circle",
-          "target": "extapp:cloud-me#page:me-profile/connect",
+          "target": "extapp:cloud-me#page:me-connect/pf-connect",
           "aliases": [
             "myconnect"
           ]
