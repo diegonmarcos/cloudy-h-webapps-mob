@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { BASE, cloudGroups } from './helpers';
 
@@ -66,8 +65,8 @@ test('?embed=1 home has the search bar (filters), All Apps and Smart Folders', a
 
 // #2148 (owner order 2026-12-17): Cloud > WebApps and Phone > WebApps are EMBEDDED WEBPAGES in the SuperApp. In the embed layout neither route may draw the
 // site's own tab rows (Apps | WebApps | Configs, and sub tabs) or the "Live on the device" placeholder; the body is the icon page.
-const WASM = JSON.parse(readFileSync(join(__dirname, '../../packages/cloudy-ui/nav/nav.json'), 'utf8')).apps.filter((a: { wasm?: string }) => a.wasm) as { id: string; wasm: string }[];
-const PHONE = JSON.parse(readFileSync(join(__dirname, '../../sites/cloudy-webapps/src/apps/phone-apps/phone-apps.json'), 'utf8')).groups.flatMap((g: { tiles: { id: string }[] }) => g.tiles) as { id: string; url: string | null }[];
+const WASM = JSON.parse(readFileSync('packages/cloudy-ui/nav/nav.json', 'utf8')).apps.filter((a: { wasm?: string }) => a.wasm) as { id: string; wasm: string }[];
+const PHONE = JSON.parse(readFileSync('sites/cloudy-webapps/src/apps/phone-apps/phone-apps.json', 'utf8')).groups.flatMap((g: { tiles: { id: string }[] }) => g.tiles) as { id: string; url: string | null }[];
 for (const route of ['/cloud/webapps/', '/phone/webapps/']) {
   test(`?embed=1 ${route}: no tab row, no sub tab row, no placeholder, only the icon page`, async ({ page }) => {
     await page.goto(`${BASE}${route}?embed=1`);
