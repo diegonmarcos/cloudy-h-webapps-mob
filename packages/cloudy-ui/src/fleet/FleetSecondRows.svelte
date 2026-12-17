@@ -45,8 +45,7 @@
   .chips { display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; min-width: 0; }
   .tab { display: flex; align-items: center; flex: none; min-width: var(--fleet-top2-tab-min-width); height: var(--fleet-top2-tab-height); padding: 0 var(--fleet-top2-idle-pad-h);
     border-radius: var(--fleet-top2-tab-radius); color: var(--f-ink-dim); text-decoration: none; justify-content: center; box-sizing: border-box; }
-  /* #1852 neutral selected chip: ink at alpha 0.14, ink label (Android NavBarTopSecondRow.kt SecondRowTone.selectedFill, ab_cloud-libs-shared/libs/ui-nav-bars, the 0.14f is hard-coded there), not ThemeColors.tabSelected */
-  .tab.on { background: color-mix(in srgb, var(--f-ink) 14%, transparent); color: var(--f-ink); padding: 0 var(--fleet-top2-selected-pad-h); }
+  .tab.on { background: var(--f-chip); color: var(--f-ink); padding: 0 var(--fleet-top2-selected-pad-h); }
   .lbl { padding-left: 6px; font: 500 var(--fleet-top2-label) / normal var(--type-family-sans); white-space: nowrap; }
   .on .lbl { font-weight: 700; }
   .scrim { position: fixed; inset: 0; z-index: 30; }
