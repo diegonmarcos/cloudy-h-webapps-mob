@@ -67,6 +67,12 @@
     --f-on-tab-selected: var(--fleet-theme-dark-on-tab-selected); --f-tab-strip: var(--fleet-theme-dark-tab-strip);
     --f-bar-fill: var(--fleet-searchhtml-fill-dark); --f-bar-border: var(--fleet-searchhtml-border-dark); --f-bar-accent: var(--fleet-searchhtml-accent-dark); --f-bar-idle: var(--fleet-searchhtml-idle-dark); }
   /* Kit text inside a fleet app follows the page's ink (light pages drew white-on-light rows before) */
+  /* the second-row chip, shared by FleetSecondRow and FleetSecondRows (one copy in the CSS budget) */
+  .fleet :global(.f2t) { display: flex; align-items: center; justify-content: center; flex: none; min-width: var(--fleet-top2-tab-min-width); height: var(--fleet-top2-tab-height);
+    padding: 0 var(--fleet-top2-idle-pad-h); border-radius: var(--fleet-top2-tab-radius); color: var(--f-ink-dim); text-decoration: none; box-sizing: border-box; }
+  .fleet :global(.f2t.on) { background: var(--f-chip); color: var(--f-ink); padding: 0 var(--fleet-top2-selected-pad-h); }
+  .fleet :global(.f2l) { padding-left: 6px; font: 500 var(--fleet-top2-label) / normal var(--type-family-sans); white-space: nowrap; }
+  .fleet :global(.on .f2l) { font-weight: 700; }
   .fleet :global(> *) { --role-text-primary: var(--f-ink); --role-text-secondary: var(--f-ink-dim); }
   .fleet.light {
     --f-top: var(--fleet-theme-light-top); --f-bottom: var(--fleet-theme-light-bottom); --f-ink: var(--fleet-theme-light-ink); --f-ink-dim: var(--fleet-theme-light-ink-dim);

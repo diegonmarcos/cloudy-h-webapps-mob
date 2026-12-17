@@ -25,8 +25,8 @@
         <div class="chips">
           {#each g.pages as p, i (p.id)}
             {#if i > 0 && p.separatorBefore}<span class="bar">|</span>{/if}
-            <svelte:element this={p.href ? 'a' : 'span'} class="tab" class:on={p.id === selected} href={p.href} aria-label={p.label}>
-              <Icon set="fleet" name={p.icon} size={16} />{#if !compact || p.id === selected}<span class="lbl">{p.label}</span>{/if}
+            <svelte:element this={p.href ? 'a' : 'span'} class="tab f2t" class:on={p.id === selected} href={p.href} aria-label={p.label}>
+              <Icon set="fleet" name={p.icon} size={16} />{#if !compact || p.id === selected}<span class="lbl f2l">{p.label}</span>{/if}
             </svelte:element>
           {/each}
         </div>
@@ -43,11 +43,6 @@
   .label { height: var(--fleet-top2-tab-height); padding: 0 var(--fleet-top2-selected-pad-h); background: none; border: 0; color: var(--f-on-island); font: 600 14px var(--type-family-sans); white-space: nowrap; cursor: pointer; width: 100%; }
   .bar { color: var(--f-ink-dim); align-self: center; padding: 0 2px; }
   .chips { display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; min-width: 0; }
-  .tab { display: flex; align-items: center; flex: none; min-width: var(--fleet-top2-tab-min-width); height: var(--fleet-top2-tab-height); padding: 0 var(--fleet-top2-idle-pad-h);
-    border-radius: var(--fleet-top2-tab-radius); color: var(--f-ink-dim); text-decoration: none; justify-content: center; box-sizing: border-box; }
-  .tab.on { background: var(--f-chip); color: var(--f-ink); padding: 0 var(--fleet-top2-selected-pad-h); }
-  .lbl { padding-left: 6px; font: 500 var(--fleet-top2-label) / normal var(--type-family-sans); white-space: nowrap; }
-  .on .lbl { font-weight: 700; }
   .scrim { position: fixed; inset: 0; z-index: 30; }
   .dd { position: absolute; z-index: 31; top: 100%; left: 0; width: 240px; overflow-y: auto;
     max-height: max(var(--nav-dropdown-min-height), calc(100dvh - var(--dd-top) - env(safe-area-inset-bottom, 0px) - var(--nav-dropdown-screen-margin))); background: var(--f-island); border-radius: 12px; box-shadow: 0 8px 24px #0008; }
