@@ -59,7 +59,7 @@
 </div>
 
 <style>
-  .fleet { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; color: var(--f-ink); font-family: var(--type-family-sans);
+  .fleet { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; color: var(--f-ink); font-family: var(--type-family-sans); --f-chip: color-mix(in srgb, var(--f-ink) 14%, transparent); /* Android SecondRowTone.selectedFill: ink at 0.14f (NavBarTopSecondRow.kt) */
     background: linear-gradient(180deg, var(--f-top), var(--f-bottom));
     --f-top: var(--fleet-theme-dark-top); --f-bottom: var(--fleet-theme-dark-bottom); --f-ink: var(--fleet-theme-dark-ink); --f-ink-dim: var(--fleet-theme-dark-ink-dim);
     --f-island: var(--fleet-theme-dark-island); --f-on-island: var(--fleet-theme-dark-on-island); --f-island-border: var(--fleet-theme-dark-island-border);
