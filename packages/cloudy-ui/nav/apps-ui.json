@@ -2547,6 +2547,12 @@
               "label": "Mounted drive folder",
               "repo_dir": "cloud-me-pvt-vault",
               "hint": "pick the folder that holds the repos (a Cloud Drive folder, or an external drive mounted through Cloud Drive), or the vault repo folder itself"
+            },
+            {
+              "kind": "external_drive",
+              "label": "External drive (USB / OTG)",
+              "repo_dir": "cloud-me-pvt-vault",
+              "hint": "pick the folder on the external drive (a USB pendrive on OTG, an SD card) that holds the repos, or the vault repo folder itself; the app reads the credentials from it with no forge and no sign-in"
             }
           ]
         },
@@ -2914,14 +2920,14 @@
           "buro/c3": "declarative/c3",
           "buro/backup": "declarative/backup",
           "declarative/connect": "me-profile/connect",
-          "declarative/connect-signin": "me-profile/connect-signin",
-          "declarative/connect-signin-providers": "me-profile/connect-signin-providers",
-          "declarative/connect-signin-hub": "me-profile/connect-signin-hub",
+          "declarative/connect-signin": "me-profile/connect",
+          "declarative/connect-signin-providers": "me-profile/connect",
+          "declarative/connect-signin-hub": "me-profile/connect",
           "declarative/connect-signin-way": "me-profile/connect-signin-way",
           "declarative/connect-signin-settings": "me-profile/connect-signin-settings",
           "declarative/connect-keys": "me-profile/connect-keys",
           "declarative/connect-repos": "me-profile/connect-repos",
-          "declarative/connect-drive": "me-profile/connect-drive",
+          "declarative/connect-drive": "me-profile/profile-repos",
           "declarative/connect-drive-setup": "me-profile/connect-drive-setup",
           "declarative/connect-git": "me-profile/connect-git",
           "declarative/connect-rclone": "me-profile/connect-rclone",
@@ -2929,10 +2935,18 @@
           "declarative/connect-fsync": "me-profile/connect-fsync",
           "declarative/sync": "me-profile/sync",
           "declarative/sync-drift": "me-profile/sync-drift",
-          "declarative/sync-now": "me-profile/sync-now",
-          "declarative/sync-health": "me-profile/sync-health",
+          "declarative/sync-now": "me-profile/sync",
+          "declarative/sync-health": "me-profile/sync-health-connections",
           "declarative/sync-activity": "me-profile/sync-activity",
-          "declarative/me-profile": "me-profile/connect"
+          "declarative/me-profile": "me-profile/connect",
+          "me-profile/connect-signin": "me-profile/connect",
+          "me-profile/connect-signin-providers": "me-profile/connect",
+          "me-profile/connect-signin-hub": "me-profile/connect",
+          "me-profile/connect-drive": "me-profile/profile-repos",
+          "me-profile/connect-source": "me-profile/connect",
+          "declarative/connect-source": "me-profile/connect",
+          "me-profile/sync-now": "me-profile/sync",
+          "me-profile/sync-health": "me-profile/sync-health-connections"
         }
       },
       "account_parity": {
@@ -3040,7 +3054,7 @@
           "ui_page": "repos"
         },
         "connect/hub": {
-          "me": "me-profile/connect-signin-hub",
+          "me": "me-profile/connect",
           "mode": "native_page",
           "account_page": "signin_hub"
         },
@@ -3055,34 +3069,29 @@
           "account_page": "signin_settings"
         },
         "connect/import-configs": {
-          "me": "me-profile/sync-now",
+          "me": "me-profile/sync-import-configs",
           "mode": "native_page",
-          "account_page": "sync_now",
-          "tab": "import-configs"
+          "account_page": "import_configs"
         },
         "connect/push": {
-          "me": "me-profile/sync-now",
+          "me": "me-profile/sync-push",
           "mode": "native_page",
-          "account_page": "sync_now",
-          "tab": "push"
+          "account_page": "push"
         },
         "connect/connections": {
-          "me": "me-profile/sync-health",
+          "me": "me-profile/sync-health-connections",
           "mode": "native_page",
-          "account_page": "health",
-          "tab": "connections"
+          "account_page": "health_connections"
         },
         "connect/apps": {
-          "me": "me-profile/sync-health",
+          "me": "me-profile/sync-health-apps",
           "mode": "native_page",
-          "account_page": "health",
-          "tab": "apps"
+          "account_page": "health_apps"
         },
         "connect/endpoints": {
-          "me": "me-profile/sync-health",
+          "me": "me-profile/sync-health-endpoints",
           "mode": "native_page",
-          "account_page": "health",
-          "tab": "endpoints"
+          "account_page": "health_endpoints"
         },
         "connect/drive": {
           "me": "me-profile/connect-drive-setup",
@@ -3136,22 +3145,19 @@
           "tab": "me"
         },
         "devices/files": {
-          "me": "me-profile/sync-drift",
+          "me": "me-profile/sync-drift-files",
           "mode": "native_page",
-          "account_page": "drift",
-          "tab": "files"
+          "account_page": "drift_files"
         },
         "devices/working": {
-          "me": "me-profile/sync-drift",
+          "me": "me-profile/sync-drift-working",
           "mode": "native_page",
-          "account_page": "drift",
-          "tab": "working"
+          "account_page": "drift_working"
         },
         "devices/diff": {
-          "me": "me-profile/sync-drift",
+          "me": "me-profile/sync-drift-diff",
           "mode": "native_page",
-          "account_page": "drift",
-          "tab": "diff"
+          "account_page": "drift_diff"
         },
         "activity/activity": {
           "me": "me-profile/sync-activity",
@@ -3159,10 +3165,9 @@
           "account_page": "activity"
         },
         "activity/fleetdata": {
-          "me": "me-profile/sync-activity",
+          "me": "me-profile/sync-fleetdata",
           "mode": "native_page",
-          "account_page": "activity",
-          "tab": "fleetdata"
+          "account_page": "fleet_data"
         },
         "configs/general": {
           "me": "configs/general",
@@ -5871,6 +5876,9 @@
           "domains": "infra_domains",
           "domains_public": "infra_domains",
           "projects": "projects_status",
+          "stores_workflow": "stores_runs",
+          "stores_releases": "stores_runs",
+          "stores_deployments": "stores_runs",
           "stores_home": "stores_runs",
           "stores_workflows": "stores_runs",
           "stores_gh_releases": "stores_runs",
@@ -5880,9 +5888,9 @@
           "mail_topology_inbound": "mail_state",
           "mail_topology_outbound": "mail_state",
           "ops_health": "ops_uptime",
-          "ops_health_uptime": "ops_uptime",
-          "ops_health_health": "ops_reports",
-          "ops_health_tests": "ops_reports"
+          "ops_health_summary": "ops_uptime",
+          "ops_health_infra": "ops_uptime",
+          "ops_health_engines": "ops_reports"
         }
       },
       "aliases": {
@@ -5894,6 +5902,14 @@
           "services": "projects"
         },
         "pages": {
+          "stores_factory": "stores/stores_deployments_drift",
+          "stores_registry": "stores/stores_releases_binaries",
+          "stores_matrix": "stores/stores_deployments_drift",
+          "stores_artifact": "stores/stores_workflow_apps",
+          "stores_host": "stores/stores_deployments_drift",
+          "stores_host_catalog": "stores/stores_deployments_drift",
+          "stores_host_installed": "stores/stores_deployments_drift",
+          "stores_host_history": "stores/stores_deployments_drift",
           "analytics_matomo": "ops/analytics",
           "analytics_umami": "ops/analytics",
           "public": "containers/all_table",
@@ -5919,8 +5935,8 @@
           "mail_topo": "projects/mail",
           "release": "stores/stores_gh_releases",
           "agents": "stores/stores_agents",
-          "observability": "ops/alerts_stack",
-          "health": "ops/ops_health_health",
+          "observability": "ops/alerts_infra",
+          "health": "ops/ops_health_summary",
           "dagu": "stores/stores_dagu",
           "mesh": "network/net_wgmesh",
           "net_mesh": "network/net_wgmesh",
@@ -5947,10 +5963,37 @@
           "net_wgmesh": "network/net_wgmesh",
           "net_network": "network/net_network",
           "net_security": "network/net_security",
-          "obs_metrics": "ops/ops_health_metrics",
-          "obs_alerts": "ops/alerts_alerts",
-          "obs_notify": "ops/alerts_notify",
-          "obs_stack": "ops/alerts_stack"
+          "obs_metrics": "ops/ops_health_infra",
+          "obs_alerts": "ops/alerts_infra",
+          "obs_notify": "ops/alerts_infra",
+          "obs_stack": "ops/alerts_infra",
+          "alerts_stack": "ops/alerts_infra",
+          "alerts_alerts": "ops/alerts_infra",
+          "alerts_notify": "ops/alerts_infra",
+          "ops_health_probe_url": "ops/ops_health_services",
+          "ops_health_probe_ip": "ops/ops_health_services",
+          "ops_health_probe_svc": "ops/ops_health_services",
+          "ops_health_probe_api": "ops/ops_health_services",
+          "ops_health_checks": "ops/ops_health_summary",
+          "ops_health_checks_summary": "ops/ops_health_summary",
+          "ops_health_checks_table": "ops/ops_health_summary",
+          "ops_health_checks_more": "ops/ops_health_summary",
+          "ops_health_checks_cause": "ops/ops_health_summary",
+          "ops_health_checks_lights": "ops/ops_health_services",
+          "ops_health_checks_profile": "ops/ops_health_services",
+          "ops_health_checks_containers": "ops/ops_health_containers",
+          "ops_health_checks_vms": "ops/ops_health_infra",
+          "ops_health_checks_mesh": "ops/ops_health_infra",
+          "ops_health_uptime": "ops/ops_health_infra",
+          "ops_health_health": "ops/ops_health_summary",
+          "ops_health_metrics": "ops/ops_health_infra",
+          "ops_health_tests": "ops/ops_health_engines",
+          "ops_health_tests_declared": "ops/ops_health_engines",
+          "ops_health_tests_engines": "ops/ops_health_engines",
+          "ops_health_tests_full": "ops/ops_health_engines",
+          "ops_health_tests_vms": "ops/ops_health_engines",
+          "ops_health_tests_services": "ops/ops_health_engines",
+          "ops_health_tests_suites": "ops/ops_health_engines"
         }
       },
       "projects_nav": {
@@ -6137,7 +6180,12 @@
       },
       "icon_default": "ic_p_c3_stack",
       "c3_ops": {
-        "base_url": "https://c3-pvt.diegonmarcos.com/c3-infra-api"
+        "base_url": "https://c3-pvt.diegonmarcos.com/c3-infra-api",
+        "mesh_urls": [
+          "http://c3-infra-api.mesh.diegonmarcos.com:8081",
+          "http://10.1.0.4:8081",
+          "http://10.0.0.6:8081"
+        ]
       },
       "topology": {
         "views": [
@@ -6737,6 +6785,11 @@
       },
       "ntfy": {
         "base_url": "http://10.0.0.6:8090",
+        "mesh_urls": [
+          "http://10.1.0.4:8090",
+          "http://10.0.0.6:8090"
+        ],
+        "public_url": "https://c3-pvt.diegonmarcos.com/ntfy",
         "web_base_url": "https://rss.diegonmarcos.com",
         "poll_window": "24h",
         "scopes": [
@@ -6871,6 +6924,18 @@
       }
     },
     "cloud-c3-webserver": {
+      "service_pages": [
+        "pages_status",
+        "pages_exposure",
+        "api_status",
+        "api_exposure",
+        "sshd_status",
+        "sshd_exposure",
+        "adb_home",
+        "adb_exposure",
+        "server_status",
+        "server_exposure"
+      ],
       "configs_ui": [
         "nav_ui"
       ]
@@ -10117,6 +10182,12 @@
               "label": "Mounted drive folder",
               "repo_dir": "cloud-me-pvt-vault",
               "hint": "pick the folder that holds the repos (a Cloud Drive folder, or an external drive mounted through Cloud Drive), or the vault repo folder itself"
+            },
+            {
+              "kind": "external_drive",
+              "label": "External drive (USB / OTG)",
+              "repo_dir": "cloud-me-pvt-vault",
+              "hint": "pick the folder on the external drive (a USB pendrive on OTG, an SD card) that holds the repos, or the vault repo folder itself; the app reads the credentials from it with no forge and no sign-in"
             }
           ]
         },
@@ -10237,10 +10308,10 @@
         "fleet": "me",
         "activity": ".MainActivity",
         "extra": "shortcut_action",
-        "caption": "Open in Cloud Me > Profile > Connect",
+        "caption": "Open in Cloud Me > Profile > Repos > Drive connections",
         "missing": "Cloud Me is not installed",
         "pages": {
-          "drive": "page:me-profile/connect-drive",
+          "drive": "page:me-profile/connect-drive-setup",
           "git": "page:me-profile/connect-git",
           "fsync": "page:me-profile/connect-fsync",
           "mounts": "page:me-profile/connect-rclone"
@@ -10255,7 +10326,8 @@
           "push",
           "handKeys",
           "heldRepos",
-          "cloneRepo"
+          "cloneRepo",
+          "remoteOf"
         ],
         "async": [
           "commit",

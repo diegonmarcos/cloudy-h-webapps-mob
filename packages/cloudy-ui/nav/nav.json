@@ -1559,8 +1559,9 @@
             "id": "webapps",
             "label": "WebApps",
             "icon": "ic_world",
+            "no_subtabs": true,
             "webapps_base": "https://diegonmarcos.github.io/cloud-webapps",
-            "webapps_path": "?embed=1"
+            "webapps_path": "cloud/webapps/?embed=1"
           },
           {
             "id": "configs",
@@ -2101,7 +2102,7 @@
                 "id": "configs-account",
                 "label": "Account",
                 "icon": "ic_p_accounts",
-                "target": "extapp:cloud-account"
+                "target": "page:config/profile"
               },
               {
                 "id": "configs-sep-3",
@@ -2123,7 +2124,7 @@
                 "id": "configs-profile",
                 "label": "Profile",
                 "icon": "ic_person",
-                "target": "extapp:cloud-account"
+                "target": "page:config/profile"
               },
               {
                 "id": "configs-about",
@@ -2240,6 +2241,803 @@
           "title": "Last Apps",
           "limit": 21
         },
+        "tile_groups_configs": [
+          {
+            "title": "Connectivity",
+            "wrap": true,
+            "tiles": [
+              {
+                "id": "wifi",
+                "label": "Wi-Fi",
+                "icon": "ic_wifi",
+                "tiles": [
+                  {
+                    "id": "wifi-wifi",
+                    "label": "Wi-Fi",
+                    "icon": "ic_wifi",
+                    "target": "intent:#Intent;action=android.settings.WIFI_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "wifi-saved",
+                    "label": "Saved networks",
+                    "icon": "ic_file_stack",
+                    "target": "intent:#Intent;action=android.settings.WIFI_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "wifi-hotspot",
+                    "label": "Hotspot & tethering",
+                    "icon": "ic_hub",
+                    "target": "intent:#Intent;action=android.settings.TETHER_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.WIRELESS_SETTINGS;end"
+                  },
+                  {
+                    "id": "wifi-dns",
+                    "label": "Private DNS",
+                    "icon": "ic_act_shield",
+                    "target": "intent:#Intent;action=android.settings.WIRELESS_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "wifi-ip",
+                    "label": "Wi-Fi IP settings",
+                    "icon": "ic_world",
+                    "target": "intent:#Intent;action=android.settings.WIFI_IP_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.WIFI_SETTINGS;end"
+                  },
+                  {
+                    "id": "wifi-panel",
+                    "label": "Internet panel",
+                    "icon": "ic_ctl_wifi",
+                    "target": "intent:#Intent;action=android.settings.panel.action.INTERNET_CONNECTIVITY;end",
+                    "fallback": "intent:#Intent;action=android.settings.WIFI_SETTINGS;end"
+                  }
+                ]
+              },
+              {
+                "id": "mobile-net",
+                "label": "Mobile network",
+                "icon": "ic_ctl_mobile_data",
+                "tiles": [
+                  {
+                    "id": "mobile",
+                    "label": "Mobile data",
+                    "icon": "ic_ctl_mobile_data",
+                    "target": "intent:#Intent;action=android.settings.DATA_ROAMING_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.WIRELESS_SETTINGS;end"
+                  },
+                  {
+                    "id": "mobile-usage",
+                    "label": "Data usage",
+                    "icon": "ic_database",
+                    "target": "intent:#Intent;action=android.settings.DATA_USAGE_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.DATA_ROAMING_SETTINGS;end"
+                  },
+                  {
+                    "id": "mobile-sims",
+                    "label": "SIMs & network",
+                    "icon": "ic_p_vault_id",
+                    "target": "intent:#Intent;action=android.settings.NETWORK_OPERATOR_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.WIRELESS_SETTINGS;end"
+                  },
+                  {
+                    "id": "mobile-network",
+                    "label": "Network & internet",
+                    "icon": "ic_world",
+                    "target": "intent:#Intent;action=android.settings.WIRELESS_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  }
+                ]
+              },
+              {
+                "id": "bt",
+                "label": "Bluetooth",
+                "icon": "ic_route_bluetooth",
+                "tiles": [
+                  {
+                    "id": "bluetooth",
+                    "label": "Bluetooth",
+                    "icon": "ic_route_bluetooth",
+                    "target": "intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "bt-devices",
+                    "label": "Connected devices",
+                    "icon": "ic_devices",
+                    "target": "intent:#Intent;action=android.settings.CONNECTED_DEVICE_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end"
+                  },
+                  {
+                    "id": "bt-pair",
+                    "label": "Pair new device",
+                    "icon": "ic_p_add",
+                    "target": "intent:#Intent;action=android.settings.BLUETOOTH_PAIRING_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end"
+                  }
+                ]
+              },
+              {
+                "id": "nfc",
+                "label": "NFC",
+                "icon": "ic_p_vault_id",
+                "tiles": [
+                  {
+                    "id": "nfc-nfc",
+                    "label": "NFC",
+                    "icon": "ic_p_vault_id",
+                    "target": "intent:#Intent;action=android.settings.NFC_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.WIRELESS_SETTINGS;end"
+                  },
+                  {
+                    "id": "nfc-pay",
+                    "label": "Tap & pay",
+                    "icon": "ic_wallet",
+                    "target": "intent:#Intent;action=android.settings.NFC_PAYMENT_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.NFC_SETTINGS;end"
+                  }
+                ]
+              },
+              {
+                "id": "vpn",
+                "label": "VPN",
+                "icon": "ic_wg",
+                "target": "intent:#Intent;action=android.settings.VPN_SETTINGS;end",
+                "fallback": "intent:#Intent;action=android.settings.WIRELESS_SETTINGS;end"
+              },
+              {
+                "id": "airplane",
+                "label": "Airplane mode",
+                "icon": "ic_ctl_airplane",
+                "target": "intent:#Intent;action=android.settings.AIRPLANE_MODE_SETTINGS;end",
+                "fallback": "intent:#Intent;action=android.settings.WIRELESS_SETTINGS;end"
+              },
+              {
+                "id": "cast",
+                "label": "Cast",
+                "icon": "ic_devices",
+                "target": "intent:#Intent;action=android.settings.CAST_SETTINGS;end",
+                "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+              }
+            ]
+          },
+          {
+            "title": "Display & Sound",
+            "wrap": true,
+            "tiles": [
+              {
+                "id": "display-f",
+                "label": "Display",
+                "icon": "ic_device_desktop",
+                "tiles": [
+                  {
+                    "id": "display",
+                    "label": "Display",
+                    "icon": "ic_device_desktop",
+                    "target": "intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "dark-mode",
+                    "label": "Dark mode",
+                    "icon": "ic_nav_screensaver",
+                    "target": "intent:#Intent;action=android.settings.DARK_THEME_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end"
+                  },
+                  {
+                    "id": "brightness",
+                    "label": "Brightness",
+                    "icon": "ic_ctl_brightness",
+                    "target": "intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "font-size",
+                    "label": "Font size",
+                    "icon": "ic_subject",
+                    "target": "intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "screen-timeout",
+                    "label": "Screen timeout",
+                    "icon": "ic_nav_screensaver",
+                    "target": "intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "night-light",
+                    "label": "Night light",
+                    "icon": "ic_ctl_brightness",
+                    "target": "intent:#Intent;action=android.settings.NIGHT_DISPLAY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end"
+                  },
+                  {
+                    "id": "screen-saver",
+                    "label": "Screen saver",
+                    "icon": "ic_nav_screensaver",
+                    "target": "intent:#Intent;action=android.settings.DREAM_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end"
+                  }
+                ]
+              },
+              {
+                "id": "sound-f",
+                "label": "Sound",
+                "icon": "ic_route_speaker",
+                "tiles": [
+                  {
+                    "id": "sound",
+                    "label": "Sound",
+                    "icon": "ic_route_speaker",
+                    "target": "intent:#Intent;action=android.settings.SOUND_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "volume",
+                    "label": "Volume",
+                    "icon": "ic_ctl_vibration",
+                    "target": "intent:#Intent;action=android.settings.panel.action.VOLUME;end",
+                    "fallback": "intent:#Intent;action=android.settings.SOUND_SETTINGS;end"
+                  },
+                  {
+                    "id": "dnd",
+                    "label": "Do Not Disturb",
+                    "icon": "ic_nav_dnd",
+                    "target": "intent:#Intent;action=android.settings.ZEN_MODE_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SOUND_SETTINGS;end"
+                  }
+                ]
+              },
+              {
+                "id": "notif-f",
+                "label": "Notifications",
+                "icon": "ic_stat_notify",
+                "tiles": [
+                  {
+                    "id": "notifications",
+                    "label": "Notifications",
+                    "icon": "ic_stat_notify",
+                    "target": "intent:#Intent;action=android.settings.ALL_APPS_NOTIFICATION_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SOUND_SETTINGS;end"
+                  },
+                  {
+                    "id": "app-notifications",
+                    "label": "App notifications (this app)",
+                    "icon": "ic_stat_notify",
+                    "target": "intent:#Intent;action=android.settings.APP_NOTIFICATION_SETTINGS;S.android.provider.extra.APP_PACKAGE=com.diegonmarcos.superapp;end",
+                    "fallback": "intent:#Intent;action=android.settings.ALL_APPS_NOTIFICATION_SETTINGS;end"
+                  },
+                  {
+                    "id": "notif-access",
+                    "label": "Notification access",
+                    "icon": "ic_key",
+                    "target": "intent:#Intent;action=android.settings.NOTIFICATION_LISTENER_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.ALL_APPS_NOTIFICATION_SETTINGS;end"
+                  },
+                  {
+                    "id": "dnd-access",
+                    "label": "Do Not Disturb access",
+                    "icon": "ic_nav_dnd",
+                    "target": "intent:#Intent;action=android.settings.NOTIFICATION_POLICY_ACCESS_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.ALL_APPS_NOTIFICATION_SETTINGS;end"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Power & Storage",
+            "wrap": true,
+            "tiles": [
+              {
+                "id": "battery-f",
+                "label": "Battery",
+                "icon": "ic_battery",
+                "tiles": [
+                  {
+                    "id": "battery",
+                    "label": "Battery",
+                    "icon": "ic_p_health_vitals",
+                    "target": "intent:#Intent;action=android.settings.BATTERY_SAVER_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "battery-usage",
+                    "label": "Battery usage",
+                    "icon": "ic_battery",
+                    "target": "intent:#Intent;action=android.intent.action.POWER_USAGE_SUMMARY;end",
+                    "fallback": "intent:#Intent;action=android.settings.BATTERY_SAVER_SETTINGS;end"
+                  },
+                  {
+                    "id": "battery-opt",
+                    "label": "Battery optimization",
+                    "icon": "ic_nav_powersave",
+                    "target": "intent:#Intent;action=android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.BATTERY_SAVER_SETTINGS;end"
+                  },
+                  {
+                    "id": "power-saver",
+                    "label": "Power saver",
+                    "icon": "ic_nav_powersave",
+                    "target": "intent:#Intent;action=android.settings.BATTERY_SAVER_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  }
+                ]
+              },
+              {
+                "id": "storage-f",
+                "label": "Storage",
+                "icon": "ic_database",
+                "tiles": [
+                  {
+                    "id": "storage",
+                    "label": "Storage",
+                    "icon": "ic_database",
+                    "target": "intent:#Intent;action=android.settings.INTERNAL_STORAGE_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "storage-manage",
+                    "label": "Manage storage",
+                    "icon": "ic_file_stack",
+                    "target": "intent:#Intent;action=android.os.storage.action.MANAGE_STORAGE;end",
+                    "fallback": "intent:#Intent;action=android.settings.INTERNAL_STORAGE_SETTINGS;end"
+                  },
+                  {
+                    "id": "memory",
+                    "label": "Memory",
+                    "icon": "ic_database",
+                    "target": "intent:#Intent;action=android.settings.MEMORY_CARD_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.INTERNAL_STORAGE_SETTINGS;end"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Apps",
+            "wrap": true,
+            "tiles": [
+              {
+                "id": "apps-f",
+                "label": "Apps",
+                "icon": "ic_mode_apps",
+                "tiles": [
+                  {
+                    "id": "apps",
+                    "label": "Apps",
+                    "icon": "ic_mode_apps",
+                    "target": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "apps-all",
+                    "label": "All apps",
+                    "icon": "ic_apps",
+                    "target": "intent:#Intent;action=android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end"
+                  },
+                  {
+                    "id": "apps-default",
+                    "label": "Default apps",
+                    "icon": "ic_p_rules",
+                    "target": "intent:#Intent;action=android.settings.MANAGE_DEFAULT_APPS_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end"
+                  },
+                  {
+                    "id": "apps-home",
+                    "label": "Home app",
+                    "icon": "ic_home",
+                    "target": "intent:#Intent;action=android.settings.HOME_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.MANAGE_DEFAULT_APPS_SETTINGS;end"
+                  },
+                  {
+                    "id": "app-info",
+                    "label": "App info (this app)",
+                    "icon": "ic_info",
+                    "target": "intent:#Intent;action=android.settings.APPLICATION_DETAILS_SETTINGS;data=package:com.diegonmarcos.superapp;end",
+                    "fallback": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end"
+                  },
+                  {
+                    "id": "app-permissions",
+                    "label": "App permissions (this app)",
+                    "icon": "ic_lock",
+                    "target": "intent:#Intent;action=android.intent.action.MANAGE_APP_PERMISSIONS;S.android.intent.extra.PACKAGE_NAME=com.diegonmarcos.superapp;end",
+                    "fallback": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end"
+                  }
+                ]
+              },
+              {
+                "id": "special-f",
+                "label": "Special app access",
+                "icon": "ic_act_shield",
+                "tiles": [
+                  {
+                    "id": "sp-files",
+                    "label": "All files access",
+                    "icon": "ic_file_stack",
+                    "target": "intent:#Intent;action=android.settings.MANAGE_ALL_FILES_ACCESS_PERMISSION;end",
+                    "fallback": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end"
+                  },
+                  {
+                    "id": "sp-usage",
+                    "label": "Usage access",
+                    "icon": "ic_p_health_activity",
+                    "target": "intent:#Intent;action=android.settings.USAGE_ACCESS_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end"
+                  },
+                  {
+                    "id": "sp-overlay",
+                    "label": "Display over other apps",
+                    "icon": "ic_device_desktop",
+                    "target": "intent:#Intent;action=android.settings.MANAGE_OVERLAY_PERMISSION;data=package:com.diegonmarcos.superapp;end",
+                    "fallback": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end"
+                  },
+                  {
+                    "id": "sp-unknown",
+                    "label": "Install unknown apps",
+                    "icon": "ic_system_update",
+                    "target": "intent:#Intent;action=android.settings.MANAGE_UNKNOWN_APP_SOURCES;data=package:com.diegonmarcos.superapp;end",
+                    "fallback": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end"
+                  },
+                  {
+                    "id": "sp-write",
+                    "label": "Modify system settings",
+                    "icon": "ic_settings",
+                    "target": "intent:#Intent;action=android.settings.MANAGE_WRITE_SETTINGS;data=package:com.diegonmarcos.superapp;end",
+                    "fallback": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end"
+                  },
+                  {
+                    "id": "sp-alarms",
+                    "label": "Alarms & reminders",
+                    "icon": "ic_calendar",
+                    "target": "intent:#Intent;action=android.settings.REQUEST_SCHEDULE_EXACT_ALARM;data=package:com.diegonmarcos.superapp;end",
+                    "fallback": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end"
+                  },
+                  {
+                    "id": "sp-admin",
+                    "label": "Device admin apps",
+                    "icon": "ic_key",
+                    "target": "intent:#Intent;action=android.settings.SECURITY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "sp-notif",
+                    "label": "Notification access",
+                    "icon": "ic_stat_notify",
+                    "target": "intent:#Intent;action=android.settings.NOTIFICATION_LISTENER_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end"
+                  },
+                  {
+                    "id": "sp-dnd",
+                    "label": "Do Not Disturb access",
+                    "icon": "ic_nav_dnd",
+                    "target": "intent:#Intent;action=android.settings.NOTIFICATION_POLICY_ACCESS_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end"
+                  },
+                  {
+                    "id": "sp-a11y",
+                    "label": "Accessibility services",
+                    "icon": "ic_p_health_body",
+                    "target": "intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end"
+                  },
+                  {
+                    "id": "sp-battery",
+                    "label": "Unrestricted battery",
+                    "icon": "ic_nav_powersave",
+                    "target": "intent:#Intent;action=android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Privacy & Security",
+            "wrap": true,
+            "tiles": [
+              {
+                "id": "security-f",
+                "label": "Security",
+                "icon": "ic_lock",
+                "tiles": [
+                  {
+                    "id": "security",
+                    "label": "Security",
+                    "icon": "ic_lock",
+                    "target": "intent:#Intent;action=android.settings.SECURITY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "screen-lock",
+                    "label": "Screen lock",
+                    "icon": "ic_nav_lock",
+                    "target": "intent:#Intent;action=android.app.action.SET_NEW_PASSWORD;end",
+                    "fallback": "intent:#Intent;action=android.settings.SECURITY_SETTINGS;end"
+                  },
+                  {
+                    "id": "biometrics",
+                    "label": "Biometrics",
+                    "icon": "ic_p_vault_totp",
+                    "target": "intent:#Intent;action=android.settings.BIOMETRIC_ENROLL;end",
+                    "fallback": "intent:#Intent;action=android.settings.SECURITY_SETTINGS;end"
+                  },
+                  {
+                    "id": "credentials",
+                    "label": "Encryption & credentials",
+                    "icon": "ic_vault",
+                    "target": "intent:#Intent;action=android.settings.SECURITY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  }
+                ]
+              },
+              {
+                "id": "privacy-f",
+                "label": "Privacy",
+                "icon": "ic_p_identities",
+                "tiles": [
+                  {
+                    "id": "privacy",
+                    "label": "Privacy",
+                    "icon": "ic_p_identities",
+                    "target": "intent:#Intent;action=android.settings.PRIVACY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "perm-manager",
+                    "label": "Permission manager",
+                    "icon": "ic_act_shield",
+                    "target": "intent:#Intent;action=android.intent.action.MANAGE_PERMISSIONS;end",
+                    "fallback": "intent:#Intent;action=android.settings.PRIVACY_SETTINGS;end"
+                  },
+                  {
+                    "id": "perm-usage",
+                    "label": "Permission usage",
+                    "icon": "ic_p_logs",
+                    "target": "intent:#Intent;action=android.intent.action.REVIEW_PERMISSION_USAGE;end",
+                    "fallback": "intent:#Intent;action=android.intent.action.MANAGE_PERMISSIONS;end"
+                  }
+                ]
+              },
+              {
+                "id": "location-f",
+                "label": "Location",
+                "icon": "ic_map_pin",
+                "tiles": [
+                  {
+                    "id": "location",
+                    "label": "Location",
+                    "icon": "ic_map_pin",
+                    "target": "intent:#Intent;action=android.settings.LOCATION_SOURCE_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "location-services",
+                    "label": "Location services",
+                    "icon": "ic_maps",
+                    "target": "intent:#Intent;action=android.settings.LOCATION_SOURCE_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "System",
+            "wrap": true,
+            "tiles": [
+              {
+                "id": "settings",
+                "label": "Settings",
+                "icon": "ic_settings",
+                "target": "intent:#Intent;action=android.settings.SETTINGS;end"
+              },
+              {
+                "id": "lang-f",
+                "label": "Language & input",
+                "icon": "ic_keyboard",
+                "tiles": [
+                  {
+                    "id": "language",
+                    "label": "Language",
+                    "icon": "ic_keyboard",
+                    "target": "intent:#Intent;action=android.settings.LOCALE_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "keyboard",
+                    "label": "Keyboard",
+                    "icon": "ic_keyboard",
+                    "target": "intent:#Intent;action=android.settings.INPUT_METHOD_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "keyboard-lang",
+                    "label": "Keyboard languages",
+                    "icon": "ic_keyboard",
+                    "target": "intent:#Intent;action=android.settings.INPUT_METHOD_SUBTYPE_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.INPUT_METHOD_SETTINGS;end"
+                  },
+                  {
+                    "id": "keyboard-hw",
+                    "label": "Physical keyboard",
+                    "icon": "ic_keyboard",
+                    "target": "intent:#Intent;action=android.settings.HARD_KEYBOARD_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.INPUT_METHOD_SETTINGS;end"
+                  },
+                  {
+                    "id": "dictionary",
+                    "label": "Personal dictionary",
+                    "icon": "ic_wiki",
+                    "target": "intent:#Intent;action=android.settings.USER_DICTIONARY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.INPUT_METHOD_SETTINGS;end"
+                  }
+                ]
+              },
+              {
+                "id": "datetime",
+                "label": "Date & time",
+                "icon": "ic_calendar",
+                "target": "intent:#Intent;action=android.settings.DATE_SETTINGS;end",
+                "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+              },
+              {
+                "id": "a11y-f",
+                "label": "Accessibility",
+                "icon": "ic_p_health_body",
+                "tiles": [
+                  {
+                    "id": "accessibility",
+                    "label": "Accessibility",
+                    "icon": "ic_p_health_body",
+                    "target": "intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "captions",
+                    "label": "Captions",
+                    "icon": "ic_subject",
+                    "target": "intent:#Intent;action=android.settings.CAPTIONING_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end"
+                  },
+                  {
+                    "id": "color-correction",
+                    "label": "Color correction",
+                    "icon": "ic_ctl_brightness",
+                    "target": "intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "magnification",
+                    "label": "Magnification",
+                    "icon": "ic_search",
+                    "target": "intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "tts",
+                    "label": "Text-to-speech",
+                    "icon": "ic_music",
+                    "target": "intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  }
+                ]
+              },
+              {
+                "id": "backup-f",
+                "label": "Backup & reset",
+                "icon": "ic_refresh",
+                "tiles": [
+                  {
+                    "id": "backup",
+                    "label": "Backup",
+                    "icon": "ic_drive",
+                    "target": "intent:#Intent;action=android.settings.PRIVACY_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "reset",
+                    "label": "Reset options",
+                    "icon": "ic_refresh",
+                    "target": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  }
+                ]
+              },
+              {
+                "id": "accounts",
+                "label": "Accounts & sync",
+                "icon": "ic_p_accounts",
+                "target": "intent:#Intent;action=android.settings.SYNC_SETTINGS;end",
+                "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+              },
+              {
+                "id": "system-update",
+                "label": "System update",
+                "icon": "ic_system_update",
+                "target": "intent:#Intent;action=android.settings.SYSTEM_UPDATE_SETTINGS;end",
+                "fallback": "intent:#Intent;action=android.settings.DEVICE_INFO_SETTINGS;end"
+              },
+              {
+                "id": "about-f",
+                "label": "About phone",
+                "icon": "ic_p_logs",
+                "tiles": [
+                  {
+                    "id": "about",
+                    "label": "About phone",
+                    "icon": "ic_p_logs",
+                    "target": "intent:#Intent;action=android.settings.DEVICE_INFO_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "device-name",
+                    "label": "Device name",
+                    "icon": "ic_info",
+                    "target": "intent:#Intent;action=android.settings.DEVICE_NAME;end",
+                    "fallback": "intent:#Intent;action=android.settings.DEVICE_INFO_SETTINGS;end"
+                  },
+                  {
+                    "id": "regulatory",
+                    "label": "Legal & regulatory",
+                    "icon": "ic_info",
+                    "target": "intent:#Intent;action=android.settings.SHOW_REGULATORY_INFO;end",
+                    "fallback": "intent:#Intent;action=android.settings.DEVICE_INFO_SETTINGS;end"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Developer",
+            "wrap": true,
+            "tiles": [
+              {
+                "id": "dev-f",
+                "label": "Developer",
+                "icon": "ic_code",
+                "tiles": [
+                  {
+                    "id": "developer",
+                    "label": "Developer options",
+                    "icon": "ic_code",
+                    "target": "intent:#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "wireless-debugging",
+                    "label": "Wireless debugging",
+                    "icon": "ic_wifi",
+                    "target": "intent:#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "usb-debugging",
+                    "label": "USB debugging",
+                    "icon": "ic_terminal",
+                    "target": "intent:#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "running-services",
+                    "label": "Running services",
+                    "icon": "ic_ide",
+                    "target": "intent:#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;end",
+                    "fallback": "intent:#Intent;action=android.settings.SETTINGS;end"
+                  },
+                  {
+                    "id": "dev-animations",
+                    "label": "Animations",
+                    "icon": "ic_animation",
+                    "target": "action:toggle_animations"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
         "pages": [
           {
             "id": "apps",
@@ -2250,8 +3048,7 @@
             "id": "webapps",
             "label": "WebApps",
             "icon": "ic_world",
-            "webapps_base": "https://diegonmarcos.github.io/cloud-webapps",
-            "webapps_path": "phone/webapps/?embed=1"
+            "no_subtabs": true
           },
           {
             "id": "configs",
@@ -2276,6 +3073,7 @@
             "folders": [
               {
                 "label": "Nav",
+                "icon_obj": "ic_qm_obj_compass",
                 "icon_pkg": "com.diegonmarcos.cloudnav",
                 "packages": [
                   {
@@ -2291,6 +3089,7 @@
               },
               {
                 "label": "Camera",
+                "icon_obj": "ic_qm_obj_camera",
                 "icon_pkg": "cld.camera",
                 "packages": [
                   {
@@ -2302,6 +3101,7 @@
               },
               {
                 "label": "Canvas",
+                "icon_obj": "ic_qm_obj_easel",
                 "icon_pkg": "com.diegonmarcos.cloudcanvas",
                 "packages": [
                   {
@@ -2317,6 +3117,7 @@
               },
               {
                 "label": "Keyboard",
+                "icon_obj": "ic_qm_obj_keyboard",
                 "icon_pkg": "com.diegonmarcos.cloudkeyboard",
                 "packages": [
                   {
@@ -2328,6 +3129,7 @@
               },
               {
                 "label": "Calc",
+                "icon_obj": "ic_qm_obj_calculator",
                 "icon_pkg": "com.diegonmarcos.cloudcalc",
                 "packages": [
                   {
@@ -2349,6 +3151,7 @@
             "folders": [
               {
                 "label": "Mail",
+                "icon_obj": "ic_qm_obj_mailbox",
                 "icon_pkg": "com.diegonmarcos.comms.mail",
                 "packages": [
                   {
@@ -2360,6 +3163,7 @@
               },
               {
                 "label": "Chat",
+                "icon_obj": "ic_qm_obj_bubble",
                 "icon_pkg": "com.diegonmarcos.comms.chat",
                 "packages": [
                   {
@@ -2371,6 +3175,7 @@
               },
               {
                 "label": "Messenger",
+                "icon_obj": "ic_qm_obj_plane",
                 "icon_pkg": "com.diegonmarcos.comms.matrix",
                 "packages": [
                   {
@@ -2394,6 +3199,7 @@
               },
               {
                 "label": "Dialer",
+                "icon_obj": "ic_qm_obj_telephone",
                 "icon_pkg": "com.diegonmarcos.comms.dialer",
                 "packages": [
                   {
@@ -2405,6 +3211,7 @@
               },
               {
                 "label": "Contacts",
+                "icon_obj": "ic_qm_obj_addressbook",
                 "icon_pkg": "com.diegonmarcos.cloudcontacts",
                 "packages": [
                   {
@@ -2422,6 +3229,7 @@
             "folders": [
               {
                 "label": "Drive",
+                "icon_obj": "ic_qm_obj_box",
                 "icon_pkg": "com.diegonmarcos.clouddrive",
                 "packages": [
                   {
@@ -2449,6 +3257,7 @@
               },
               {
                 "label": "Browser",
+                "icon_obj": "ic_qm_obj_globe",
                 "icon_pkg": "com.diegonmarcos.cloudbrowser",
                 "packages": [
                   {
@@ -2460,6 +3269,7 @@
               },
               {
                 "label": "Gallery",
+                "icon_obj": "ic_qm_obj_polaroid",
                 "icon_pkg": "com.diegonmarcos.mediacenter",
                 "packages": [
                   {
@@ -2471,6 +3281,7 @@
               },
               {
                 "label": "Notes",
+                "icon_obj": "ic_qm_obj_notepad",
                 "icon_pkg": "com.diegonmarcos.cloudnotes",
                 "packages": [
                   {
@@ -2486,6 +3297,7 @@
               },
               {
                 "label": "Tasks",
+                "icon_obj": "ic_qm_obj_clipboard",
                 "icon_pkg": "com.diegonmarcos.cloudagenda",
                 "packages": [
                   {
@@ -2509,6 +3321,7 @@
               },
               {
                 "label": "Vault",
+                "icon_obj": "ic_qm_obj_safe",
                 "icon_pkg": "com.diegonmarcos.cloudvault",
                 "packages": [
                   {
@@ -2524,6 +3337,7 @@
               },
               {
                 "label": "Wallet",
+                "icon_obj": "ic_qm_obj_wallet",
                 "icon_pkg": "com.diegonmarcos.cloudwallet",
                 "packages": [
                   {
@@ -2535,6 +3349,7 @@
               },
               {
                 "label": "Office",
+                "icon_obj": "ic_qm_obj_printer",
                 "icon_pkg": "com.diegonmarcos.cloudoffice",
                 "packages": [
                   {
@@ -2564,6 +3379,7 @@
             "folders": [
               {
                 "label": "Lnktree",
+                "icon_obj": "ic_qm_obj_tree",
                 "icon_pkg": "com.diegonmarcos.cloudme",
                 "icon_res": "ic_tree",
                 "packages": [],
@@ -2577,6 +3393,7 @@
               },
               {
                 "label": "Me-Pers",
+                "icon_obj": "ic_qm_obj_locket",
                 "icon_pkg": "com.diegonmarcos.cloudme",
                 "packages": [
                   {
@@ -2640,6 +3457,7 @@
               },
               {
                 "label": "Me-Prof",
+                "icon_obj": "ic_qm_obj_idbadge",
                 "icon_pkg": "com.diegonmarcos.cloudme",
                 "packages": [
                   {
@@ -2655,6 +3473,7 @@
               },
               {
                 "label": "Me-Prj",
+                "icon_obj": "ic_qm_obj_blueprint",
                 "icon_pkg": "com.diegonmarcos.cloudme",
                 "icon_res": "ic_vcard",
                 "packages": [],
@@ -2668,6 +3487,7 @@
               },
               {
                 "label": "Me-Buro",
+                "icon_obj": "ic_qm_obj_lamp",
                 "icon_pkg": "com.diegonmarcos.cloudme",
                 "packages": [
                   {
@@ -2685,6 +3505,7 @@
             "folders": [
               {
                 "label": "Money",
+                "icon_obj": "ic_qm_obj_coins",
                 "packages": [
                   {
                     "pkg": "es.bancosantander.apps",
@@ -2719,6 +3540,7 @@
               },
               {
                 "label": "Shopping",
+                "icon_obj": "ic_qm_obj_cart",
                 "icon_pkg": "com.diegonmarcos.cloudshopping",
                 "packages": [
                   {
@@ -2738,6 +3560,7 @@
               },
               {
                 "label": "Health",
+                "icon_obj": "ic_qm_obj_firstaid",
                 "packages": [
                   {
                     "pkg": "com.urbansportsclub",
@@ -2760,6 +3583,7 @@
               },
               {
                 "label": "Real Estate",
+                "icon_obj": "ic_qm_obj_house",
                 "packages": [
                   {
                     "pkg": "de.is24.android",
@@ -2774,6 +3598,7 @@
               },
               {
                 "label": "Jobs & Business",
+                "icon_obj": "ic_qm_obj_briefcase",
                 "packages": [
                   {
                     "pkg": "com.indeed.android.jobsearch",
@@ -2788,6 +3613,7 @@
               },
               {
                 "label": "City Mobility",
+                "icon_obj": "ic_qm_obj_bus",
                 "packages": [
                   {
                     "pkg": "com.ubercab",
@@ -2802,6 +3628,7 @@
               },
               {
                 "label": "Transports",
+                "icon_obj": "ic_qm_obj_airplane",
                 "packages": [
                   {
                     "pkg": "com.thetrainline",
@@ -2828,6 +3655,7 @@
               },
               {
                 "label": "Hotels",
+                "icon_obj": "ic_qm_obj_bell",
                 "packages": [
                   {
                     "pkg": "com.booking",
@@ -2844,6 +3672,7 @@
             "folders": [
               {
                 "label": "News",
+                "icon_obj": "ic_qm_obj_newspaper",
                 "icon_pkg": "com.diegonmarcos.cloudnews",
                 "packages": [
                   {
@@ -2859,6 +3688,7 @@
               },
               {
                 "label": "Events",
+                "icon_obj": "ic_qm_obj_ticket",
                 "packages": [
                   {
                     "pkg": "de.eventim.mobile.app.Android",
@@ -2877,6 +3707,7 @@
               },
               {
                 "label": "Media Center",
+                "icon_obj": "ic_qm_obj_headphones",
                 "icon_pkg": "com.diegonmarcos.cloudmediacenter",
                 "packages": [
                   {
@@ -2900,12 +3731,14 @@
               },
               {
                 "label": "Social",
+                "icon_obj": "ic_qm_obj_megaphone",
                 "icon_res": "ic_sparkles",
                 "opens_folder": "media_social",
                 "packages": []
               },
               {
                 "label": "Games",
+                "icon_obj": "ic_qm_obj_gamepad",
                 "packages": [
                   {
                     "pkg": "com.werewolfapps.online",
@@ -2922,6 +3755,7 @@
             "folders": [
               {
                 "label": "AI",
+                "icon_obj": "ic_qm_obj_robot",
                 "packages": [
                   {
                     "pkg": "com.anthropic.claude",
@@ -2940,6 +3774,7 @@
               },
               {
                 "label": "Code",
+                "icon_obj": "ic_qm_obj_laptop",
                 "icon_pkg": "com.diegonmarcos.code",
                 "packages": [
                   {
@@ -2951,6 +3786,7 @@
               },
               {
                 "label": "Terminal",
+                "icon_obj": "ic_qm_obj_crt",
                 "icon_pkg": "cld.termux.nix",
                 "packages": [
                   {
@@ -2962,6 +3798,7 @@
               },
               {
                 "label": "Search",
+                "icon_obj": "ic_qm_obj_magnifier",
                 "icon_pkg": "com.diegonmarcos.cloudsearch",
                 "packages": [
                   {
@@ -2979,6 +3816,7 @@
             "folders": [
               {
                 "label": "Launcher",
+                "icon_obj": "ic_qm_obj_rocket",
                 "packages": [
                   {
                     "pkg": "com.android.settings",
@@ -3001,6 +3839,7 @@
               },
               {
                 "label": "NG Firewall",
+                "icon_obj": "ic_qm_obj_extinguisher",
                 "packages": [
                   {
                     "pkg": "eu.faircode.netguard",
@@ -3015,6 +3854,7 @@
               },
               {
                 "label": "Store",
+                "icon_obj": "ic_qm_obj_storefront",
                 "icon_pkg": "com.diegonmarcos.cloudstore",
                 "packages": [
                   {
@@ -3030,6 +3870,7 @@
               },
               {
                 "label": "C3",
+                "icon_obj": "ic_qm_obj_rack",
                 "icon_pkg": "com.diegonmarcos.cloudc3",
                 "packages": [
                   {
@@ -3053,6 +3894,7 @@
               },
               {
                 "label": "About",
+                "icon_obj": "ic_qm_obj_book",
                 "packages": [
                   {
                     "pkg": "com.digibites.accubattery",
@@ -4333,7 +5175,9 @@
               "apps-sep-1",
               "profile",
               "store-cloud",
-              "store-phone"
+              "store-phone",
+              "profile-connect",
+              "profile-sync"
             ]
           },
           {
@@ -4676,7 +5520,10 @@
             "id": "profile",
             "label": "Account",
             "icon": "ic_person",
-            "action": "extapp:cloud-account",
+            "tabs": [
+              "profile-connect",
+              "profile-sync"
+            ],
             "group": "Apps",
             "subgroup": ""
           },
@@ -4738,7 +5585,7 @@
             "id": "profile-app",
             "label": "Profile",
             "icon": "ic_p_accounts",
-            "action": "extapp:cloud-account",
+            "redirect": "config/profile",
             "hidden_on": [
               "setup"
             ],
@@ -5037,6 +5884,22 @@
             "id": "store-phone",
             "label": "Phone Apps",
             "icon": "ic_p_dialer",
+            "hidden": true,
+            "group": "Apps",
+            "subgroup": ""
+          },
+          {
+            "id": "profile-connect",
+            "label": "Connect",
+            "icon": "ic_p_accounts",
+            "hidden": true,
+            "group": "Apps",
+            "subgroup": ""
+          },
+          {
+            "id": "profile-sync",
+            "label": "Sync",
+            "icon": "ic_refresh",
             "hidden": true,
             "group": "Apps",
             "subgroup": ""
@@ -6213,13 +7076,37 @@
           "source": "HealthBadgeModel.graphic",
           "owner": "notificationcenter/HealthBadgeService.kt",
           "option": "goal_km",
-          "what": "km walked today vs the daily goal (default 3 km); the empty track naming why while the km is unknown"
+          "what": "km walked today vs the daily goal (default 3 km); the empty track naming why while the km is unknown (FIRST graphic)",
+          "also": [
+            {
+              "id": "body_battery",
+              "kind": "bar",
+              "source": "HealthBadgeModel.bodyBattery",
+              "model": "BodyBatteryModel.graphic",
+              "options": "bb_*",
+              "what": "#2142 Body Battery, an estimate from sleep (Health Connect SleepSessionRecord) and steps: level 0-100 now, the day's net and the inputs; the empty track naming what is unknown (sleep never invented)"
+            }
+          ]
         },
         "weather_today": {
           "kind": "columns",
           "source": "WeatherModel.graphic",
           "owner": "notificationcenter/WeatherBadgeService.kt",
-          "what": "one column per forecast day, the maximum on top"
+          "what": "one column per forecast day, the maximum on top",
+          "also": [
+            {
+              "id": "temp_hourly",
+              "kind": "series",
+              "source": "WeatherModel.tempChart",
+              "what": "#2143 hourly air temperature, next 24 h, line with min, max and now marked"
+            },
+            {
+              "id": "rain_hourly",
+              "kind": "series",
+              "source": "WeatherModel.rainChart",
+              "what": "#2143 hourly rain probability (else mm) as bars on the same hours"
+            }
+          ]
         },
         "ai_usage": {
           "kind": "bar",
@@ -6739,7 +7626,7 @@
             "accent": "#FF6B6B"
           },
           "label": "Health",
-          "subtitle": "Today's steps in km with the step count, resting heart rate and last night's sleep, from the same Health Connect read as Boards > MyHealth. Never estimated; a missing grant shows the reason and a Grant access button. Tap opens Boards > MyHealth.",
+          "subtitle": "Today's steps in km with the step count, resting heart rate and last night's sleep, from the same Health Connect read as Boards > MyHealth. The readings are never estimated; Body Battery (the second graphic) is a labelled estimate from sleep and steps only. A missing grant shows the reason and a Grant access button. Tap opens Boards > MyHealth.",
           "click_target": "page:boards/my-pm",
           "icon": "ic_p_health_activity",
           "surface": "system_notification",
@@ -6808,6 +7695,127 @@
                 "10"
               ],
               "default": "3"
+            },
+            {
+              "key": "bb_charge_8h",
+              "type": "choice",
+              "label": "Body Battery: charged by 8 h or more of sleep (points)",
+              "options": [
+                "75",
+                "80",
+                "85"
+              ],
+              "default": "80"
+            },
+            {
+              "key": "bb_charge_7h",
+              "type": "choice",
+              "label": "Body Battery: charged by 7 h of sleep (points)",
+              "options": [
+                "60",
+                "65",
+                "70"
+              ],
+              "default": "65"
+            },
+            {
+              "key": "bb_charge_6h",
+              "type": "choice",
+              "label": "Body Battery: charged by 6 h of sleep (points)",
+              "options": [
+                "45",
+                "50",
+                "55"
+              ],
+              "default": "50"
+            },
+            {
+              "key": "bb_charge_5h",
+              "type": "choice",
+              "label": "Body Battery: charged by 5 h or less of sleep (points)",
+              "options": [
+                "30",
+                "35",
+                "40"
+              ],
+              "default": "35"
+            },
+            {
+              "key": "bb_nap_per_30min",
+              "type": "choice",
+              "label": "Body Battery: points per 30 min of daytime nap",
+              "options": [
+                "3",
+                "5",
+                "8"
+              ],
+              "default": "5"
+            },
+            {
+              "key": "bb_steps_per_point",
+              "type": "choice",
+              "label": "Body Battery: steps per point used",
+              "options": [
+                "150",
+                "175",
+                "200"
+              ],
+              "default": "175"
+            },
+            {
+              "key": "bb_baseline",
+              "type": "choice",
+              "label": "Body Battery: baseline waking drain per day (points)",
+              "options": [
+                "15",
+                "17",
+                "20"
+              ],
+              "default": "15"
+            },
+            {
+              "key": "bb_waking_hours",
+              "type": "choice",
+              "label": "Body Battery: waking hours the baseline is spread over",
+              "options": [
+                "14",
+                "16",
+                "18"
+              ],
+              "default": "16"
+            },
+            {
+              "key": "bb_default_wake_hour",
+              "type": "choice",
+              "label": "Body Battery: wake-up hour when no sleep is recorded",
+              "options": [
+                "5",
+                "6",
+                "7",
+                "8"
+              ],
+              "default": "6"
+            },
+            {
+              "key": "bb_carry_days",
+              "type": "choice",
+              "label": "Body Battery: previous days the carry-over is chained from",
+              "options": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "default": "2"
+            },
+            {
+              "key": "bb_max_level",
+              "type": "choice",
+              "label": "Body Battery: top of the scale",
+              "options": [
+                "100"
+              ],
+              "default": "100"
             }
           ]
         },
@@ -7082,12 +8090,8 @@
           "target": "calc"
         },
         {
-          "label": "DND",
-          "target": "dnd"
-        },
-        {
-          "label": "Saver",
-          "target": "powersave"
+          "label": "Play",
+          "target": "media:playlast"
         }
       ],
       "contexts": [
@@ -11066,110 +12070,235 @@
             {
               "id": "connect",
               "label": "Connect",
-              "icon": "link",
-              "pages": [
-                {
-                  "id": "connect-signin",
-                  "label": "Sign-in",
-                  "icon": "login",
-                  "pages": [
-                    {
-                      "id": "connect-signin-providers",
-                      "label": "Providers",
-                      "icon": "vpn_key"
-                    },
-                    {
-                      "id": "connect-signin-hub",
-                      "label": "Sign-in providers",
-                      "icon": "hub"
-                    },
-                    {
-                      "id": "connect-signin-way",
-                      "label": "Sign in",
-                      "icon": "login"
-                    },
-                    {
-                      "id": "connect-signin-settings",
-                      "label": "Settings",
-                      "icon": "settings"
-                    }
-                  ]
-                },
-                {
-                  "id": "connect-source",
-                  "label": "Vault source",
-                  "icon": "storage"
-                },
-                {
-                  "id": "connect-keys",
-                  "label": "Repo keys",
-                  "icon": "key"
-                },
-                {
-                  "id": "connect-repos",
-                  "label": "Repos",
-                  "icon": "account_tree"
-                },
-                {
-                  "id": "connect-drive",
-                  "label": "Drive connections",
-                  "icon": "folder",
-                  "pages": [
-                    {
-                      "id": "connect-drive-setup",
-                      "label": "Drive",
-                      "icon": "folder"
-                    },
-                    {
-                      "id": "connect-git",
-                      "label": "Git",
-                      "icon": "commit"
-                    },
-                    {
-                      "id": "connect-rclone",
-                      "label": "Rclone",
-                      "icon": "cloud"
-                    },
-                    {
-                      "id": "connect-fuse",
-                      "label": "FUSE",
-                      "icon": "lan"
-                    },
-                    {
-                      "id": "connect-fsync",
-                      "label": "Fsync",
-                      "icon": "sync"
-                    }
-                  ]
-                }
-              ]
+              "icon": "link"
+            },
+            {
+              "id": "profile-repos",
+              "label": "Repos",
+              "icon": "account_tree"
             },
             {
               "id": "sync",
               "label": "Sync",
+              "icon": "sync"
+            }
+          ],
+          "details": [
+            {
+              "id": "connect-signin-provider",
+              "label": "Provider sign-in",
+              "icon": "hub",
+              "tab": "connect",
+              "file": "connect/connect-signin/connect-signin-provider",
+              "group": "Sign-in",
+              "caption": "one provider's live status and its sign-in ways (browser, device grant, Authelia bearer and web login), opened from its row"
+            },
+            {
+              "id": "connect-signin-way",
+              "label": "Sign in",
+              "icon": "login",
+              "tab": "connect",
+              "file": "connect/connect-signin/connect-signin-way",
+              "group": "Sign-in",
+              "caption": "the forge ways (gh WebAuth, PAT, SSH key, Gitea token), the offline file and App credentials"
+            },
+            {
+              "id": "connect-signin-settings",
+              "label": "Settings",
+              "icon": "settings",
+              "tab": "connect",
+              "file": "connect/connect-signin/connect-signin-settings",
+              "group": "Sign-in",
+              "caption": "Connect settings and the build line"
+            },
+            {
+              "id": "connect-provider",
+              "label": "Provider",
+              "icon": "hub",
+              "tab": "connect",
+              "file": "connect/connect-provider",
+              "group": "Provider",
+              "caption": "one provider's status with its real reason, its IDs, its actions and the repos it found"
+            },
+            {
+              "id": "connect-drive-setup",
+              "label": "Drive",
+              "icon": "folder",
+              "tab": "profile-repos",
+              "file": "connect/connect-drive/connect-drive-setup",
+              "group": "Drive connections",
+              "caption": "rclone remotes, git ssh, mounts"
+            },
+            {
+              "id": "connect-git",
+              "label": "Git",
+              "icon": "commit",
+              "tab": "profile-repos",
+              "file": "connect/connect-drive/connect-git",
+              "group": "Drive connections",
+              "caption": "sign-in auths, hosts and pull settings (in Cloud Drive)"
+            },
+            {
+              "id": "connect-rclone",
+              "label": "Rclone",
+              "icon": "cloud",
+              "tab": "profile-repos",
+              "file": "connect/connect-drive/connect-rclone",
+              "group": "Drive connections",
+              "caption": "rclone remotes and mounts (in Cloud Drive)"
+            },
+            {
+              "id": "connect-fuse",
+              "label": "FUSE",
+              "icon": "lan",
+              "tab": "profile-repos",
+              "file": "connect/connect-drive/connect-fuse",
+              "group": "Drive connections",
+              "caption": "FUSE mounts (in Cloud Drive)"
+            },
+            {
+              "id": "connect-fsync",
+              "label": "Fsync",
               "icon": "sync",
-              "pages": [
-                {
-                  "id": "sync-drift",
-                  "label": "Drift",
-                  "icon": "compare_arrows"
-                },
-                {
-                  "id": "sync-now",
-                  "label": "Sync now",
-                  "icon": "sync"
-                },
-                {
-                  "id": "sync-health",
-                  "label": "Health",
-                  "icon": "monitor_heart"
-                },
-                {
-                  "id": "sync-activity",
-                  "label": "Activity",
-                  "icon": "history"
-                }
-              ]
+              "tab": "profile-repos",
+              "file": "connect/connect-drive/connect-fsync",
+              "group": "Drive connections",
+              "caption": "file sync pairs (in Cloud Drive)"
+            },
+            {
+              "id": "connect-repos",
+              "label": "Repos",
+              "icon": "account_tree",
+              "tab": "profile-repos",
+              "file": "connect/connect-repos",
+              "group": "Repo state, commit and push",
+              "caption": "the repositories Cloud Drive holds: volume, branch, state, Commit all, Push, Refresh; the owner's forge repos below"
+            },
+            {
+              "id": "connect-keys",
+              "label": "Repo keys",
+              "icon": "key",
+              "tab": "profile-repos",
+              "file": "connect/connect-keys",
+              "group": "Keys",
+              "caption": "fetch the private-repo keys, hand them to Cloud Drive, clone what is missing"
+            },
+            {
+              "id": "sync-app",
+              "label": "App diff",
+              "icon": "compare_arrows",
+              "tab": "sync",
+              "file": "sync/sync-app",
+              "group": "Apps",
+              "caption": "one app's secrets and configs field by field (paths and states, never values), with Sync and Dry run"
+            },
+            {
+              "id": "sync-report",
+              "label": "Report",
+              "icon": "history",
+              "tab": "sync",
+              "file": "sync/sync-report",
+              "group": "Report",
+              "caption": "the dry runs and runs of this phone: what each moved or would move per app and lane"
+            },
+            {
+              "id": "sync-drift",
+              "label": "Drift per app",
+              "icon": "compare_arrows",
+              "tab": "sync",
+              "file": "sync/sync-drift",
+              "group": "Drift",
+              "caption": "where each field stands per app and lane"
+            },
+            {
+              "id": "sync-drift-files",
+              "label": "Files",
+              "icon": "compare_arrows",
+              "tab": "sync",
+              "file": "sync/sync-drift-files",
+              "group": "Drift",
+              "caption": "the device files of the profile"
+            },
+            {
+              "id": "sync-drift-working",
+              "label": "Working",
+              "icon": "compare_arrows",
+              "tab": "sync",
+              "file": "sync/sync-drift-working",
+              "group": "Drift",
+              "caption": "the working copy"
+            },
+            {
+              "id": "sync-drift-diff",
+              "label": "Diff",
+              "icon": "compare_arrows",
+              "tab": "sync",
+              "file": "sync/sync-drift-diff",
+              "group": "Drift",
+              "caption": "the diff between the copies"
+            },
+            {
+              "id": "sync-push",
+              "label": "Push",
+              "icon": "sync",
+              "tab": "sync",
+              "file": "sync/sync-push",
+              "group": "Push and import",
+              "caption": "push the declared values to the fleet"
+            },
+            {
+              "id": "sync-import-configs",
+              "label": "Import configs",
+              "icon": "sync",
+              "tab": "sync",
+              "file": "sync/sync-import-configs",
+              "group": "Push and import",
+              "caption": "import a configs file"
+            },
+            {
+              "id": "sync-health-connections",
+              "label": "Connections",
+              "icon": "monitor_heart",
+              "tab": "sync",
+              "file": "sync/sync-health",
+              "group": "Health",
+              "caption": "connection health"
+            },
+            {
+              "id": "sync-health-apps",
+              "label": "Apps",
+              "icon": "monitor_heart",
+              "tab": "sync",
+              "file": "sync/sync-health-apps",
+              "group": "Health",
+              "caption": "per-app profiles"
+            },
+            {
+              "id": "sync-health-endpoints",
+              "label": "Endpoints",
+              "icon": "monitor_heart",
+              "tab": "sync",
+              "file": "sync/sync-health-endpoints",
+              "group": "Health",
+              "caption": "fleet endpoints"
+            },
+            {
+              "id": "sync-activity",
+              "label": "Activity",
+              "icon": "history",
+              "tab": "sync",
+              "file": "sync/sync-activity",
+              "group": "Activity",
+              "caption": "the on-device log"
+            },
+            {
+              "id": "sync-fleetdata",
+              "label": "Fleet Data",
+              "icon": "history",
+              "tab": "sync",
+              "file": "sync/sync-fleetdata",
+              "group": "Activity",
+              "caption": "the fleet data browser"
             }
           ]
         },
@@ -14985,120 +16114,141 @@
           "id": "stores",
           "label": "Stores",
           "icon": "ic_p_c3_stack",
-          "nav_mode": "horizontal_two_rows",
-          "groups": [
-            {
-              "id": "progress",
-              "label": "Progress",
-              "icon": "ic_p_c3_workflows",
-              "pages": [
-                "stores_builds",
-                "stores_installs"
-              ]
-            },
-            {
-              "id": "pipeline",
-              "label": "Pipeline",
-              "icon": "ic_p_c3_workflows",
-              "pages": [
-                "stores_home",
-                "stores_workflows",
-                "stores_deploys"
-              ]
-            },
-            {
-              "id": "registries",
-              "label": "Registries",
-              "icon": "ic_code",
-              "pages": [
-                "stores_gh_releases",
-                "stores_ghcr"
-              ]
-            },
-            {
-              "id": "cicd",
-              "label": "CI/CD",
-              "icon": "ic_robot",
-              "pages": [
-                "stores_dagu",
-                "stores_agents"
-              ]
-            }
-          ],
           "pages": [
             {
-              "id": "stores_builds",
-              "datasets": [
-                "ship_builds"
-              ],
-              "label": "Builds",
-              "icon": "ic_p_c3_workflows"
+              "id": "stores_releases",
+              "label": "Releases",
+              "icon": "ic_code",
+              "pages": [
+                {
+                  "id": "stores_releases_binaries",
+                  "datasets": [
+                    "binaries"
+                  ],
+                  "label": "Binaries",
+                  "icon": "ic_code"
+                },
+                {
+                  "id": "stores_gh_releases",
+                  "datasets": [
+                    "releases_table",
+                    "release_topology"
+                  ],
+                  "label": "GH Releases",
+                  "icon": "ic_code"
+                },
+                {
+                  "id": "stores_ghcr",
+                  "datasets": [
+                    "ghcr_packages"
+                  ],
+                  "label": "GHCR",
+                  "icon": "ic_p_c3_stack"
+                }
+              ]
             },
             {
-              "id": "stores_installs",
-              "datasets": [
-                "ship_installs"
-              ],
-              "label": "Installs",
-              "icon": "ic_robot"
+              "id": "stores_workflow",
+              "label": "Workflow",
+              "icon": "ic_p_c3_workflows",
+              "pages": [
+                {
+                  "id": "stores_workflow_commits",
+                  "datasets": [
+                    "commits"
+                  ],
+                  "label": "Commits",
+                  "icon": "ic_code"
+                },
+                {
+                  "id": "stores_workflow_queue",
+                  "datasets": [
+                    "ship_queue"
+                  ],
+                  "label": "Queue",
+                  "icon": "ic_p_c3_workflows"
+                },
+                {
+                  "id": "stores_builds",
+                  "datasets": [
+                    "ship_builds"
+                  ],
+                  "label": "Builds",
+                  "icon": "ic_p_c3_workflows"
+                },
+                {
+                  "id": "stores_workflow_apps",
+                  "datasets": [
+                    "ship_apps"
+                  ],
+                  "label": "Apps",
+                  "icon": "ic_p_c3_stack"
+                },
+                {
+                  "id": "stores_home",
+                  "datasets": [
+                    "pipeline_stages",
+                    "flow_map"
+                  ],
+                  "label": "Home",
+                  "icon": "ic_home"
+                },
+                {
+                  "id": "stores_workflows",
+                  "datasets": [
+                    "gha_workflows"
+                  ],
+                  "label": "Workflows",
+                  "icon": "ic_p_c3_workflows"
+                },
+                {
+                  "id": "stores_dagu",
+                  "datasets": [
+                    "dagu_dags"
+                  ],
+                  "label": "Dagu",
+                  "icon": "ic_robot"
+                },
+                {
+                  "id": "stores_agents",
+                  "datasets": [
+                    "agents"
+                  ],
+                  "label": "Agents",
+                  "icon": "ic_robot"
+                }
+              ]
             },
             {
-              "id": "stores_home",
-              "datasets": [
-                "pipeline_stages",
-                "flow_map"
-              ],
-              "label": "Home",
-              "icon": "ic_home"
-            },
-            {
-              "id": "stores_workflows",
-              "datasets": [
-                "gha_workflows"
-              ],
-              "label": "Workflows",
-              "icon": "ic_p_c3_workflows"
-            },
-            {
-              "id": "stores_deploys",
-              "datasets": [
-                "deploy_history"
-              ],
-              "label": "Deploy history",
-              "icon": "ic_p_c3_reports"
-            },
-            {
-              "id": "stores_gh_releases",
-              "datasets": [
-                "releases_table",
-                "release_topology"
-              ],
-              "label": "GH Releases",
-              "icon": "ic_code"
-            },
-            {
-              "id": "stores_ghcr",
-              "datasets": [
-                "ghcr_packages"
-              ],
-              "label": "GHCR",
-              "icon": "ic_p_c3_stack"
-            },
-            {
-              "id": "stores_dagu",
-              "datasets": [
-                "dagu_dags"
-              ],
-              "label": "Dagu",
-              "icon": "ic_robot"
-            },
-            {
-              "id": "stores_agents",
-              "datasets": [
-                "agents"
-              ],
-              "label": "Agents",
-              "icon": "ic_robot"
+              "id": "stores_deployments",
+              "label": "Deployments",
+              "icon": "ic_p_c3_reports",
+              "pages": [
+                {
+                  "id": "stores_deployments_drift",
+                  "datasets": [
+                    "host_drift"
+                  ],
+                  "label": "Drift",
+                  "icon": "ic_p_c3_stack"
+                },
+                {
+                  "id": "stores_installs",
+                  "datasets": [
+                    "ship_installs"
+                  ],
+                  "label": "Installs",
+                  "icon": "ic_robot"
+                },
+                {
+                  "id": "stores_deploys",
+                  "datasets": [
+                    "deploy_history"
+                  ],
+                  "label": "Deploy history",
+                  "icon": "ic_p_c3_reports"
+                }
+              ]
             }
           ]
         },
@@ -15114,54 +16264,49 @@
               "separator_before": true,
               "pages": [
                 {
-                  "id": "ops_health_uptime",
-                  "label": "Uptime",
+                  "id": "ops_health_summary",
+                  "label": "Summary",
                   "icon": "ic_p_c3_health"
                 },
                 {
-                  "id": "ops_health_tests",
-                  "label": "Tests",
-                  "icon": "ic_code"
+                  "id": "ops_health_infra",
+                  "label": "Infra",
+                  "icon": "ic_p_c3_vms",
+                  "sources": [
+                    "/v2/health/snapshot",
+                    "/v2/health/uptime",
+                    "/health/tier3/{vm}",
+                    "/security/wireguard"
+                  ]
                 },
                 {
-                  "id": "ops_health_health",
-                  "label": "Probes",
-                  "icon": "ic_p_c3_health"
-                },
-                {
-                  "id": "ops_health_probe_url",
-                  "label": "Ping URL",
+                  "id": "ops_health_services",
+                  "label": "Services",
                   "icon": "ic_link_tile",
-                  "probe": "url"
+                  "sources": [
+                    "/alerts/channels"
+                  ]
                 },
                 {
-                  "id": "ops_health_probe_ip",
-                  "label": "Ping IP",
+                  "id": "ops_health_containers",
+                  "label": "Containers",
                   "icon": "ic_p_c3_stack",
-                  "probe": "ip"
+                  "sources": [
+                    "/health/deployed/{vm}",
+                    "/v2/health/snapshot",
+                    "/v2/health/services/uptime"
+                  ]
                 },
                 {
-                  "id": "ops_health_probe_svc",
-                  "label": "Probe service",
-                  "icon": "ic_p_c3_health",
-                  "probe": "service"
-                },
-                {
-                  "id": "ops_health_probe_api",
-                  "label": "Probe API",
-                  "icon": "ic_code",
-                  "probe": "api"
-                },
-                {
-                  "id": "ops_health_checks",
-                  "label": "Checks",
-                  "icon": "ic_code",
-                  "source": "/tests/checks"
-                },
-                {
-                  "id": "ops_health_metrics",
-                  "label": "Metrics",
-                  "icon": "ic_p_c3_workflows"
+                  "id": "ops_health_engines",
+                  "label": "Engines",
+                  "icon": "ic_robot",
+                  "sources": [
+                    "/reports/status",
+                    "/reports/runs",
+                    "/reports/data/{family}",
+                    "github:actions/workflows/{file}/runs"
+                  ]
                 }
               ]
             },
@@ -15430,6 +16575,20 @@
               "icon": "ic_p_c3_health",
               "source": "/alerts/channels",
               "messages": "/alerts/channels/{id}/messages",
+              "views": [
+                {
+                  "id": "channels",
+                  "label": "Channels"
+                },
+                {
+                  "id": "channel",
+                  "label": "Posts"
+                },
+                {
+                  "id": "post",
+                  "label": "Post"
+                }
+              ],
               "pages": [
                 {
                   "id": "alerts_apps",
@@ -15448,21 +16607,6 @@
                   "label": "Channels Infra",
                   "icon": "ic_p_c3_health",
                   "section": "infra"
-                },
-                {
-                  "id": "alerts_stack",
-                  "label": "Observability",
-                  "icon": "ic_p_c3_workflows"
-                },
-                {
-                  "id": "alerts_alerts",
-                  "label": "Alerts",
-                  "icon": "ic_p_c3_health"
-                },
-                {
-                  "id": "alerts_notify",
-                  "label": "Notify",
-                  "icon": "mail"
                 }
               ]
             }
@@ -15550,6 +16694,18 @@
               "label": "Pages",
               "icon": "language",
               "pages": []
+            },
+            {
+              "id": "pages_status",
+              "label": "Status",
+              "icon": "info",
+              "pages": []
+            },
+            {
+              "id": "pages_exposure",
+              "label": "Exposure",
+              "icon": "public",
+              "pages": []
             }
           ]
         },
@@ -15593,6 +16749,18 @@
               "label": "Auth",
               "icon": "verified_user",
               "pages": []
+            },
+            {
+              "id": "api_status",
+              "label": "Status",
+              "icon": "info",
+              "pages": []
+            },
+            {
+              "id": "api_exposure",
+              "label": "Exposure",
+              "icon": "public",
+              "pages": []
             }
           ]
         },
@@ -15616,6 +16784,18 @@
               "id": "sshd-auth",
               "label": "Auth",
               "icon": "verified_user",
+              "pages": []
+            },
+            {
+              "id": "sshd_status",
+              "label": "Status",
+              "icon": "info",
+              "pages": []
+            },
+            {
+              "id": "sshd_exposure",
+              "label": "Exposure",
+              "icon": "public",
               "pages": []
             }
           ]
@@ -15654,6 +16834,18 @@
               "label": "All",
               "icon": "apps",
               "pages": []
+            },
+            {
+              "id": "adb_home",
+              "label": "Home status",
+              "icon": "info",
+              "pages": []
+            },
+            {
+              "id": "adb_exposure",
+              "label": "Exposure",
+              "icon": "public",
+              "pages": []
             }
           ]
         },
@@ -15672,6 +16864,18 @@
               "id": "device",
               "label": "Device",
               "icon": "smartphone",
+              "pages": []
+            },
+            {
+              "id": "server_status",
+              "label": "Server status",
+              "icon": "info",
+              "pages": []
+            },
+            {
+              "id": "server_exposure",
+              "label": "Server exposure",
+              "icon": "public",
               "pages": []
             },
             {
@@ -17577,7 +18781,62 @@
           "id": "cloud",
           "label": "Cloud",
           "icon": "cloud",
-          "pages": []
+          "pages": [
+            {
+              "id": "releases",
+              "label": "Releases",
+              "icon": "download_done"
+            },
+            {
+              "id": "workflow",
+              "label": "Workflow",
+              "icon": "account_tree",
+              "pages": [
+                {
+                  "id": "apps",
+                  "label": "Apps",
+                  "icon": "apps"
+                },
+                {
+                  "id": "running",
+                  "label": "Running",
+                  "icon": "play_circle"
+                },
+                {
+                  "id": "builds",
+                  "label": "Builds",
+                  "icon": "build"
+                },
+                {
+                  "id": "commit",
+                  "label": "Commit",
+                  "icon": "commit"
+                },
+                {
+                  "id": "repos",
+                  "label": "Repos",
+                  "icon": "folder_open"
+                }
+              ]
+            },
+            {
+              "id": "drive",
+              "label": "Drive",
+              "icon": "storage",
+              "pages": [
+                {
+                  "id": "overview",
+                  "label": "Overview",
+                  "icon": "bar_chart"
+                },
+                {
+                  "id": "processes",
+                  "label": "Processes",
+                  "icon": "table_chart"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "phone",
@@ -17715,9 +18974,9 @@
       "dir": "ac_cloud-account",
       "package": "com.diegonmarcos.cloudaccount",
       "name": "Cloud Account",
-      "label": "Account",
-      "icon": "ic_p_accounts",
-      "group": "Setup",
+      "label": "Cloud Account",
+      "icon": null,
+      "group": null,
       "category": "android",
       "description": "Diego's Cloud Account — turns an empty phone into the owner's phone and keeps it that way: the account and its sign-in ways, the per-device profile backed up to and restored from the private vault repo, setup, and the fleet secrets (a0_docs/eng-specs/cloud-account-redesign.md). Hosts libs:account, the same code SuperApp links.",
       "kind": "app",

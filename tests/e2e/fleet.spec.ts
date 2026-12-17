@@ -40,7 +40,9 @@ test('cloud-me: horizontal_two_rows draws one row per group', async ({ page }) =
   await expect(page.getByTestId('fleet-second-rows')).toBeVisible();
 });
 
-test('the Cloud > WebApps tab lists the Kotlin/Wasm pages as portals', async ({ page }) => {
+test('the Cloud > WebApps tab lists only the Kotlin/Wasm builds of the Cloud APKs (#2148)', async ({ page }) => {
   await page.goto(`${BASE}/cloud/webapps/`);
-  await expect(page.locator('[data-group="Kotlin/Wasm pages"] .tile').first()).toBeVisible();
+  await expect(page.locator('[data-tile]').first()).toBeVisible();
+  await expect(page.locator('[data-group="Kotlin/Wasm pages"]')).toHaveCount(0);
+  await expect(page.locator('[data-group="Actions"]')).toHaveCount(0);
 });

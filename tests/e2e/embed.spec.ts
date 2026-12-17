@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { BASE, cloudGroups } from './helpers';
 
@@ -60,4 +62,35 @@ test('?embed=1 home has the search bar (filters), All Apps and Smart Folders', a
   await expect(page.locator('.embed-apps [data-testid="recent-empty"]')).toBeVisible();
   await page.locator('.embed-apps [data-testid="app-search"]').fill('zzzz-no-such-app');
   await expect(page.locator('.embed-apps [data-group]')).toHaveCount(0);
+});
+
+// #2148 (owner order 2026-12-17): Cloud > WebApps and Phone > WebApps are EMBEDDED WEBPAGES in the SuperApp. In the embed layout neither route may draw the
+// site's own tab rows (Apps | WebApps | Configs, and sub tabs) or the "Live on the device" placeholder; the body is the icon page.
+const WASM = JSON.parse(readFileSync(join(__dirname, '../../packages/cloudy-ui/nav/nav.json'), 'utf8')).apps.filter((a: { wasm?: string }) => a.wasm) as { id: string; wasm: string }[];
+const PHONE = JSON.parse(readFileSync(join(__dirname, '../../sites/cloudy-webapps/src/apps/phone-apps/phone-apps.json'), 'utf8')).groups.flatMap((g: { tiles: { id: string }[] }) => g.tiles) as { id: string; url: string | null }[];
+for (const route of ['/cloud/webapps/', '/phone/webapps/']) {
+  test(`?embed=1 ${route}: no tab row, no sub tab row, no placeholder, only the icon page`, async ({ page }) => {
+    await page.goto(`${BASE}${route}?embed=1`);
+    expect(await page.evaluate(() => document.documentElement.classList.contains('embed'))).toBe(true);
+    await expect(page.getByTestId('page-tabs')).toBeHidden();
+    await expect(page.getByTestId('page-tabs-sub')).toBeHidden();
+    await expect(page.locator('.empty')).toHaveCount(0);
+    await expect(page.getByText('Live on the device')).toHaveCount(0);
+    await expect(page.locator('[data-tile]').first()).toBeVisible();
+  });
+  test(`default ${route}: the site's own tab row is still drawn outside the embed`, async ({ page }) => {
+    await page.goto(`${BASE}${route}`);
+    await expect(page.getByTestId('page-tabs')).toBeVisible();
+  });
+}
+test('?embed=1 cloud/webapps lists ONLY the Cloud APKs Kotlin/Wasm builds, one tile per app, each opening that build', async ({ page }) => {
+  await page.goto(`${BASE}/cloud/webapps/?embed=1`);
+  const hrefs = await page.locator('[data-tile]').evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).getAttribute('href')));
+  expect(new Set(hrefs).size).toBe(hrefs.length);
+  expect([...hrefs].sort()).toEqual(WASM.map((a) => `https://diegonmarcos.github.io/cloud-web/apps/${a.wasm}/`).sort());
+});
+test('?embed=1 phone/webapps draws every phone app, no sub page, a tile per app', async ({ page }) => {
+  await page.goto(`${BASE}/phone/webapps/?embed=1`);
+  await expect(page.locator('[data-tile]')).toHaveCount(PHONE.length);
+  await expect(page.locator('[data-tile][aria-disabled="true"]')).toHaveCount(PHONE.filter((t) => !t.url).length);
 });

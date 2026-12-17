@@ -426,7 +426,7 @@
           "id": "configs-account",
           "label": "Account",
           "icon": "ic_p_accounts",
-          "target": "extapp:cloud-account"
+          "target": "page:config/profile"
         },
         {
           "id": "configs-sep-3",
@@ -448,7 +448,7 @@
           "id": "configs-profile",
           "label": "Profile",
           "icon": "ic_person",
-          "target": "extapp:cloud-account"
+          "target": "page:config/profile"
         },
         {
           "id": "configs-about",

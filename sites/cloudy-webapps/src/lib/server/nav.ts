@@ -67,7 +67,7 @@ export function tileItems(base: string, tiles: Tile[]): TileItem[] {
   return out;
 }
 
-/** Phone > WebApps tiles: url -> an external link, no url -> an inert greyed tile (href null, grey). */
+/** Phone > WebApps tiles: url -> an external link, no url -> an inert greyed tile (href null, grey). (The SuperApp draws Phone > WebApps natively, owner order 2026-12-17; this is the site's own page.) */
 export function phoneAppGroups(): TileGroup[] {
   return phoneApps.groups.map((g) => ({
     title: g.title,
@@ -75,12 +75,37 @@ export function phoneAppGroups(): TileGroup[] {
   }));
 }
 
+/** The address of an app's Kotlin/Wasm build on the Pages site (the one the APK opens in its embedded browser). */
+export const WASM_BASE = 'https://diegonmarcos.github.io/cloud-web/apps';
+
 export function cloudGroups(base: string): TileGroup[] {
   const cloud = sectionById.get('cloud');
   const groups: TileGroup[] = (cloud?.tile_groups ?? []).map((g) => ({ title: g.title, ...((g as { glyph?: string }).glyph ? { glyph: (g as { glyph?: string }).glyph } : {}), tiles: tileItems(base, g.tiles) }));
   // GroupedTilesFragment draws the star's Actions ring (build.json circular_menu.actions) as the last row of Cloud > App
   const actions = (SA as unknown as { circular_actions?: { label: string; target: string }[] }).circular_actions ?? [];
   if (actions.length) groups.push({ title: 'Actions', tiles: actions.map((a, i) => { const h = href(base, a.target); return { id: `action-${i}`, label: a.label, icon: h.external ? 'ic_world' : 'ic_suite', href: h.href, external: h.external }; }) });
+  return groups;
+}
+
+/** Cloud > WebApps (#2148): the Cloud > Apps groups narrowed to the apps that have a Kotlin/Wasm build (nav.json apps[].wasm), the first Apps tile of
+ *  each app (same label and icon), a tap opens that app's web build. No Actions row, no search, no empty group. */
+export function webappsGroups(base: string): TileGroup[] {
+  const wasm = new Map(APPS.filter((a) => a.wasm).map((a) => [a.id, a.wasm as string]));
+  const seen = new Set<string>();
+  const groups: TileGroup[] = [];
+  for (const g of cloudGroups(base)) {
+    if (g.title === 'Actions') continue;
+    const src = (sectionById.get('cloud')?.tile_groups ?? []).find((x) => x.title === g.title);
+    const tiles: TileItem[] = [];
+    for (const t of src?.tiles ?? []) {
+      const app = linkOf(t)?.id ?? '';
+      const w = wasm.get(app);
+      if (!w || seen.has(app) || t.separator || t.label === '|') continue;
+      seen.add(app);
+      tiles.push({ id: `webapp-${app}`, label: t.label, icon: t.icon ?? null, href: `${WASM_BASE}/${w}/`, external: true });
+    }
+    if (tiles.length) groups.push({ title: g.title, ...(g.glyph ? { glyph: g.glyph } : {}), tiles });
+  }
   return groups;
 }
 
@@ -219,12 +244,9 @@ export function appStack(appId: string, sectionId: string | null, base = ''): St
 export function pageBody(base: string, section: Section, page: Page | null): Body {
   if (!page) return { empty: { title: section.label, caption: 'Open this section on the phone.' } };
   if (section.id === 'cloud' && page.id === 'apps') return { groups: cloudGroups(base), quickmarks: true };
-  // Cloud > WebApps: in the APK this tab IS this site (?embed=1 = the apps grid); here it is that grid plus the fleet's live
-  // Kotlin/Wasm pages as portals (kept until each app's mimic ships, #1320 decision 4).
-  if (section.id === 'cloud' && page.id === 'webapps') {
-    const wasm = APPS.filter((a) => a.wasm).map((a) => ({ id: `wasm-${a.id}`, label: a.label, icon: a.icon, href: joinBase(base, `${a.id}/portal/`) }));
-    return { groups: [...cloudGroups(base), { title: 'Kotlin/Wasm pages', tiles: wasm }] };
-  }
+  // Cloud > WebApps (#2148, EMBEDDED WEBPAGE by owner order 2026-12-17: the APK shows THIS route in a WebView, never a native grid): ONLY the
+  // Kotlin/Wasm web builds of the Cloud APKs, the Cloud > Apps groups and icons narrowed to those apps, no child pages, one tile per app.
+  if (section.id === 'cloud' && page.id === 'webapps') return { groups: webappsGroups(base) };
   // Phone > WebApps (#1466): the phone apps' web versions (src/apps/phone-apps/phone-apps.json, GENERATED from the Android data). A tap opens the
   // site (in the APK's embedded browser through the link rules); an app with no known web URL is a greyed, disabled tile.
   if (section.id === 'phone' && page.id === 'webapps') return { groups: phoneAppGroups() };

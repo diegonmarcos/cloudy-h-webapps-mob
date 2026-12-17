@@ -87,6 +87,8 @@
   /* embedded in the APK's WebApps pane: content only, document scroll (the pane's pull-to-refresh reads the WebView's scrollY) */
   :global(html.embed) .shell { position: static; overflow: visible; }
   :global(html.embed) .strip-wrap, :global(html.embed) .shell :global(.top-row), :global(html.embed) .pane-divider, :global(html.embed) .detail { display: none !important; }
+  /* the APK draws its OWN tab row above this pane: the site's page tabs and sub tabs (Apps | WebApps | Configs) must never show in the embed (#2148, the 12-16 regression) */
+  :global(html.embed) .shell :global(.page-tabs-bar) { display: none !important; }
   :global(html.embed) .panes { position: static; display: block; }
   :global(html.embed) .pane { height: auto; overflow: visible; padding: 0; }
 </style>
