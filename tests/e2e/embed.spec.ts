@@ -115,7 +115,8 @@ test('?embed=1 cloud/webapps: every group and tile of the page before be29f1cab 
   for (const a of WASM) expect(hrefs).toContain(`https://diegonmarcos.github.io/cloud-web/apps/${a.wasm}/`);
   expect(hrefs.some((h) => h?.includes('cloud-account'))).toBe(false);
   expect(text).toContain('Kotlin/Wasm pages');
-  await expect(page.locator('[data-tile] .glyph svg, [data-tile] .glyph img')).toHaveCount(await page.locator('[data-tile]').count());
+  const noIcon = await page.locator('[data-tile]').evaluateAll((els) => els.filter((e) => !e.querySelector('.glyph svg, .glyph img')).map((e) => e.getAttribute('data-tile')));   // per tile (a mesh badge adds a second svg)
+  expect(noIcon, 'tiles without a real icon').toEqual([]);
 });
 test('?embed=1 phone/webapps draws every phone app, no sub page, a tile per app', async ({ page }) => {
   await page.goto(`${BASE}/phone/webapps/?embed=1`);
