@@ -86,16 +86,31 @@ for (const route of ['/cloud/webapps/', '/phone/webapps/']) {
   });
 }
 const PARITY = JSON.parse(readFileSync('scripts/fixtures/webapps-parity-be29f1ca.json', 'utf8')) as { groups: { title: string; tiles: string[] }[]; actions: string[]; retired: Record<string, string> };
-test('?embed=1 cloud/webapps keeps every group, tile and action of the page before be29f1cab (except retired), plus the published Wasm builds, real icons, page-tabs hidden', async ({ page }) => {
+const PUBLISHED = new Set(WASM.map((a) => a.wasm));   // slug = app id
+type NavTile = { id?: string; label: string; target?: string; separator?: boolean };
+const CLOUD = (NAVJ.superapp.sections.find((x: { id: string }) => x.id === 'cloud').tile_groups as { title: string; tiles: NavTile[] }[]);
+test('?embed=1 cloud/webapps: every group and tile of the page before be29f1cab (except retired) stays; a tile of an app WITH a published Wasm build is live, one WITHOUT is grey and inert, none is hidden; page-tabs hidden', async ({ page }) => {
   await page.goto(`${BASE}/cloud/webapps/?embed=1`);
   await expect(page.getByTestId('page-tabs')).toBeHidden();
   await expect(page.locator('[data-tile]').first()).toBeVisible();
-  const text = (await page.locator('main, body').first().innerText());
+  const text = await page.locator('main, body').first().innerText();
   for (const g of PARITY.groups) {
     expect(text, `group ${g.title}`).toContain(g.title);
     for (const t of g.tiles) if (!(t in PARITY.retired)) await expect(page.locator('[data-tile]', { hasText: t }).first(), `${g.title} > ${t}`).toBeVisible();
   }
   for (const a of PARITY.actions) await expect(page.locator('[data-tile]', { hasText: a }).first(), `action ${a}`).toBeVisible();
+  let live = 0, grey = 0;
+  for (const g of CLOUD) for (const t of g.tiles) {
+    if (t.separator || t.label === '|') continue;
+    const m = /^extapp:([^#]+)/.exec(t.target ?? '');
+    if (!m || t.label in PARITY.retired || m[1] === 'cloud-account') continue;
+    const tile = page.locator(`[data-tile="${t.id ?? t.label}"]`).first();
+    await expect(tile, `${g.title} > ${t.label} is not hidden`).toBeVisible();
+    if (PUBLISHED.has(m[1])) { live++; await expect(tile, `${t.label} live`).toHaveAttribute('href', `https://diegonmarcos.github.io/cloud-web/apps/${m[1]}/`); }
+    else { grey++; await expect(tile, `${t.label} grey`).toHaveAttribute('aria-disabled', 'true'); await expect(tile, `${t.label} inert`).not.toHaveAttribute('href', /.+/); }
+  }
+  expect(live).toBeGreaterThan(10);
+  expect(grey).toBeGreaterThan(5);
   const hrefs = await page.locator('[data-tile]').evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).getAttribute('href')));
   for (const a of WASM) expect(hrefs).toContain(`https://diegonmarcos.github.io/cloud-web/apps/${a.wasm}/`);
   expect(hrefs.some((h) => h?.includes('cloud-account'))).toBe(false);

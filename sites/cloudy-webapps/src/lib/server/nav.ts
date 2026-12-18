@@ -98,8 +98,8 @@ export const webBuilds = (): Map<string, string> => {
 export const retiredApps = (): string[] => (overlay as unknown as { web_builds: { retired: string[] } }).web_builds.retired;
 
 /** Cloud > WebApps (#2148): the WHOLE Cloud > Apps page (every group, tile, icon and the Actions row, as before be29f1ca; nothing narrowed) with each
- *  app's web version behind its tile: a tile of an app with a published Kotlin/Wasm build opens that build, every other tile keeps its site page (the
- *  SvelteKit mimic). Only retired apps (nav-overlay.json web_builds.retired: Cloud Account, #2159) leave. Followed by the Kotlin/Wasm pages group:
+ *  app's web version behind its tile: a tile of an app with a published Kotlin/Wasm build opens that build, every other APP tile is GREY and inert
+ *  (href null, same label and icon); tiles that are not an app (page and section targets, the Actions row) keep their site page. Only retired apps (nav-overlay.json web_builds.retired: Cloud Account, #2159) leave. Followed by the Kotlin/Wasm pages group:
  *  every published build, one tile each, in the order of nav.json. */
 export function webappsGroups(base: string): TileGroup[] {
   const wasm = webBuilds();
@@ -112,7 +112,9 @@ export function webappsGroups(base: string): TileGroup[] {
       const app = src[i] ? (linkOf(src[i])?.id ?? '') : '';
       if (retired.has(app)) return [];
       const w = wasm.get(app);
-      return [w ? { ...t, href: `${WASM_BASE}/${w}/`, external: true } : t];
+      if (w) return [{ ...t, href: `${WASM_BASE}/${w}/`, external: true }];
+      // owner decision 2026-12-18: an app WITHOUT a Kotlin/Wasm build is never hidden, it is a GREY inert tile (same label and icon, no href, no tap)
+      return [app ? { ...t, href: null, external: false, grey: true } : t];
     });
     if (tiles.length) groups.push({ ...g, tiles });
   });

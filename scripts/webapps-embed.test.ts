@@ -34,6 +34,9 @@ describe('embed layout', () => {
     // the narrowing be29f1cab introduced: groups rebuilt from the wasm map only, Actions skipped
     expect(src).not.toContain("if (g.title === 'Actions') continue;");
     expect(src).toContain('cloudGroups(base).forEach');
+    // owner decision 2026-12-18: an app with no Wasm build is grey and inert, never hidden
+    expect(src).toContain('href: null, external: false, grey: true');
+    expect(src).not.toMatch(/if \(!w[^)]*\) continue/);
     const base = JSON.parse(readFileSync(join(root, 'scripts/fixtures/webapps-parity-be29f1ca.json'), 'utf8')) as { groups: { title: string; tiles: string[] }[]; actions: string[]; retired: Record<string, string> };
     const cloud = nav.superapp.sections.find((x) => x.id === 'cloud') as unknown as { tile_groups: { title: string; tiles: { label: string }[] }[] };
     const now = new Map(cloud.tile_groups.map((g) => [g.title, g.tiles.map((t) => t.label)]));
