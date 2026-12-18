@@ -1,0 +1,41 @@
+name: regenerate
+# Resync every generated data file with cloudy-u-android main (no local node: builds run in CI only).
+# Runs the same generators test.yml drift-checks, without --check, and commits what changed.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: regenerate
+  cancel-in-progress: false
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Regenerate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/gen-tokens.mjs
+          node scripts/gen-navdata.mjs
+          node scripts/gen-icons.mjs
+          node scripts/gen-app-links.mjs
+          node scripts/gen-cloud-apps.mjs
+          node scripts/gen-phone-apps.mjs
+          node scripts/gen-finterm.mjs
+      - name: Commit
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "generated data current"; exit 0; fi
+          git diff --cached --stat | tail -8
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "#2176 resync generated data with cloudy-u-android main (phone-apps service URLs)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_0172rQF2sCRHaeMtr1E7pzQ8"
+          git pull --rebase origin main
+          git push origin HEAD:main
