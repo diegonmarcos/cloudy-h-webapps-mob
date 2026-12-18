@@ -44,7 +44,7 @@
                 <span class="tile__label">{t.label}</span>
               </a>
             {:else}
-              <span class="tile inert" class:grey={t.grey} aria-disabled={t.grey ? 'true' : undefined} data-tile={t.id} title={t.grey ? 'No web version' : 'Opens on the phone'}>
+              <span class="tile inert grey" aria-disabled="true" data-tile={t.id} title="No web version">
                 <span class="glyph"><Icon name={t.icon} size={32} /></span>
                 <span class="tile__label">{t.label}</span>
               </span>
