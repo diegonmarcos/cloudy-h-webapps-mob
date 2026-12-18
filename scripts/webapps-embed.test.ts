@@ -54,4 +54,3 @@ describe('embed layout', () => {
     for (const id of slugs) expect((nav.apps.find((a) => a.id === id) as unknown as { icon?: string })?.icon, `${id} has a real icon`).toBeTruthy();
   });
 });
-});

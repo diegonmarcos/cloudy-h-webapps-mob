@@ -129,11 +129,6 @@
       "reason": "Me: the personal-admin launcher, indexes phone-side apps only"
     },
     {
-      "id": "cloud-account",
-      "kind": "phone-only",
-      "reason": "Account: device setup, sign-in and per-device secrets, phone-only"
-    },
-    {
       "id": "cg-omniverse",
       "kind": "webapp",
       "path": "/cloud-webapps/cg-omniverse/",

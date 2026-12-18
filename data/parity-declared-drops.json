@@ -120,6 +120,10 @@
    "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
   },
   {
+   "prefix": "cloud-account/",
+   "reason": "#2159 Cloud Account is retired: its app, nav.json entry and every cloud-account page left the SuperApp declaration"
+  },
+  {
    "prefix": "cloud-account/activity/",
    "reason": "#2132 sync from cloudy-u-android main (2026-12-16): no page of this name is in the app's declared ui tree any more (removed with the app's own section redesign); the declaration, not this site, decides"
   },

@@ -187,13 +187,6 @@
       "about": true
     },
     {
-      "id": "cloud-account",
-      "kind": "phone-only",
-      "reason": "Account: device setup, sign-in and per-device secrets, phone-only",
-      "href": null,
-      "about": true
-    },
-    {
       "id": "cg-omniverse",
       "kind": "webapp",
       "reason": "CG-Omniverse: its pages (Galaxy, Game Store, VR Store) are web pages of cloudy-webapps; Galaxy opens the CG Galaxy web app (registry 2.1.1), the stores are planned",
