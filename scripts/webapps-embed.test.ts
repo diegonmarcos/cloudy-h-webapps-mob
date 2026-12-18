@@ -45,7 +45,7 @@ describe('embed layout', () => {
   it('the tile set of the Kotlin/Wasm pages group is the PUBLISHED builds (nav-overlay.json web_builds): Calc and C3 in, retired Cloud Account out, a real icon each', () => {
     const wb = overlay.web_builds as { published_extra: string[]; retired: string[] };
     const slugs = new Set(nav.apps.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => a.id).concat(wb.published_extra));
-    expect(slugs.size).toBe(17);
+    expect(slugs.size).toBe(18);   // 16 nav.json wasm builds (Cloud Account left nav.json with its retirement) + Calc + C3
     expect(slugs.has('cloud-account')).toBe(false);
     for (const id of ['cloud-calc', 'cloud-c3', 'cloud-camera', 'cloud-dialer', 'cloud-nav']) expect(slugs.has(id), id).toBe(true);
     for (const id of slugs) expect((nav.apps.find((a) => a.id === id) as unknown as { icon?: string })?.icon, `${id} has a real icon`).toBeTruthy();

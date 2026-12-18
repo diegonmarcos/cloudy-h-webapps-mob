@@ -2132,7 +2132,6 @@
           {
             "title": "Setup",
             "store_apps": [
-              "account",
               "c3-webserver",
               "morpheus",
               "watchtower",
@@ -5250,7 +5249,8 @@
               "store-cloud",
               "store-phone",
               "profile-connect",
-              "profile-sync"
+              "profile-sync",
+              "profile-credentials"
             ]
           },
           {
@@ -5595,7 +5595,8 @@
             "icon": "ic_person",
             "tabs": [
               "profile-connect",
-              "profile-sync"
+              "profile-sync",
+              "profile-credentials"
             ],
             "group": "Apps",
             "subgroup": ""
@@ -5973,6 +5974,14 @@
             "id": "profile-sync",
             "label": "Sync",
             "icon": "ic_refresh",
+            "hidden": true,
+            "group": "Apps",
+            "subgroup": ""
+          },
+          {
+            "id": "profile-credentials",
+            "label": "Profile",
+            "icon": "ic_person",
             "hidden": true,
             "group": "Apps",
             "subgroup": ""
@@ -8549,12 +8558,6 @@
         "folder": "sys_stores",
         "hub_package": "com.diegonmarcos.cloudstore",
         "install_package": "com.diegonmarcos.cloudstore"
-      },
-      {
-        "id": "cloud-account",
-        "folder": "sys_account",
-        "hub_package": "com.diegonmarcos.cloudaccount",
-        "install_package": "com.diegonmarcos.cloudaccount"
       },
       {
         "id": "cloud-drive",
@@ -19802,80 +19805,6 @@
               "id": "data",
               "label": "Data",
               "icon": "storage"
-            },
-            {
-              "id": "about",
-              "label": "About",
-              "icon": "info"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "cloud-account",
-      "dir": "ac_cloud-account",
-      "package": "com.diegonmarcos.cloudaccount",
-      "name": "Cloud Account",
-      "label": "Cloud Account",
-      "icon": null,
-      "group": null,
-      "category": "android",
-      "description": "Diego's Cloud Account — turns an empty phone into the owner's phone and keeps it that way: the account and its sign-in ways, the per-device profile backed up to and restored from the private vault repo, setup, and the fleet secrets (a0_docs/eng-specs/cloud-account-redesign.md). Hosts libs:account, the same code SuperApp links.",
-      "kind": "app",
-      "wasm": "cloud-account",
-      "default_section": "connect",
-      "bottom_nav": [
-        "connect",
-        "sync"
-      ],
-      "top_bar": null,
-      "nav_ui": null,
-      "configs_ui": [
-        "nav_ui"
-      ],
-      "sections": [
-        {
-          "id": "connect",
-          "label": "Connect",
-          "icon": "connect",
-          "background": "dark",
-          "pages": [
-            {
-              "id": "cloud-me",
-              "label": "Cloud Me",
-              "icon": "connect"
-            }
-          ]
-        },
-        {
-          "id": "sync",
-          "label": "Sync",
-          "icon": "sync",
-          "background": "dark",
-          "pages": [
-            {
-              "id": "cloud-me-sync",
-              "label": "Cloud Me",
-              "icon": "sync"
-            }
-          ]
-        },
-        {
-          "id": "configs",
-          "label": "Configs",
-          "icon": "configs",
-          "background": "dark",
-          "pages": [
-            {
-              "id": "general",
-              "label": "General",
-              "icon": "settings"
-            },
-            {
-              "id": "perms",
-              "label": "Perms",
-              "icon": "security"
             },
             {
               "id": "about",

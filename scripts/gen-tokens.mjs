@@ -48,8 +48,10 @@ function colorRef(ref, where) {
 const colorSrc = (name) => (saColors.has(name) ? `${RES}/values/colors.xml#${name}` : `${NAV_RES}/colors.xml#${name}`);
 
 // ── drawables: shape -> {radius, gradient, solid, stroke} ──────────────────────────────────────────
+// #2173 renamed the Android drawable bg_dynamic_island to bg_island_glowbar_card; the web token keeps its name (shape.dynamic_island).
+const DRAWABLE_FILE = { bg_dynamic_island: 'bg_island_glowbar_card' };
 function drawable(name) {
-  const rel = `${RES}/drawable/${name}.xml`;
+  const rel = `${RES}/drawable/${DRAWABLE_FILE[name] ?? name}.xml`;
   const xml = need(rel).replace(/<!--[\s\S]*?-->/g, '');
   const a = (tag, attr) => (new RegExp(`<${tag}\\b[^>]*android:${attr}="([^"]*)"`).exec(xml) ?? [])[1];
   const col = (v) => (v == null ? null : v.startsWith('@color/') ? cssColor(colorRef(v, rel)) : v.startsWith('@android') ? 'transparent' : cssColor(v));
