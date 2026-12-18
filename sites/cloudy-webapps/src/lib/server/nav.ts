@@ -408,7 +408,7 @@ export function appView(base: string, path: string): AppView | null {
     background: section?.background ?? 'dark',
     crumbs, related,
     aiHref: has('ai') ? joinBase(base, `${app.id}/ai/`) : null,
-    profileHref: app.id === 'cloud-account' ? null : joinBase(base, 'cloud-account/'),
+    profileHref: null,   // Cloud Account is retired (#2159): no profile page to link
     configsHref: has('configs') ? joinBase(base, `${app.id}/configs/`) : has('settings') ? joinBase(base, `${app.id}/settings/`) : null,
     portalInfo: p ? { ...p, serviceHref: joinBase(base, `${p.service}/`) } : null,
     mode, groups, sideItems,
