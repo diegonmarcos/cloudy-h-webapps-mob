@@ -8,6 +8,7 @@ import { join } from 'node:path';
 const root = join(__dirname, '..');
 const shell = readFileSync(join(root, 'packages/cloudy-ui/src/shell/SuperAppShell.svelte'), 'utf8');
 const nav = JSON.parse(readFileSync(join(root, 'packages/cloudy-ui/nav/nav.json'), 'utf8')) as { superapp: { sections: { id: string; pages?: Record<string, unknown>[] }[] }; apps: { id: string; wasm: string | null }[] };
+const overlay = JSON.parse(readFileSync(join(root, 'packages/cloudy-ui/nav/nav-overlay.json'), 'utf8')) as { web_builds: unknown };
 const embedHidesTabs = (css: string) => /:global\(html\.embed\)\s+\.shell\s+:global\(\.page-tabs-bar\)\s*\{\s*display:\s*none\s*!important/.test(css);
 
 describe('embed layout', () => {
@@ -26,7 +27,16 @@ describe('embed layout', () => {
     }
   });
   it('Cloud > WebApps lists exactly the apps that have a Kotlin/Wasm build', () => {
-    expect(nav.apps.filter((a) => a.wasm).length).toBe(17);
+    // #2148 follow-up: the tile set is the PUBLISHED builds (nav-overlay.json web_builds), not the build.json wasm declarations: no retired app (Cloud Account 404s), and the
+    // retired-kind builds still live (Calc, C3) are listed. Every tile has a real glyph (the Cloud > Apps tile's), never the fallback.
+    const wb = overlay.web_builds as { published_extra: string[]; retired: string[] };
+    const slugs = new Set(nav.apps.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => a.id).concat(wb.published_extra));
+    expect(slugs.size).toBe(17);
+    expect(slugs.has('cloud-account')).toBe(false);
+    for (const id of ['cloud-calc', 'cloud-c3', 'cloud-camera', 'cloud-dialer', 'cloud-nav']) expect(slugs.has(id), id).toBe(true);
+    const tileIcons = new Map<string, string>();
+    for (const sec of nav.superapp.sections.filter((x) => x.id === 'cloud')) for (const g of (sec as unknown as { tile_groups: { tiles: { target?: string; icon?: string }[] }[] }).tile_groups) for (const t of g.tiles) { const m = /^extapp:([^#]+)/.exec(t.target ?? ''); if (m && t.icon && !tileIcons.has(m[1])) tileIcons.set(m[1], t.icon); }
+    for (const id of slugs) expect(tileIcons.get(id) ?? nav.apps.find((a) => a.id === id)?.icon, `${id} has a real icon`).toBeTruthy();
     const src = readFileSync(join(root, 'sites/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
     expect(src).toContain("page.id === 'webapps') return { groups: webappsGroups(base) }");
     expect(src).toContain('${WASM_BASE}/${w}/');

@@ -65,7 +65,10 @@ test('?embed=1 home has the search bar (filters), All Apps and Smart Folders', a
 
 // #2148 (owner order 2026-12-17): Cloud > WebApps and Phone > WebApps are EMBEDDED WEBPAGES in the SuperApp. In the embed layout neither route may draw the
 // site's own tab rows (Apps | WebApps | Configs, and sub tabs) or the "Live on the device" placeholder; the body is the icon page.
-const WASM = JSON.parse(readFileSync('packages/cloudy-ui/nav/nav.json', 'utf8')).apps.filter((a: { wasm?: string }) => a.wasm) as { id: string; wasm: string }[];
+const NAVJ = JSON.parse(readFileSync('packages/cloudy-ui/nav/nav.json', 'utf8'));
+const WB = JSON.parse(readFileSync('packages/cloudy-ui/nav/nav-overlay.json', 'utf8')).web_builds as { published_extra: string[]; retired: string[] };
+// the PUBLISHED builds: nav.json wasm minus retired apps (no page), plus the retired-kind builds still live (nav-overlay.json web_builds)
+const WASM = [...NAVJ.apps.filter((a: { id: string; wasm?: string }) => a.wasm && !WB.retired.includes(a.id)).map((a: { wasm: string }) => ({ wasm: a.wasm })), ...WB.published_extra.map((id) => ({ wasm: id }))] as { wasm: string }[];
 const PHONE = JSON.parse(readFileSync('sites/cloudy-webapps/src/apps/phone-apps/phone-apps.json', 'utf8')).groups.flatMap((g: { tiles: { id: string }[] }) => g.tiles) as { id: string; url: string | null }[];
 for (const route of ['/cloud/webapps/', '/phone/webapps/']) {
   test(`?embed=1 ${route}: no tab row, no sub tab row, no placeholder, only the icon page`, async ({ page }) => {
@@ -87,6 +90,10 @@ test('?embed=1 cloud/webapps lists ONLY the Cloud APKs Kotlin/Wasm builds, one t
   const hrefs = await page.locator('[data-tile]').evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).getAttribute('href')));
   expect(new Set(hrefs).size).toBe(hrefs.length);
   expect([...hrefs].sort()).toEqual(WASM.map((a) => `https://diegonmarcos.github.io/cloud-web/apps/${a.wasm}/`).sort());
+  expect(hrefs.some((h) => h?.includes('cloud-account'))).toBe(false);
+  for (const slug of ['cloud-calc', 'cloud-c3']) expect(hrefs).toContain(`https://diegonmarcos.github.io/cloud-web/apps/${slug}/`);
+  await expect(page.locator('[data-tile] .glyph svg, [data-tile] .glyph img')).toHaveCount(hrefs.length);
+  await expect(page.getByTestId('page-tabs')).toBeHidden();
 });
 test('?embed=1 phone/webapps draws every phone app, no sub page, a tile per app', async ({ page }) => {
   await page.goto(`${BASE}/phone/webapps/?embed=1`);

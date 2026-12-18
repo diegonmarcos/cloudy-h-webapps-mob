@@ -15,5 +15,10 @@
     "cloud-matrix": { "url": "https://messenger.diegonmarcos.com/", "service": "matrix-element", "embeddable": false },
     "cloud-office": { "url": "https://sheets.diegonmarcos.com/", "service": "grist", "embeddable": false },
     "cloud-media-center": { "url": "https://photos.diegonmarcos.com/", "service": "photoprism", "embeddable": false }
+  },
+  "web_builds": {
+    "_doc": "#2148 Cloud > WebApps lists every Kotlin/Wasm build PUBLISHED at https://diegonmarcos.github.io/cloud-web/apps/<slug>/ (slug = app id). `published_extra`: builds still live whose build.json web kind is retired (#1320: the SvelteKit mimic replaced them, the last wasm zip stays published), so nav.json apps[].wasm is null for them. `retired`: apps with a build.json wasm declaration but NO published build (the app is retired, #2159 Cloud Account: its page 404s). scripts/webapps-embed.test.ts and tests/e2e/embed.spec.ts pin the tile set to this rule.",
+    "published_extra": ["cloud-calc", "cloud-c3"],
+    "retired": ["cloud-account"]
   }
 }

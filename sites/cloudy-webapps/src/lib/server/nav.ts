@@ -89,8 +89,17 @@ export function cloudGroups(base: string): TileGroup[] {
 
 /** Cloud > WebApps (#2148): the Cloud > Apps groups narrowed to the apps that have a Kotlin/Wasm build (nav.json apps[].wasm), the first Apps tile of
  *  each app (same label and icon), a tap opens that app's web build. No Actions row, no search, no empty group. */
+/** The Kotlin/Wasm builds PUBLISHED on Pages, app id -> slug (nav-overlay.json web_builds): every nav.json apps[].wasm minus the retired apps with no
+ *  published page (Cloud Account), plus the builds still live whose build.json web kind is retired (Cloud Calc, Cloud C3). */
+export const webBuilds = (): Map<string, string> => {
+  const wb = (overlay as unknown as { web_builds: { published_extra: string[]; retired: string[] } }).web_builds;
+  const out = new Map(APPS.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => [a.id, a.wasm as string]));
+  for (const id of wb.published_extra) if (APPS.some((a) => a.id === id) && !out.has(id)) out.set(id, id);
+  return out;
+};
+
 export function webappsGroups(base: string): TileGroup[] {
-  const wasm = new Map(APPS.filter((a) => a.wasm).map((a) => [a.id, a.wasm as string]));
+  const wasm = webBuilds();
   const seen = new Set<string>();
   const groups: TileGroup[] = [];
   for (const g of cloudGroups(base)) {
@@ -107,7 +116,7 @@ export function webappsGroups(base: string): TileGroup[] {
     if (tiles.length) groups.push({ title: g.title, ...(g.glyph ? { glyph: g.glyph } : {}), tiles });
   }
   // A Kotlin/Wasm build with no tile in the Cloud > Apps groups (e.g. cloud-account) still gets its icon: the list is the 17 builds, not the tiled subset.
-  const rest = APPS.filter((a) => a.wasm && !seen.has(a.id)).map((a): TileItem => ({ id: `webapp-${a.id}`, label: a.label || a.name, icon: a.icon ?? 'ic_account_circle', href: `${WASM_BASE}/${a.wasm}/`, external: true }));
+  const rest = APPS.filter((a) => wasm.has(a.id) && !seen.has(a.id)).map((a): TileItem => ({ id: `webapp-${a.id}`, label: a.label || a.name, icon: a.icon ?? 'ic_account_circle', href: `${WASM_BASE}/${wasm.get(a.id)}/`, external: true }));
   if (rest.length) groups.push({ title: 'More', tiles: rest });
   return groups;
 }
