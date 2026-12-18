@@ -233,42 +233,6 @@
       "section": "actions"
     },
     {
-      "path": "actions/act-modes-all/",
-      "kind": "page",
-      "section": "actions",
-      "page": [
-        "act-modes-all"
-      ],
-      "depth": 1
-    },
-    {
-      "path": "actions/act-sandboxes/",
-      "kind": "page",
-      "section": "actions",
-      "page": [
-        "act-sandboxes"
-      ],
-      "depth": 1
-    },
-    {
-      "path": "actions/act-themes/",
-      "kind": "page",
-      "section": "actions",
-      "page": [
-        "act-themes"
-      ],
-      "depth": 1
-    },
-    {
-      "path": "actions/act-modes/",
-      "kind": "page",
-      "section": "actions",
-      "page": [
-        "act-modes"
-      ],
-      "depth": 1
-    },
-    {
       "path": "actions/act-all/",
       "kind": "page",
       "section": "actions",
@@ -319,6 +283,42 @@
       "section": "actions",
       "page": [
         "act-others"
+      ],
+      "depth": 1
+    },
+    {
+      "path": "actions/act-modes-all/",
+      "kind": "page",
+      "section": "actions",
+      "page": [
+        "act-modes-all"
+      ],
+      "depth": 1
+    },
+    {
+      "path": "actions/act-sandboxes/",
+      "kind": "page",
+      "section": "actions",
+      "page": [
+        "act-sandboxes"
+      ],
+      "depth": 1
+    },
+    {
+      "path": "actions/act-themes/",
+      "kind": "page",
+      "section": "actions",
+      "page": [
+        "act-themes"
+      ],
+      "depth": 1
+    },
+    {
+      "path": "actions/act-modes/",
+      "kind": "page",
+      "section": "actions",
+      "page": [
+        "act-modes"
       ],
       "depth": 1
     },

@@ -1116,16 +1116,6 @@
         },
         "row_groups": [
           {
-            "id": "modes",
-            "label": "Modes",
-            "pages": [
-              "act-modes-all",
-              "act-sandboxes",
-              "act-themes",
-              "act-modes"
-            ]
-          },
-          {
             "id": "actions",
             "label": "Actions",
             "pages": [
@@ -1136,29 +1126,19 @@
               "act-network",
               "act-others"
             ]
+          },
+          {
+            "id": "modes",
+            "label": "Modes",
+            "pages": [
+              "act-modes-all",
+              "act-sandboxes",
+              "act-themes",
+              "act-modes"
+            ]
           }
         ],
         "pages": [
-          {
-            "id": "act-modes-all",
-            "label": "All",
-            "icon": "ic_p_sol_personal"
-          },
-          {
-            "id": "act-sandboxes",
-            "label": "Sandboxes",
-            "icon": "ic_p_folder"
-          },
-          {
-            "id": "act-themes",
-            "label": "Themes",
-            "icon": "ic_sparkles"
-          },
-          {
-            "id": "act-modes",
-            "label": "Modes",
-            "icon": "ic_nav_powersave"
-          },
           {
             "id": "act-all",
             "label": "All",
@@ -1188,6 +1168,26 @@
             "id": "act-others",
             "label": "Others",
             "icon": "ic_apps"
+          },
+          {
+            "id": "act-modes-all",
+            "label": "All",
+            "icon": "ic_p_sol_personal"
+          },
+          {
+            "id": "act-sandboxes",
+            "label": "Sandboxes",
+            "icon": "ic_p_folder"
+          },
+          {
+            "id": "act-themes",
+            "label": "Themes",
+            "icon": "ic_sparkles"
+          },
+          {
+            "id": "act-modes",
+            "label": "Modes",
+            "icon": "ic_nav_powersave"
           }
         ]
       },
