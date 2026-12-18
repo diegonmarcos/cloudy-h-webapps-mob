@@ -85,15 +85,22 @@ for (const route of ['/cloud/webapps/', '/phone/webapps/']) {
     await expect(page.getByTestId('page-tabs')).toBeVisible();
   });
 }
-test('?embed=1 cloud/webapps lists ONLY the Cloud APKs Kotlin/Wasm builds, one tile per app, each opening that build', async ({ page }) => {
+const PARITY = JSON.parse(readFileSync('scripts/fixtures/webapps-parity-be29f1ca.json', 'utf8')) as { groups: { title: string; tiles: string[] }[]; actions: string[]; retired: Record<string, string> };
+test('?embed=1 cloud/webapps keeps every group, tile and action of the page before be29f1cab (except retired), plus the published Wasm builds, real icons, page-tabs hidden', async ({ page }) => {
   await page.goto(`${BASE}/cloud/webapps/?embed=1`);
-  const hrefs = await page.locator('[data-tile]').evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).getAttribute('href')));
-  expect(new Set(hrefs).size).toBe(hrefs.length);
-  expect([...hrefs].sort()).toEqual(WASM.map((a) => `https://diegonmarcos.github.io/cloud-web/apps/${a.wasm}/`).sort());
-  expect(hrefs.some((h) => h?.includes('cloud-account'))).toBe(false);
-  for (const slug of ['cloud-calc', 'cloud-c3']) expect(hrefs).toContain(`https://diegonmarcos.github.io/cloud-web/apps/${slug}/`);
-  await expect(page.locator('[data-tile] .glyph svg, [data-tile] .glyph img')).toHaveCount(hrefs.length);
   await expect(page.getByTestId('page-tabs')).toBeHidden();
+  await expect(page.locator('[data-tile]').first()).toBeVisible();
+  const text = (await page.locator('main, body').first().innerText());
+  for (const g of PARITY.groups) {
+    expect(text, `group ${g.title}`).toContain(g.title);
+    for (const t of g.tiles) if (!(t in PARITY.retired)) await expect(page.locator('[data-tile]', { hasText: t }).first(), `${g.title} > ${t}`).toBeVisible();
+  }
+  for (const a of PARITY.actions) await expect(page.locator('[data-tile]', { hasText: a }).first(), `action ${a}`).toBeVisible();
+  const hrefs = await page.locator('[data-tile]').evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).getAttribute('href')));
+  for (const a of WASM) expect(hrefs).toContain(`https://diegonmarcos.github.io/cloud-web/apps/${a.wasm}/`);
+  expect(hrefs.some((h) => h?.includes('cloud-account'))).toBe(false);
+  expect(text).toContain('Kotlin/Wasm pages');
+  await expect(page.locator('[data-tile] .glyph svg, [data-tile] .glyph img')).toHaveCount(await page.locator('[data-tile]').count());
 });
 test('?embed=1 phone/webapps draws every phone app, no sub page, a tile per app', async ({ page }) => {
   await page.goto(`${BASE}/phone/webapps/?embed=1`);

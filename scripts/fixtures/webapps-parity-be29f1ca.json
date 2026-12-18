@@ -1,0 +1,124 @@
+{
+ "_doc": "#2148 field parity baseline: the Cloud > WebApps page content (Cloud > Apps groups and tiles, Actions row) at be29f1cab^ (2026-12-17 06:35), before it was narrowed to the Wasm builds. Every entry must still be on the page, except those in 'retired' (with the reason).",
+ "source": "be29f1cab^ packages/cloudy-ui/nav/nav.json",
+ "groups": [
+  {
+   "title": "Primary",
+   "tiles": [
+    "Navigation",
+    "Camera",
+    "Canvas",
+    "Keyboard",
+    "Calc"
+   ]
+  },
+  {
+   "title": "Communication",
+   "tiles": [
+    "Mail",
+    "Chat",
+    "Messagr",
+    "Dialer",
+    "C3-Bot",
+    "Contacts"
+   ]
+  },
+  {
+   "title": "Data",
+   "tiles": [
+    "Drive",
+    "Browser",
+    "Gallery",
+    "Notes",
+    "Me",
+    "Tasks",
+    "Vault",
+    "Wallet",
+    "Office"
+   ]
+  },
+  {
+   "title": "Me",
+   "tiles": [
+    "Me - Lnktree",
+    "Me - Buro",
+    "Me - Vault",
+    "Me - Data",
+    "Me - Configs",
+    "Me - Profile"
+   ]
+  },
+  {
+   "title": "Services \u00b7 City",
+   "tiles": [
+    "Money",
+    "Shopping",
+    "Health",
+    "Real Estate",
+    "Jobs & Business",
+    "City Mobility",
+    "Transports",
+    "Hotels"
+   ]
+  },
+  {
+   "title": "Services \u00b7 Leisure",
+   "tiles": [
+    "News",
+    "Events",
+    "Media Center",
+    "Social",
+    "Games"
+   ]
+  },
+  {
+   "title": "AGI",
+   "tiles": [
+    "SI",
+    "AI",
+    "Code",
+    "Tools",
+    "MyTerm.",
+    "Terminal",
+    "Search",
+    "KG Store"
+   ]
+  },
+  {
+   "title": "Setup",
+   "tiles": [
+    "Launcher",
+    "NG Firewall",
+    "Store",
+    "Account",
+    "C3",
+    "Profile",
+    "About"
+   ]
+  },
+  {
+   "title": "Projects",
+   "tiles": [
+    "Wiki",
+    "SuperApp",
+    "Omniverse",
+    "FinTerm",
+    "BioMed",
+    "CAD",
+    "Circusverse"
+   ]
+  }
+ ],
+ "actions": [
+  "Search",
+  "Contact Me",
+  "AI",
+  "Take a Pic",
+  "Screenshots",
+  "Tabs",
+  "Drive"
+ ],
+ "retired": {
+  "Account": "#2159 Cloud Account is retired; its web page does not exist"
+ }
+}
