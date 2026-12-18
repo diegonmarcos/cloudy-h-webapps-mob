@@ -40,9 +40,10 @@ test('cloud-me: horizontal_two_rows draws one row per group', async ({ page }) =
   await expect(page.getByTestId('fleet-second-rows')).toBeVisible();
 });
 
-test('the Cloud > WebApps tab lists only the Kotlin/Wasm builds of the Cloud APKs (#2148)', async ({ page }) => {
+test('the Cloud > WebApps tab is the whole Cloud > Apps page: Actions group, Kotlin/Wasm pages group, grey inert tiles for apps without a web build (#2148)', async ({ page }) => {
   await page.goto(`${BASE}/cloud/webapps/`);
   await expect(page.locator('[data-tile]').first()).toBeVisible();
-  await expect(page.locator('[data-group="Kotlin/Wasm pages"]')).toHaveCount(0);
-  await expect(page.locator('[data-group="Actions"]')).toHaveCount(0);
+  await expect(page.locator('[data-group="Kotlin/Wasm pages"]')).toHaveCount(1);
+  await expect(page.locator('[data-group="Actions"]')).toHaveCount(1);
+  expect(await page.locator('[data-tile][aria-disabled="true"]').count()).toBeGreaterThan(5);
 });
