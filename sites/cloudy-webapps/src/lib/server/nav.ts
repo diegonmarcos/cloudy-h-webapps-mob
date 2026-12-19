@@ -93,7 +93,7 @@ export function cloudGroups(base: string): TileGroup[] {
 export const webBuilds = (): Map<string, string> => {
   const wb = (overlay as unknown as { web_builds: { published_extra: string[]; retired: string[] } }).web_builds;
   const out = new Map(APPS.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => [a.id, a.wasm as string]));
-  for (const id of wb.published_extra) if (APPS.some((a) => a.id === id) && !out.has(id)) out.set(id, id);
+  for (const id of wb.published_extra) if (!out.has(id)) out.set(id, id);
   return out;
 };
 export const retiredApps = (): string[] => (overlay as unknown as { web_builds: { retired: string[] } }).web_builds.retired;
