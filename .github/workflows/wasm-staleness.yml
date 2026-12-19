@@ -1,0 +1,20 @@
+# #2212 P5: the live Cloud > WebApps page (the tiles' build sha/date) vs the latest published wasm builds; red when it lags by more than one cycle.
+name: wasm-staleness
+on:
+  schedule:
+    - cron: '25,55 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  staleness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Live WebApps tiles vs published wasm builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/test-wasm-staleness.mjs

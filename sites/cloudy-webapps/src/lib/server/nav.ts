@@ -1,5 +1,6 @@
 // Server-side (build-time) view models. nav.json / targets.json are GENERATED from the Android build.json ui declarations;
 // they are read here, at prerender, so the client only ever receives the slice a page needs (__data.json), never the files.
+import wasmBuilds from '../../../../../data/wasm-builds.json';
 import nav from '@cloudy/ui/nav/nav.json';
 import targetsJson from '@cloudy/ui/nav/targets.json';
 import routesJson from '@cloudy/ui/nav/routes.json';
@@ -111,7 +112,7 @@ export function webappsGroups(base: string): TileGroup[] {
       const app = src[i] ? (linkOf(src[i])?.id ?? '') : '';
       if (retired.has(app)) return [];
       const w = wasm.get(app);
-      if (w) return [{ ...t, href: `${WASM_BASE}/${w}/`, external: true, badge: 'wasm' }];
+      if (w) return [{ ...t, href: `${WASM_BASE}/${w}/`, external: true, badge: 'wasm', build: wasmBuilds.builds[w as keyof typeof wasmBuilds.builds] ?? undefined }];
       // owner decision 2026-12-18: an app WITHOUT a Kotlin/Wasm build is never hidden, it is a GREY inert tile (same label and icon, no href, no tap)
       return [app ? { ...t, href: null, external: false, grey: true } : t];
     });

@@ -1,7 +1,12 @@
 name: regenerate
 # Resync every generated data file with cloudy-u-android main (no local node: builds run in CI only).
 # Runs the same generators test.yml drift-checks, without --check, and commits what changed.
+# #2212 pull-based redeploy: every 30 minutes (cheap when nothing changed) it re-reads the public SuperApp declarations and the published
+# wasm builds; on a change it commits, then dispatches test.yml (a GITHUB_TOKEN push starts nothing) which rebuilds the dists, commits them
+# and dispatches bump-pages.yml.
 on:
+  schedule:
+    - cron: '11,41 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -30,14 +35,18 @@ jobs:
           node scripts/gen-finterm.mjs
           node scripts/gen-nav.mjs
           node scripts/gen-fallback.mjs
+          node scripts/gen-wasm-builds.mjs
       - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add -A
           if git diff --cached --quiet; then echo "generated data current"; exit 0; fi
           git diff --cached --stat | tail -8
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "#2176 resync generated data with cloudy-u-android main (phone-apps service URLs)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+          git commit -q -m "auto: resync generated data with cloudy-u-android main (SuperApp declarations, phone-apps service URLs, published wasm builds) #2176 #2212" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
           Claude-Session: https://claude.ai/code/session_0172rQF2sCRHaeMtr1E7pzQ8"
           git pull --rebase origin main
           git push origin HEAD:main
+          gh workflow run test.yml

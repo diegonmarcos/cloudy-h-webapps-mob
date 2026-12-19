@@ -66,4 +66,16 @@ describe('embed layout', () => {
     for (const a of nav.apps.filter((x) => x.wasm && !wb.retired.includes(x.id))) expect(cloudTxt, `${a.id} reachable from its own tile`).toContain(`extapp:${a.id}`);
     for (const id of slugs) expect((nav.apps.find((a) => a.id === id) as unknown as { icon?: string })?.icon, `${id} has a real icon`).toBeTruthy();
   });
+  it('#2212 P5 every published wasm build has a sha and a date, the tile carries them and the merge dropped no field', () => {
+    const wb = overlay.web_builds as { published_extra: string[]; retired: string[] };
+    const slugs = [...new Set(nav.apps.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => a.id).concat(wb.published_extra))];
+    const builds = (JSON.parse(readFileSync(join(root, 'data/wasm-builds.json'), 'utf8')) as { builds: Record<string, { sha: string | null; date: string | null }> }).builds;
+    for (const s of slugs) { expect(builds[s]?.sha, `${s} sha`).toMatch(/^[0-9a-f]{8}$/); expect(builds[s]?.date, `${s} date`).toBeTruthy(); }
+    const src = readFileSync(join(root, 'sites/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
+    // field parity: the wasm tile is the Cloud > Apps tile itself (every field spread), plus href/external/badge/build only
+    expect(src).toContain("{ ...t, href: `${WASM_BASE}/${w}/`, external: true, badge: 'wasm', build:");
+    const tiles = readFileSync(join(root, 'packages/cloudy-ui/src/shell/Tiles.svelte'), 'utf8');
+    for (const f of ['data-build-sha={t.build?.sha}', 'data-build-date={t.build?.date}', 'data-testid="wasm-badge"', '{t.badge}']) expect(tiles, f).toContain(f);
+    expect(readFileSync(join(root, '.github/workflows/regenerate.yml'), 'utf8')).toMatch(/cron: '\d+,\d+ \* \* \* \*'/);
+  });
 });

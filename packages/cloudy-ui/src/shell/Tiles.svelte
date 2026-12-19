@@ -39,7 +39,7 @@
         {#each g.tiles as t, ti (ti)}
           <div class="cell">
             {#if t.href}
-              <a class="tile" class:missing={t.missing} class:grey={t.grey} href={t.href} target={t.external ? '_blank' : undefined} rel={t.external ? 'noopener' : undefined} data-tile={t.id} onclick={() => opened(t.id)}>
+              <a class="tile" class:missing={t.missing} class:grey={t.grey} href={t.href} target={t.external ? '_blank' : undefined} rel={t.external ? 'noopener' : undefined} data-tile={t.id} data-build-sha={t.build?.sha} data-build-date={t.build?.date} title={t.build ? `wasm build ${t.build.sha} ${t.build.date}` : undefined} onclick={() => opened(t.id)}>
                 <span class="glyph"><Icon name={t.missing ? 'ic_app_not_installed' : t.icon} size={32} />{#if t.mesh}<span class="mesh" title="Private: needs the WireGuard mesh" data-testid="mesh-badge"><Icon name="ic_lock" size={11} /></span>{/if}{#if t.badge}<span class="mesh" style="left:-6px;top:-4px;right:auto;bottom:auto;width:auto;height:12px;padding:0 3px;border-radius:6px;font:500 8px/12px var(--type-family-sans)" data-testid="wasm-badge" title="Opens the Kotlin/Wasm build">{t.badge}</span>{/if}</span>
                 <span class="tile__label">{t.label}</span>
               </a>
