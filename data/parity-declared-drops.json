@@ -32,6 +32,14 @@
   {
    "id": "myllc",
    "reason": "#2058 Cloud > App Me row: replaced by Me - Lnktree | Buro | Vault | Data | Configs | Profile; every old target is still reachable (cloudy-u-android aa_cloud-superapp/test/test-me-tiles-2058.sh proves it against test/data/me-row-before-2058.json)"
+  },
+  {
+   "id": "configs-profile",
+   "reason": "#2209 Cloud > App Setup row: Profile is an alias of the Account tile (same page:config/profile); cloudy-u-android aa_cloud-superapp/test/test-setup-2209.sh S4 proves it is still reachable"
+  },
+  {
+   "id": "configs-about",
+   "reason": "#2209 Cloud > App Setup row: About left the quickmark row by owner order; it is the Configs page app-about (test-setup-2209.sh S4 proves it is still declared and visible)"
   }
  ],
  "tiles_moved": [
@@ -52,6 +60,30 @@
    "from": "Primary",
    "to": "Data",
    "reason": "#1916 Drive, Browser and Wallet moved from Primary to Data"
+  },
+  {
+   "id": "configs-ng-firewall",
+   "from": "Setup",
+   "to": "Setup Device",
+   "reason": "#2209 the Cloud > App Setup quickmark group became Setup Device (Store, Account | Launcher, NG Firewall, Dev | Peer Control, Buds, Watch, Ring) + Setup C3 (Cloud C3 | the six Cloud C3 deep links), owner order; nothing was removed from the SuperApp"
+  },
+  {
+   "id": "configs-store",
+   "from": "Setup",
+   "to": "Setup Device",
+   "reason": "#2209 the Cloud > App Setup quickmark group became Setup Device (Store, Account | Launcher, NG Firewall, Dev | Peer Control, Buds, Watch, Ring) + Setup C3 (Cloud C3 | the six Cloud C3 deep links), owner order; nothing was removed from the SuperApp"
+  },
+  {
+   "id": "configs-account",
+   "from": "Setup",
+   "to": "Setup Device",
+   "reason": "#2209 the Cloud > App Setup quickmark group became Setup Device (Store, Account | Launcher, NG Firewall, Dev | Peer Control, Buds, Watch, Ring) + Setup C3 (Cloud C3 | the six Cloud C3 deep links), owner order; nothing was removed from the SuperApp"
+  },
+  {
+   "id": "c3",
+   "from": "Setup",
+   "to": "Setup C3",
+   "reason": "#2209 the Cloud > App Setup quickmark group became Setup Device (Store, Account | Launcher, NG Firewall, Dev | Peer Control, Buds, Watch, Ring) + Setup C3 (Cloud C3 | the six Cloud C3 deep links), owner order; nothing was removed from the SuperApp"
   }
  ],
  "nav_slugs": [

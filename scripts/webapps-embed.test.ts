@@ -40,9 +40,17 @@ describe('embed layout', () => {
     const base = JSON.parse(readFileSync(join(root, 'scripts/fixtures/webapps-parity-be29f1ca.json'), 'utf8')) as { groups: { title: string; tiles: string[] }[]; actions: string[]; retired: Record<string, string> };
     const cloud = nav.superapp.sections.find((x) => x.id === 'cloud') as unknown as { tile_groups: { title: string; tiles: { label: string }[] }[] };
     const now = new Map(cloud.tile_groups.map((g) => [g.title, g.tiles.map((t) => t.label)]));
+    // #2209 the SuperApp Setup quickmark group became Setup Device + Setup C3 (owner order): the old Setup tiles are found in either, the C3 tile reads Cloud C3,
+    // and Profile (an alias of the Account tile) and About (the Configs page app-about) are declared drops with their reason in data/parity-declared-drops.json
+    const NOW_GROUPS: Record<string, string[]> = { Setup: ['Setup Device', 'Setup C3'] };
+    const NOW_LABEL: Record<string, string> = { C3: 'Cloud C3' };
+    const declared = JSON.parse(readFileSync(join(root, 'data/parity-declared-drops.json'), 'utf8')) as { tiles: { id: string; reason: string }[] };
+    const DROPPED_2209: Record<string, string> = { Profile: 'configs-profile', About: 'configs-about' };
     for (const g of base.groups) for (const t of g.tiles) {
       if (t in base.retired) { expect(Object.keys(base.retired[t]).length, `${t} retired reason`).toBeGreaterThan(0); continue; }
-      expect(now.get(g.title) ?? [], `${g.title} > ${t} (on the page at be29f1cab^)`).toContain(t);
+      if (g.title === 'Setup' && t in DROPPED_2209) { expect(declared.tiles.find((d) => d.id === DROPPED_2209[t])?.reason ?? '', `${t} declared drop`).toMatch(/#2209/); continue; }
+      const titles = NOW_GROUPS[g.title] ?? [g.title];
+      expect(titles.flatMap((x) => now.get(x) ?? []), `${g.title} > ${t} (on the page at be29f1cab^)`).toContain(g.title === 'Setup' ? (NOW_LABEL[t] ?? t) : t);
     }
   });
   it('the tile set of the Kotlin/Wasm pages group is the PUBLISHED builds (nav-overlay.json web_builds): Calc and C3 in, retired Cloud Account out, a real icon each', () => {
