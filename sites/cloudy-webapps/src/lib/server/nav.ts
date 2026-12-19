@@ -112,7 +112,7 @@ export function webappsGroups(base: string): TileGroup[] {
       const app = src[i] ? (linkOf(src[i])?.id ?? (wasm.has(src[i].id ?? '') ? (src[i].id as string) : '')) : '';   // #2212 the SuperApp tile targets app://, its id is the published slug
       if (retired.has(app)) return [];
       const w = wasm.get(app);
-      if (w) return [{ ...t, href: `${WASM_BASE}/${w}/`, external: true, badge: 'wasm', build: wasmBuilds.builds[w as keyof typeof wasmBuilds.builds] ?? undefined }];
+      if (w) return [{ ...t, href: `${WASM_BASE}/${w}/`, external: true, grey: false, badge: 'wasm', build: wasmBuilds.builds[w as keyof typeof wasmBuilds.builds] ?? undefined }];
       // owner decision 2026-12-18: an app WITHOUT a Kotlin/Wasm build is never hidden, it is a GREY inert tile (same label and icon, no href, no tap)
       return [app ? { ...t, href: null, external: false, grey: true } : t];
     });

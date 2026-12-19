@@ -75,7 +75,7 @@ describe('embed layout', () => {
     for (const s of slugs) { expect(builds[s]?.sha, `${s} sha`).toMatch(/^[0-9a-f]{8}$/); expect(builds[s]?.date, `${s} date`).toBeTruthy(); }
     const src = readFileSync(join(root, 'sites/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
     // field parity: the wasm tile is the Cloud > Apps tile itself (every field spread), plus href/external/badge/build only
-    expect(src).toContain("{ ...t, href: `${WASM_BASE}/${w}/`, external: true, badge: 'wasm', build:");
+    expect(src).toContain("{ ...t, href: `${WASM_BASE}/${w}/`, external: true, grey: false, badge: 'wasm', build:");
     const tiles = readFileSync(join(root, 'packages/cloudy-ui/src/shell/Tiles.svelte'), 'utf8');
     for (const f of ['data-build-sha={t.build?.sha}', 'data-build-date={t.build?.date}', 'data-testid="wasm-badge"', '{t.badge}']) expect(tiles, f).toContain(f);
     expect(readFileSync(join(root, '.github/workflows/regenerate.yml'), 'utf8')).toMatch(/cron: '\d+,\d+ \* \* \* \*'/);
