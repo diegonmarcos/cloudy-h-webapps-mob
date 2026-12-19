@@ -40,7 +40,7 @@
           <div class="cell">
             {#if t.href}
               <a class="tile" class:missing={t.missing} class:grey={t.grey} href={t.href} target={t.external ? '_blank' : undefined} rel={t.external ? 'noopener' : undefined} data-tile={t.id} onclick={() => opened(t.id)}>
-                <span class="glyph"><Icon name={t.missing ? 'ic_app_not_installed' : t.icon} size={32} />{#if t.mesh}<span class="mesh" title="Private: needs the WireGuard mesh" data-testid="mesh-badge"><Icon name="ic_lock" size={11} /></span>{/if}</span>
+                <span class="glyph"><Icon name={t.missing ? 'ic_app_not_installed' : t.icon} size={32} />{#if t.mesh}<span class="mesh" title="Private: needs the WireGuard mesh" data-testid="mesh-badge"><Icon name="ic_lock" size={11} /></span>{/if}{#if t.badge}<span class="wasm-badge" data-testid="wasm-badge" title="Opens the Kotlin/Wasm build">{t.badge}</span>{/if}</span>
                 <span class="tile__label">{t.label}</span>
               </a>
             {:else}
@@ -107,6 +107,8 @@
   .tile.grey .glyph { filter: grayscale(1); opacity: 0.5; }
   .glyph { position: relative; display: block; line-height: 0; }
   .mesh { position: absolute; right: -5px; bottom: -4px; width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center; line-height: 0;
+    background: var(--role-surface); color: var(--role-text-primary); border: 1px solid var(--role-hairline); }
+  .wasm-badge { position: absolute; left: -6px; top: -4px; padding: 0 3px; border-radius: 6px; font: 500 8px / 12px var(--type-family-sans); text-transform: lowercase;
     background: var(--role-surface); color: var(--role-text-primary); border: 1px solid var(--role-hairline); }
   .tile__label { padding-top: 4px; font: 400 12px / normal var(--type-family-sans); text-align: center; color: color-mix(in srgb, var(--role-text-primary) 80%, transparent);
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; max-width: 48px; }

@@ -1,6 +1,6 @@
 export type NavItem = { id: string; label: string; icon: string; href: string };
 export type Tab = { id: string; label: string; href: string | null; action?: boolean; separatorBefore?: boolean };
-export type TileItem = { id: string; label: string; icon: string | null; href: string | null; external?: boolean; separatorAfter?: boolean; missing?: boolean; mesh?: boolean; grey?: boolean };
+export type TileItem = { id: string; label: string; icon: string | null; href: string | null; external?: boolean; separatorAfter?: boolean; missing?: boolean; mesh?: boolean; grey?: boolean; badge?: string };
 export type TileGroup = { title: string; glyph?: string; tiles: TileItem[] };
 import type { DrawerRow } from './drawerRows';
 export type ShellData = {

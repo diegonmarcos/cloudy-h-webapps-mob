@@ -99,8 +99,7 @@ export const retiredApps = (): string[] => (overlay as unknown as { web_builds: 
 
 /** Cloud > WebApps (#2148): the WHOLE Cloud > Apps page (every group, tile, icon and the Actions row, as before be29f1ca; nothing narrowed) with each
  *  app's web version behind its tile: a tile of an app with a published Kotlin/Wasm build opens that build, every other APP tile is GREY and inert
- *  (href null, same label and icon); tiles that are not an app (page and section targets, the Actions row) keep their site page. Only retired apps (nav-overlay.json web_builds.retired: Cloud Account, #2159) leave. Followed by the Kotlin/Wasm pages group:
- *  every published build, one tile each, in the order of nav.json. */
+ *  (href null, same label and icon); tiles that are not an app (page and section targets, the Actions row) keep their site page. Only retired apps (nav-overlay.json web_builds.retired: Cloud Account, #2159) leave. The former separate "Kotlin/Wasm pages" row is merged (#2212): each app keeps ONE tile in its own group, which opens its published wasm build and wears a small "wasm" badge. */
 export function webappsGroups(base: string): TileGroup[] {
   const wasm = webBuilds();
   const retired = new Set(retiredApps());
@@ -112,14 +111,12 @@ export function webappsGroups(base: string): TileGroup[] {
       const app = src[i] ? (linkOf(src[i])?.id ?? '') : '';
       if (retired.has(app)) return [];
       const w = wasm.get(app);
-      if (w) return [{ ...t, href: `${WASM_BASE}/${w}/`, external: true }];
+      if (w) return [{ ...t, href: `${WASM_BASE}/${w}/`, external: true, badge: 'wasm' }];
       // owner decision 2026-12-18: an app WITHOUT a Kotlin/Wasm build is never hidden, it is a GREY inert tile (same label and icon, no href, no tap)
       return [app ? { ...t, href: null, external: false, grey: true } : t];
     });
     if (tiles.length) groups.push({ ...g, tiles });
   });
-  const pages = APPS.filter((a) => wasm.has(a.id)).map((a): TileItem => ({ id: `webapp-${a.id}`, label: a.label || a.name, icon: a.icon ?? 'ic_account_circle', href: `${WASM_BASE}/${wasm.get(a.id)}/`, external: true }));
-  if (pages.length) groups.push({ title: 'Kotlin/Wasm pages', tiles: pages });
   return groups;
 }
 

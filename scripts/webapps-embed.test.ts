@@ -26,11 +26,13 @@ describe('embed layout', () => {
       if (path) { expect(p.webapps_base).toBe('https://diegonmarcos.github.io/cloud-webapps'); expect(p.webapps_path).toBe(path); }
     }
   });
-  it('Cloud > WebApps is the WHOLE Cloud > Apps page plus the Kotlin/Wasm pages group, never narrowed (field parity against be29f1cab^)', () => {
+  it('Cloud > WebApps is the WHOLE Cloud > Apps page with the former Kotlin/Wasm pages row merged into the tiles (#2212), never narrowed (field parity against be29f1cab^)', () => {
     const src = readFileSync(join(root, 'sites/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
     expect(src).toContain("page.id === 'webapps') return { groups: webappsGroups(base) }");
     expect(src).toContain('${WASM_BASE}/${w}/');
-    expect(src).toContain("title: 'Kotlin/Wasm pages'");
+    // #2212 the separate Kotlin/Wasm pages row is gone: its tiles live in their own groups with a wasm badge, every wasm page stays one tap away
+    expect(src).not.toContain("title: 'Kotlin/Wasm pages'");
+    expect(src).toContain("badge: 'wasm'");
     // the narrowing be29f1cab introduced: groups rebuilt from the wasm map only, Actions skipped
     expect(src).not.toContain("if (g.title === 'Actions') continue;");
     expect(src).toContain('cloudGroups(base).forEach');
@@ -53,12 +55,15 @@ describe('embed layout', () => {
       expect(titles.flatMap((x) => now.get(x) ?? []), `${g.title} > ${t} (on the page at be29f1cab^)`).toContain(g.title === 'Setup' ? (NOW_LABEL[t] ?? t) : t);
     }
   });
-  it('the tile set of the Kotlin/Wasm pages group is the PUBLISHED builds (nav-overlay.json web_builds): Calc and C3 in, retired Cloud Account out, a real icon each', () => {
+  it('every published Kotlin/Wasm build has a tile in its own group (the merged former row, #2212): the tile set is the PUBLISHED builds (nav-overlay.json web_builds): Calc and C3 in, retired Cloud Account out, a real icon each', () => {
     const wb = overlay.web_builds as { published_extra: string[]; retired: string[] };
     const slugs = new Set(nav.apps.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => a.id).concat(wb.published_extra));
     expect(slugs.size).toBe(18);   // 16 nav.json wasm builds (Cloud Account left nav.json with its retirement) + Calc + C3
     expect(slugs.has('cloud-account')).toBe(false);
     for (const id of ['cloud-calc', 'cloud-c3', 'cloud-camera', 'cloud-dialer', 'cloud-nav']) expect(slugs.has(id), id).toBe(true);
+    // parity: every app that was listed in the former row (nav.json wasm apps) has a tile in the Cloud groups, which webappsGroups points at its wasm build
+    const cloudTxt = JSON.stringify((nav.superapp.sections.find((x) => x.id === 'cloud') as unknown as { tile_groups: unknown }).tile_groups);
+    for (const a of nav.apps.filter((x) => x.wasm && !wb.retired.includes(x.id))) expect(cloudTxt, `${a.id} reachable from its own tile`).toContain(`extapp:${a.id}`);
     for (const id of slugs) expect((nav.apps.find((a) => a.id === id) as unknown as { icon?: string })?.icon, `${id} has a real icon`).toBeTruthy();
   });
 });
