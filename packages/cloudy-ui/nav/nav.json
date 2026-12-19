@@ -18105,7 +18105,7 @@
       "category": "android",
       "description": "The phone's local web server, as an APK, a native Kotlin / Compose app (#1682) whose Rust core starts the shared fleet web server (ab_cloud-libs-shared/libs/fleet-webserver, the Linux my-webserver UI bundled verbatim) in-process on 8002, rooted at /storage/emulated/0 and nothing else, and draws the app shell natively: five bottom tabs Pages, API, Home, SSHd and ADB Shell, Configs behind the top bar's gear (the same pages the server's own web shell serves on /__app__/). A tapped link offers Open in browser or Open embedded (build.json::links). The SuperApp's About, Logcat and Diagnose are served on 8003, and a private DNS (udp 5354) answers termux.app, nix.app, emulated.app and cloud.app.",
       "kind": "app",
-      "wasm": "cloud-c3-webserver",
+      "wasm": null,
       "default_section": "home",
       "bottom_nav": [
         "pages",
