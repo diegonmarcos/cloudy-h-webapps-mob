@@ -382,7 +382,7 @@
       ]
     },
     {
-      "title": "Setup",
+      "title": "Setup Device",
       "store_apps": [
         "c3-webserver",
         "morpheus",
@@ -390,6 +390,26 @@
         "watchdog"
       ],
       "tiles": [
+        {
+          "id": "configs-store",
+          "label": "Store",
+          "icon": "ic_refresh",
+          "target": "extapp:cloud-store"
+        },
+        {
+          "id": "configs-account",
+          "label": "Account",
+          "icon": "ic_p_accounts",
+          "target": "page:config/profile",
+          "aliases": [
+            "configs-profile"
+          ]
+        },
+        {
+          "id": "configs-sep-3",
+          "label": "|",
+          "separator": true
+        },
         {
           "id": "configs-launcher",
           "label": "Launcher",
@@ -401,15 +421,16 @@
           ]
         },
         {
-          "id": "configs-sep-1",
-          "label": "|",
-          "separator": true
-        },
-        {
           "id": "configs-ng-firewall",
           "label": "NG Firewall",
           "icon": "ic_act_shield",
           "target": "page:config/ng-firewall"
+        },
+        {
+          "id": "configs-dev",
+          "label": "Dev",
+          "icon": "ic_p_watchdog",
+          "target": "page:config/xray"
         },
         {
           "id": "configs-sep-2",
@@ -417,44 +438,80 @@
           "separator": true
         },
         {
-          "id": "configs-store",
-          "label": "Store",
-          "icon": "ic_refresh",
-          "target": "extapp:cloud-store"
+          "id": "configs-kde",
+          "label": "Peer Control",
+          "icon": "ic_kde_connect",
+          "target": "page:config/kde"
         },
         {
-          "id": "configs-account",
-          "label": "Account",
-          "icon": "ic_p_accounts",
-          "target": "page:config/profile"
+          "id": "configs-buds",
+          "label": "Buds",
+          "icon": "ic_headphones",
+          "target": "page:config/buds"
         },
         {
-          "id": "configs-sep-3",
-          "label": "|",
-          "separator": true
+          "id": "configs-watch",
+          "label": "Watch",
+          "icon": "ic_watchtower",
+          "target": "page:config/watch"
         },
+        {
+          "id": "configs-ring",
+          "label": "Ring",
+          "icon": "ic_heart",
+          "target": "page:config/ring"
+        }
+      ]
+    },
+    {
+      "title": "Setup C3",
+      "tiles": [
         {
           "id": "c3",
-          "label": "C3",
+          "label": "Cloud C3",
           "icon": "ic_cloud_control",
           "target": "extapp:cloud-c3"
         },
         {
-          "id": "configs-sep-4",
+          "id": "setup-c3-sep-1",
           "label": "|",
           "separator": true
         },
         {
-          "id": "configs-profile",
-          "label": "Profile",
-          "icon": "ic_person",
-          "target": "page:config/profile"
+          "id": "setup-c3-infra",
+          "label": "Cloud - Infra",
+          "icon": "ic_devices",
+          "target": "extapp:cloud-c3#page:infra/providers"
         },
         {
-          "id": "configs-about",
-          "label": "About",
-          "icon": "ic_info",
-          "target": "page:config/app-about"
+          "id": "setup-c3-network",
+          "label": "Cloud - Network",
+          "icon": "ic_p_wg_tunnels",
+          "target": "extapp:cloud-c3#page:network/vpn_health"
+        },
+        {
+          "id": "setup-c3-projects",
+          "label": "Cloud - Projects",
+          "icon": "ic_file_stack",
+          "target": "extapp:cloud-c3#page:projects/prj-home"
+        },
+        {
+          "id": "setup-c3-topology",
+          "label": "Cloud - Topology",
+          "icon": "ic_p_c3_stack",
+          "target": "extapp:cloud-c3#page:topology/topo_net_all"
+        },
+        {
+          "id": "setup-c3-stores",
+          "label": "Cloud - Stores",
+          "icon": "ic_p_c3_workflows",
+          "target": "extapp:cloud-c3#page:stores/stores_commits"
+        },
+        {
+          "id": "setup-c3-obsv",
+          "label": "Cloud - Obsv",
+          "icon": "ic_p_c3_health",
+          "target": "extapp:cloud-c3#page:ops/alerts"
         }
       ]
     },

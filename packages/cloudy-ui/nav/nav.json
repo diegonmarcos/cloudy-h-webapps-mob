@@ -2130,7 +2130,7 @@
             ]
           },
           {
-            "title": "Setup",
+            "title": "Setup Device",
             "store_apps": [
               "c3-webserver",
               "morpheus",
@@ -2138,6 +2138,26 @@
               "watchdog"
             ],
             "tiles": [
+              {
+                "id": "configs-store",
+                "label": "Store",
+                "icon": "ic_refresh",
+                "target": "extapp:cloud-store"
+              },
+              {
+                "id": "configs-account",
+                "label": "Account",
+                "icon": "ic_p_accounts",
+                "target": "page:config/profile",
+                "aliases": [
+                  "configs-profile"
+                ]
+              },
+              {
+                "id": "configs-sep-3",
+                "label": "|",
+                "separator": true
+              },
               {
                 "id": "configs-launcher",
                 "label": "Launcher",
@@ -2149,15 +2169,16 @@
                 ]
               },
               {
-                "id": "configs-sep-1",
-                "label": "|",
-                "separator": true
-              },
-              {
                 "id": "configs-ng-firewall",
                 "label": "NG Firewall",
                 "icon": "ic_act_shield",
                 "target": "page:config/ng-firewall"
+              },
+              {
+                "id": "configs-dev",
+                "label": "Dev",
+                "icon": "ic_p_watchdog",
+                "target": "page:config/xray"
               },
               {
                 "id": "configs-sep-2",
@@ -2165,44 +2186,80 @@
                 "separator": true
               },
               {
-                "id": "configs-store",
-                "label": "Store",
-                "icon": "ic_refresh",
-                "target": "extapp:cloud-store"
+                "id": "configs-kde",
+                "label": "Peer Control",
+                "icon": "ic_kde_connect",
+                "target": "page:config/kde"
               },
               {
-                "id": "configs-account",
-                "label": "Account",
-                "icon": "ic_p_accounts",
-                "target": "page:config/profile"
+                "id": "configs-buds",
+                "label": "Buds",
+                "icon": "ic_headphones",
+                "target": "page:config/buds"
               },
               {
-                "id": "configs-sep-3",
-                "label": "|",
-                "separator": true
+                "id": "configs-watch",
+                "label": "Watch",
+                "icon": "ic_watchtower",
+                "target": "page:config/watch"
               },
+              {
+                "id": "configs-ring",
+                "label": "Ring",
+                "icon": "ic_heart",
+                "target": "page:config/ring"
+              }
+            ]
+          },
+          {
+            "title": "Setup C3",
+            "tiles": [
               {
                 "id": "c3",
-                "label": "C3",
+                "label": "Cloud C3",
                 "icon": "ic_cloud_control",
                 "target": "extapp:cloud-c3"
               },
               {
-                "id": "configs-sep-4",
+                "id": "setup-c3-sep-1",
                 "label": "|",
                 "separator": true
               },
               {
-                "id": "configs-profile",
-                "label": "Profile",
-                "icon": "ic_person",
-                "target": "page:config/profile"
+                "id": "setup-c3-infra",
+                "label": "Cloud - Infra",
+                "icon": "ic_devices",
+                "target": "extapp:cloud-c3#page:infra/providers"
               },
               {
-                "id": "configs-about",
-                "label": "About",
-                "icon": "ic_info",
-                "target": "page:config/app-about"
+                "id": "setup-c3-network",
+                "label": "Cloud - Network",
+                "icon": "ic_p_wg_tunnels",
+                "target": "extapp:cloud-c3#page:network/vpn_health"
+              },
+              {
+                "id": "setup-c3-projects",
+                "label": "Cloud - Projects",
+                "icon": "ic_file_stack",
+                "target": "extapp:cloud-c3#page:projects/prj-home"
+              },
+              {
+                "id": "setup-c3-topology",
+                "label": "Cloud - Topology",
+                "icon": "ic_p_c3_stack",
+                "target": "extapp:cloud-c3#page:topology/topo_net_all"
+              },
+              {
+                "id": "setup-c3-stores",
+                "label": "Cloud - Stores",
+                "icon": "ic_p_c3_workflows",
+                "target": "extapp:cloud-c3#page:stores/stores_commits"
+              },
+              {
+                "id": "setup-c3-obsv",
+                "label": "Cloud - Obsv",
+                "icon": "ic_p_c3_health",
+                "target": "extapp:cloud-c3#page:ops/alerts"
               }
             ]
           },
@@ -5258,13 +5315,25 @@
             "label": "C3",
             "icon": "ic_settings",
             "pages": [
+              "xray",
+              "c3-watchdog",
+              "tools-sep-1",
+              "logcat-fleet",
+              "c3-logs",
+              "kde",
+              "fleet-sep-0",
+              "buds",
+              "watch",
+              "ring",
+              "others",
               "c3",
               "c3-sep-0",
-              "kde",
-              "tools-sep-1",
-              "c3-watchdog",
-              "xray",
-              "logcat-fleet"
+              "c3-infra",
+              "c3-network",
+              "c3-projects",
+              "c3-topology",
+              "c3-stores",
+              "c3-obsv"
             ]
           },
           {
@@ -5350,7 +5419,38 @@
         },
         "pages": [
           {
+            "id": "store",
+            "parent": "Device",
+            "label": "Store",
+            "icon": "ic_storefront",
+            "action": "extapp:cloud-store",
+            "group": "Apps",
+            "subgroup": ""
+          },
+          {
+            "id": "apps-sep-1",
+            "parent": "Device",
+            "label": "|",
+            "separator": true,
+            "group": "Apps",
+            "subgroup": ""
+          },
+          {
+            "id": "profile",
+            "parent": "Device",
+            "label": "Account",
+            "icon": "ic_person",
+            "tabs": [
+              "profile-connect",
+              "profile-sync",
+              "profile-credentials"
+            ],
+            "group": "Apps",
+            "subgroup": ""
+          },
+          {
             "id": "launcher-hub",
+            "parent": "Device",
             "label": "Launcher",
             "icon": "ic_apps",
             "hub_sections": [
@@ -5362,6 +5462,7 @@
           },
           {
             "id": "launcher-sep-0",
+            "parent": "Device",
             "label": "|",
             "separator": true,
             "group": "Launcher",
@@ -5369,6 +5470,7 @@
           },
           {
             "id": "controls",
+            "parent": "Device",
             "label": "Quick Actions",
             "icon": "ic_home",
             "tabs": [
@@ -5385,6 +5487,7 @@
           },
           {
             "id": "panels-ui",
+            "parent": "Device",
             "label": "UI",
             "icon": "ic_ctl_brightness",
             "tabs": [
@@ -5398,6 +5501,7 @@
           },
           {
             "id": "app-folders",
+            "parent": "Device",
             "label": "Folders",
             "icon": "ic_p_folder",
             "group": "Launcher",
@@ -5405,6 +5509,7 @@
           },
           {
             "id": "onehand",
+            "parent": "Device",
             "label": "One-Hand",
             "icon": "ic_onehand",
             "group": "Launcher",
@@ -5412,6 +5517,7 @@
           },
           {
             "id": "launcher-sep-1",
+            "parent": "Device",
             "label": "|",
             "separator": true,
             "group": "Launcher",
@@ -5419,6 +5525,7 @@
           },
           {
             "id": "notify",
+            "parent": "Device",
             "label": "Notify",
             "icon": "ic_rss",
             "facet": true,
@@ -5429,6 +5536,7 @@
           },
           {
             "id": "launcher-sep-2",
+            "parent": "Device",
             "label": "|",
             "separator": true,
             "group": "Launcher",
@@ -5436,6 +5544,7 @@
           },
           {
             "id": "launcher-configs",
+            "parent": "Device",
             "label": "Configs",
             "icon": "ic_act_settings",
             "redirect": "config/launcher-hub",
@@ -5444,6 +5553,7 @@
           },
           {
             "id": "ng-firewall",
+            "parent": "Device",
             "label": "NG Firewall",
             "icon": "ic_act_shield",
             "reaches": [
@@ -5458,6 +5568,7 @@
           },
           {
             "id": "network-sep-a",
+            "parent": "Device",
             "label": "|",
             "separator": true,
             "group": "Network",
@@ -5465,6 +5576,7 @@
           },
           {
             "id": "wifi",
+            "parent": "Device",
             "label": "Wi-Fi",
             "icon": "ic_wifi",
             "tabs": [
@@ -5477,6 +5589,7 @@
           },
           {
             "id": "bluetooth",
+            "parent": "Device",
             "label": "Bluetooth",
             "icon": "ic_bluetooth",
             "tabs": [
@@ -5493,6 +5606,7 @@
           },
           {
             "id": "dns",
+            "parent": "Device",
             "label": "DNS",
             "icon": "ic_world",
             "group": "Network",
@@ -5500,6 +5614,7 @@
           },
           {
             "id": "wg",
+            "parent": "Device",
             "label": "VPN",
             "icon": "ic_wg",
             "action": "section:wg",
@@ -5508,6 +5623,7 @@
           },
           {
             "id": "network-sep-b",
+            "parent": "Device",
             "label": "|",
             "separator": true,
             "group": "Network",
@@ -5515,6 +5631,7 @@
           },
           {
             "id": "firewall",
+            "parent": "Device",
             "label": "Firewall",
             "icon": "ic_lock",
             "group": "Network",
@@ -5522,6 +5639,7 @@
           },
           {
             "id": "os-perms",
+            "parent": "Device",
             "label": "OS Perms",
             "icon": "ic_act_key",
             "action": "action:open_os_perms",
@@ -5530,6 +5648,7 @@
           },
           {
             "id": "network-sep-c",
+            "parent": "Device",
             "label": "|",
             "separator": true,
             "group": "Network",
@@ -5537,6 +5656,7 @@
           },
           {
             "id": "webserver",
+            "parent": "Device",
             "label": "Webserver",
             "icon": "ic_web",
             "action": "action:open_webserver",
@@ -5545,6 +5665,7 @@
           },
           {
             "id": "proxy",
+            "parent": "Device",
             "label": "Proxy",
             "icon": "ic_ctl_mobile_data",
             "action": "action:open_proxy_settings",
@@ -5553,6 +5674,7 @@
           },
           {
             "id": "apps-access",
+            "parent": "Device",
             "label": "Apps Access",
             "icon": "ic_apps",
             "action": "action:open_apps_access",
@@ -5562,6 +5684,7 @@
           },
           {
             "id": "adb-shell",
+            "parent": "Device",
             "label": "ADB Shell",
             "icon": "ic_terminal",
             "tabs": [
@@ -5575,34 +5698,101 @@
             "subgroup": ""
           },
           {
-            "id": "store",
-            "label": "Store",
-            "icon": "ic_storefront",
-            "action": "extapp:cloud-store",
-            "group": "Apps",
+            "id": "xray",
+            "parent": "Device",
+            "label": "X-Ray Device",
+            "icon": "ic_monitor_heart",
+            "group": "Dev",
             "subgroup": ""
           },
           {
-            "id": "apps-sep-1",
+            "id": "c3-watchdog",
+            "parent": "Device",
+            "label": "Watchdog",
+            "icon": "ic_watchtower",
+            "action": "extapp:c3-watchdog",
+            "group": "Dev",
+            "subgroup": ""
+          },
+          {
+            "id": "tools-sep-1",
+            "parent": "Device",
             "label": "|",
             "separator": true,
-            "group": "Apps",
+            "group": "Dev",
             "subgroup": ""
           },
           {
-            "id": "profile",
-            "label": "Account",
-            "icon": "ic_person",
-            "tabs": [
-              "profile-connect",
-              "profile-sync",
-              "profile-credentials"
-            ],
-            "group": "Apps",
+            "id": "logcat-fleet",
+            "parent": "Device",
+            "label": "Logcat Fleet",
+            "icon": "ic_p_logs",
+            "group": "Dev",
             "subgroup": ""
+          },
+          {
+            "id": "c3-logs",
+            "label": "Obsv Logs",
+            "icon": "ic_p_c3_reports",
+            "action": "extapp:cloud-c3#page:ops/obs_logcat",
+            "group": "Dev",
+            "subgroup": "",
+            "parent": "Device"
+          },
+          {
+            "id": "kde",
+            "parent": "Cloud",
+            "label": "Peer Control",
+            "icon": "ic_hub",
+            "settings": [
+              "Fleet Control"
+            ],
+            "group": "Fleet",
+            "subgroup": ""
+          },
+          {
+            "id": "fleet-sep-0",
+            "label": "|",
+            "separator": true,
+            "group": "Fleet",
+            "subgroup": "",
+            "parent": "Cloud"
+          },
+          {
+            "id": "buds",
+            "label": "Buds",
+            "icon": "ic_bluetooth",
+            "group": "Fleet",
+            "subgroup": "",
+            "parent": "Cloud"
+          },
+          {
+            "id": "watch",
+            "label": "Watch",
+            "icon": "ic_watchtower",
+            "group": "Fleet",
+            "subgroup": "",
+            "parent": "Cloud"
+          },
+          {
+            "id": "ring",
+            "label": "Ring",
+            "icon": "ic_p_accounts",
+            "group": "Fleet",
+            "subgroup": "",
+            "parent": "Cloud"
+          },
+          {
+            "id": "others",
+            "label": "Others",
+            "icon": "ic_apps",
+            "group": "Fleet",
+            "subgroup": "",
+            "parent": "Cloud"
           },
           {
             "id": "c3",
+            "parent": "Cloud",
             "label": "Cloudy C3",
             "icon": "ic_cloud_control",
             "action": "extapp:cloud-c3",
@@ -5611,49 +5801,65 @@
           },
           {
             "id": "c3-sep-0",
+            "parent": "Cloud",
             "label": "|",
             "separator": true,
             "group": "C3",
             "subgroup": ""
           },
           {
-            "id": "kde",
-            "label": "Peer Control",
+            "id": "c3-infra",
+            "label": "Cloud-Infra",
+            "icon": "ic_p_sol_cloud",
+            "action": "extapp:cloud-c3#page:infra/providers",
+            "group": "C3",
+            "subgroup": "",
+            "parent": "Cloud"
+          },
+          {
+            "id": "c3-network",
+            "label": "Cloud-Network",
+            "icon": "ic_wg",
+            "action": "extapp:cloud-c3#page:network/vpn_health",
+            "group": "C3",
+            "subgroup": "",
+            "parent": "Cloud"
+          },
+          {
+            "id": "c3-projects",
+            "label": "Cloud-Projects",
+            "icon": "ic_link_tile",
+            "action": "extapp:cloud-c3#page:projects/prj-home",
+            "group": "C3",
+            "subgroup": "",
+            "parent": "Cloud"
+          },
+          {
+            "id": "c3-topology",
+            "label": "Cloud-Topology",
             "icon": "ic_hub",
-            "settings": [
-              "Fleet Control"
-            ],
+            "action": "extapp:cloud-c3#page:topology/topo_net_all",
             "group": "C3",
-            "subgroup": ""
+            "subgroup": "",
+            "parent": "Cloud"
           },
           {
-            "id": "tools-sep-1",
-            "label": "|",
-            "separator": true,
+            "id": "c3-stores",
+            "label": "Cloud-Stores",
+            "icon": "ic_storefront",
+            "action": "extapp:cloud-c3#page:stores/stores_commits",
             "group": "C3",
-            "subgroup": ""
+            "subgroup": "",
+            "parent": "Cloud"
           },
           {
-            "id": "c3-watchdog",
-            "label": "Watchdog",
-            "icon": "ic_watchtower",
-            "action": "extapp:c3-watchdog",
-            "group": "C3",
-            "subgroup": ""
-          },
-          {
-            "id": "xray",
-            "label": "X-Ray Device",
+            "id": "c3-obsv",
+            "label": "Cloud-Obsv",
             "icon": "ic_monitor_heart",
+            "action": "extapp:cloud-c3#page:ops/alerts",
             "group": "C3",
-            "subgroup": ""
-          },
-          {
-            "id": "logcat-fleet",
-            "label": "Logcat Fleet",
-            "icon": "ic_p_logs",
-            "group": "C3",
-            "subgroup": ""
+            "subgroup": "",
+            "parent": "Cloud"
           },
           {
             "id": "profile-app",
@@ -5731,6 +5937,7 @@
           },
           {
             "id": "adb-status",
+            "parent": "Device",
             "label": "Status",
             "icon": "ic_settings",
             "hidden": true,
@@ -5739,6 +5946,7 @@
           },
           {
             "id": "adb-term",
+            "parent": "Device",
             "label": "Shell",
             "icon": "ic_terminal",
             "hidden": true,
@@ -5747,6 +5955,7 @@
           },
           {
             "id": "adb-perms",
+            "parent": "Device",
             "label": "Perms",
             "icon": "ic_settings",
             "hidden": true,
@@ -5755,6 +5964,7 @@
           },
           {
             "id": "adb-all",
+            "parent": "Device",
             "label": "All",
             "icon": "ic_terminal",
             "hidden": true,
@@ -5763,6 +5973,7 @@
           },
           {
             "id": "wifi-providers",
+            "parent": "Device",
             "label": "Providers",
             "icon": "ic_search",
             "hidden": true,
@@ -5771,6 +5982,7 @@
           },
           {
             "id": "wifi-network",
+            "parent": "Device",
             "label": "Network",
             "icon": "ic_world",
             "hidden": true,
@@ -5779,6 +5991,7 @@
           },
           {
             "id": "wifi-log",
+            "parent": "Device",
             "label": "Log",
             "icon": "ic_p_logs",
             "hidden": true,
@@ -5787,6 +6000,7 @@
           },
           {
             "id": "bluetooth-find",
+            "parent": "Device",
             "label": "Find",
             "icon": "ic_search",
             "hidden": true,
@@ -5795,6 +6009,7 @@
           },
           {
             "id": "bluetooth-analyze",
+            "parent": "Device",
             "label": "Analyze",
             "icon": "ic_bluetooth",
             "hidden": true,
@@ -5803,6 +6018,7 @@
           },
           {
             "id": "bluetooth-locate",
+            "parent": "Device",
             "label": "Locate",
             "icon": "ic_bluetooth",
             "hidden": true,
@@ -5811,6 +6027,7 @@
           },
           {
             "id": "bluetooth-connect",
+            "parent": "Device",
             "label": "Connect",
             "icon": "ic_bluetooth",
             "hidden": true,
@@ -5819,6 +6036,7 @@
           },
           {
             "id": "bluetooth-interact",
+            "parent": "Device",
             "label": "Interact",
             "icon": "ic_terminal",
             "hidden": true,
@@ -5827,6 +6045,7 @@
           },
           {
             "id": "bluetooth-debug",
+            "parent": "Device",
             "label": "Debug",
             "icon": "ic_p_logs",
             "hidden": true,
@@ -5835,6 +6054,7 @@
           },
           {
             "id": "bluetooth-dev",
+            "parent": "Device",
             "label": "Dev",
             "icon": "ic_code",
             "hidden": true,
@@ -5843,6 +6063,7 @@
           },
           {
             "id": "presets",
+            "parent": "Device",
             "label": "Preset",
             "icon": "ic_p_sol_personal",
             "hidden": true,
@@ -5851,6 +6072,7 @@
           },
           {
             "id": "panels-all",
+            "parent": "Device",
             "label": "All",
             "icon": "ic_home",
             "hidden": true,
@@ -5859,6 +6081,7 @@
           },
           {
             "id": "panels-battery",
+            "parent": "Device",
             "label": "Battery",
             "separator_before": true,
             "icon": "ic_settings",
@@ -5868,6 +6091,7 @@
           },
           {
             "id": "panels-security",
+            "parent": "Device",
             "label": "Security",
             "icon": "ic_lock",
             "hidden": true,
@@ -5876,6 +6100,7 @@
           },
           {
             "id": "panels-quick-ui",
+            "parent": "Device",
             "label": "UI",
             "icon": "ic_ctl_brightness",
             "hidden": true,
@@ -5884,6 +6109,7 @@
           },
           {
             "id": "panels-network",
+            "parent": "Device",
             "label": "Network",
             "icon": "ic_ctl_wifi",
             "hidden": true,
@@ -5892,6 +6118,7 @@
           },
           {
             "id": "panels-tools",
+            "parent": "Device",
             "label": "Others",
             "icon": "ic_settings",
             "hidden": true,
@@ -5900,6 +6127,7 @@
           },
           {
             "id": "ui-display",
+            "parent": "Device",
             "label": "Display",
             "icon": "ic_ctl_brightness",
             "hidden": true,
@@ -5908,6 +6136,7 @@
           },
           {
             "id": "ui-background",
+            "parent": "Device",
             "label": "Background",
             "icon": "ic_home",
             "hidden": true,
@@ -5916,6 +6145,7 @@
           },
           {
             "id": "ui-screensaver",
+            "parent": "Device",
             "label": "Screen Saver",
             "icon": "ic_settings",
             "hidden": true,
@@ -5940,6 +6170,7 @@
           },
           {
             "id": "focus",
+            "parent": "Device",
             "label": "Focus Mode",
             "icon": "ic_nav_dnd",
             "group": "Launcher",
@@ -5948,6 +6179,7 @@
           },
           {
             "id": "store-cloud",
+            "parent": "Device",
             "label": "Cloud Constellation",
             "icon": "ic_refresh",
             "hidden": true,
@@ -5956,6 +6188,7 @@
           },
           {
             "id": "store-phone",
+            "parent": "Device",
             "label": "Phone Apps",
             "icon": "ic_p_dialer",
             "hidden": true,
@@ -5964,6 +6197,7 @@
           },
           {
             "id": "profile-connect",
+            "parent": "Device",
             "label": "Connect",
             "icon": "ic_p_accounts",
             "hidden": true,
@@ -5972,6 +6206,7 @@
           },
           {
             "id": "profile-sync",
+            "parent": "Device",
             "label": "Sync",
             "icon": "ic_refresh",
             "hidden": true,
@@ -5980,6 +6215,7 @@
           },
           {
             "id": "profile-credentials",
+            "parent": "Device",
             "label": "Profile",
             "icon": "ic_person",
             "hidden": true,
@@ -8860,13 +9096,13 @@
       "wasm": null,
       "default_section": "home",
       "bottom_nav": [
-        "mail",
-        "rss",
-        "tasks",
+        "sender",
+        "proj",
+        "pipes",
         "home",
-        "chat",
-        "video",
-        "contacts"
+        "tasks",
+        "contacts",
+        "chat"
       ],
       "top_bar": null,
       "nav_ui": null,
@@ -8874,6 +9110,285 @@
         "nav_ui"
       ],
       "sections": [
+        {
+          "id": "sender",
+          "label": "Sender",
+          "icon": "person",
+          "background": "theme",
+          "nav_mode": "horizontal_two_rows",
+          "pages": [
+            {
+              "id": "sender",
+              "label": "All",
+              "icon": "inbox"
+            },
+            {
+              "id": "sender-travel",
+              "label": "Travel",
+              "icon": "flight"
+            },
+            {
+              "id": "sender-gov",
+              "label": "Gov",
+              "icon": "account_balance"
+            },
+            {
+              "id": "sender-socials",
+              "label": "Socials",
+              "icon": "forum"
+            },
+            {
+              "id": "sender-finance",
+              "label": "Bank/Finance",
+              "icon": "payments"
+            },
+            {
+              "id": "sender-work",
+              "label": "Work",
+              "icon": "work"
+            },
+            {
+              "id": "sender-dev",
+              "label": "Dev & Tech",
+              "icon": "code"
+            },
+            {
+              "id": "sender-shopping",
+              "label": "Shopping",
+              "icon": "inventory_2"
+            },
+            {
+              "id": "sender-subscriptions",
+              "label": "Subscriptions",
+              "icon": "rss_feed"
+            },
+            {
+              "id": "sender-utilities",
+              "label": "Utilities",
+              "icon": "bolt"
+            },
+            {
+              "id": "sender-personal",
+              "label": "Personal",
+              "icon": "person"
+            },
+            {
+              "id": "sender-education",
+              "label": "Education",
+              "icon": "menu_book"
+            },
+            {
+              "id": "sender-house",
+              "label": "House",
+              "icon": "home"
+            },
+            {
+              "id": "sender-others",
+              "label": "Others",
+              "icon": "folder"
+            }
+          ],
+          "groups": [
+            {
+              "id": "sender-category",
+              "label": "Sender",
+              "icon": "person",
+              "pages": [
+                "sender",
+                "sender-travel",
+                "sender-gov",
+                "sender-socials",
+                "sender-finance",
+                "sender-work",
+                "sender-dev",
+                "sender-shopping",
+                "sender-subscriptions",
+                "sender-utilities",
+                "sender-personal",
+                "sender-education",
+                "sender-house",
+                "sender-others"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "proj",
+          "label": "Proj",
+          "icon": "folder",
+          "background": "theme",
+          "nav_mode": "horizontal_two_rows",
+          "pages": [
+            {
+              "id": "proj",
+              "label": "All",
+              "icon": "inbox"
+            },
+            {
+              "id": "proj-me",
+              "label": "Me",
+              "icon": "person"
+            },
+            {
+              "id": "proj-work",
+              "label": "Work",
+              "icon": "work"
+            },
+            {
+              "id": "proj-c3",
+              "label": "C3",
+              "icon": "cloud"
+            },
+            {
+              "id": "proj-others",
+              "label": "Others",
+              "icon": "folder"
+            },
+            {
+              "id": "proj-info-all",
+              "label": "All",
+              "icon": "inbox"
+            },
+            {
+              "id": "proj-newsletters",
+              "label": "Newsletters",
+              "icon": "rss_feed"
+            },
+            {
+              "id": "proj-alerts",
+              "label": "Alerts",
+              "icon": "notifications"
+            },
+            {
+              "id": "proj-informs",
+              "label": "Informs",
+              "icon": "info"
+            },
+            {
+              "id": "proj-info-others",
+              "label": "Others",
+              "icon": "folder"
+            },
+            {
+              "id": "proj-bulk-all",
+              "label": "All",
+              "icon": "inbox"
+            },
+            {
+              "id": "proj-ads",
+              "label": "Ads",
+              "icon": "label"
+            },
+            {
+              "id": "proj-spam",
+              "label": "Spam",
+              "icon": "report"
+            }
+          ],
+          "groups": [
+            {
+              "id": "proj-project",
+              "label": "Proj",
+              "icon": "folder",
+              "pages": [
+                "proj",
+                "proj-me",
+                "proj-work",
+                "proj-c3",
+                "proj-others"
+              ]
+            },
+            {
+              "id": "proj-info",
+              "label": "Info",
+              "icon": "info",
+              "pages": [
+                "proj-info-all",
+                "proj-newsletters",
+                "proj-alerts",
+                "proj-informs",
+                "proj-info-others"
+              ]
+            },
+            {
+              "id": "proj-bulk",
+              "label": "Bulk",
+              "icon": "report",
+              "pages": [
+                "proj-bulk-all",
+                "proj-ads",
+                "proj-spam"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pipes",
+          "label": "Pipes",
+          "icon": "account_tree",
+          "background": "theme",
+          "nav_mode": "horizontal_two_rows",
+          "pages": [
+            {
+              "id": "pipes",
+              "label": "Questions",
+              "icon": "ask"
+            },
+            {
+              "id": "pipes-waiting",
+              "label": "Waiting",
+              "icon": "schedule"
+            },
+            {
+              "id": "pipes-done",
+              "label": "Done",
+              "icon": "checklist"
+            },
+            {
+              "id": "pipes-lead",
+              "label": "Lead",
+              "icon": "trending_up"
+            },
+            {
+              "id": "pipes-proposed",
+              "label": "Proposed",
+              "icon": "send"
+            },
+            {
+              "id": "pipes-neg",
+              "label": "Neg",
+              "icon": "compare_arrows"
+            },
+            {
+              "id": "pipes-closed",
+              "label": "Closed",
+              "icon": "emoji_events"
+            }
+          ],
+          "groups": [
+            {
+              "id": "pipes-actions",
+              "label": "Actions",
+              "icon": "checklist",
+              "pages": [
+                "pipes",
+                "pipes-waiting",
+                "pipes-done"
+              ]
+            },
+            {
+              "id": "pipes-crm",
+              "label": "CRM",
+              "icon": "trending_up",
+              "pages": [
+                "pipes-lead",
+                "pipes-proposed",
+                "pipes-neg",
+                "pipes-closed"
+              ]
+            }
+          ]
+        },
         {
           "id": "mail",
           "label": "Mail",
@@ -8903,12 +9418,12 @@
         },
         {
           "id": "tasks",
-          "label": "Tasks",
+          "label": "Task",
           "icon": "tasks",
           "pages": [
             {
               "id": "tasks",
-              "label": "Tasks",
+              "label": "Task",
               "icon": "checklist",
               "action": "launch:com.diegonmarcos.cloudagenda"
             }
@@ -12948,9 +13463,9 @@
       "dir": "ac_cloud-c3",
       "package": "com.diegonmarcos.cloudc3",
       "name": "Cloud C3",
-      "label": "C3",
+      "label": "Cloud C3",
       "icon": "ic_cloud_control",
-      "group": "Setup",
+      "group": "Setup C3",
       "category": "android",
       "description": "Diego's Cloud C3 - the fleet's command-and-control surface as its own APK, lifted out of the SuperApp's C3 section (#648). A five-tab shell drawn by the fleet's bottom-nav island (libs:bottomnav) - Infra, Containers, Home, Ops, Observ (opens on Home), under the fleet's AppTopBar with Configs behind its Settings button - declared in ui.* below and baked through BuildConfig. THE SHELL IS VIEWS AND HOSTS FRAGMENTS, not Compose: the pages this app exists to show are the SuperApp's C3 Fragments, and they are MOVED here rather than reauthored, so the rendering, wording and behaviour are the ones that already shipped. BottomNavIslandView is libs:bottomnav's own documented View-side contract for exactly this case (the SuperApp, cloud-me and cloud-wallet shells use it), so hosting fragments is a first-class path. Topology is the address estate: the SuperApp's c3_public and c3_private cards, one C3HealthFragment scoped two ways over the declared service tables. Observ is Health, the SuperApp's own page:c3/health. Home is the overview. Apps LAUNCHES the three C3 sibling APKs that already exist as their own fleet members through ui.external_apps, the same extapp: idiom the SuperApp used, so nothing is re-implemented; the printed name is DERIVED from each fleet id by dropping the family prefix, because an application has ONE name (#351). Configs holds About. A PAGE IS DECLARED WHEN ITS FRAGMENT EXISTS AND NOT BEFORE: there is no not-built body and no flag that could excuse one, which is what lets test/test-c3-shell.sh assert that every declared page renders real content - the guard whose absence let an empty five-tab APK ship green. The five feed cards, the ntfy centre and the three container dashboards ARRIVED (#648, owner-escalated): the ENTIRE SuperApp c3 section declaration is carried verbatim under ui.sections and its two stacks render as the Topology and Observability pages, with Dagu and the WG mesh as their own pages. The top offset is the MEASURED systemBars u displayCutout inset, read in a non-consuming listener (#407/#477), never a tuned margin. Dark is the default theme (#336, #337). English is the base language (#299). Build via Nix devShell, one APK out.",
       "kind": "app",
@@ -13283,7 +13798,8 @@
               "icon": "ic_link_tile",
               "separator_before": true,
               "emoji_only": true,
-              "kind": "repos"
+              "kind": "repos",
+              "banner_url": "https://linktree.diegonmarcos.com/public/images/banners/repos.gif"
             },
             {
               "id": "prj-unix",
@@ -13291,12 +13807,14 @@
               "icon": "ic_link_tile",
               "separator_before": true,
               "emoji_only": true,
+              "banner_url": "https://linktree.diegonmarcos.com/public/images/banners/cloud.gif",
               "pages": [
                 {
                   "id": "prj-unix-superapp",
                   "label": "📱 SuperApp",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_unix_superapp",
                   "project": "pj-unix-superapp",
                   "pages": [
                     {
@@ -13414,6 +13932,7 @@
                   "label": "🙋 Cloud-me",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_unix_cloudme",
                   "project": "pj-unix-cloudme",
                   "pages": [
                     {
@@ -13531,6 +14050,7 @@
                   "label": "☁️ Cloudy",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_unix_cloudy",
                   "project": "pj-unix-cloudy",
                   "pages": [
                     {
@@ -13975,12 +14495,14 @@
               "label": "🎮 CG",
               "icon": "ic_link_tile",
               "emoji_only": true,
+              "banner_url": "https://linktree.diegonmarcos.com/public/images/banners/circus.gif",
               "pages": [
                 {
                   "id": "prj-cg-omniverse",
                   "label": "🌌 Omniverse",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_cg_omniverse",
                   "project": "pj-cg-omniverse",
                   "pages": [
                     {
@@ -14053,6 +14575,7 @@
                   "label": "🎪 Zirkusverse",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_cg_zirkusverse",
                   "project": "pj-cg-zirkusverse",
                   "pages": [
                     {
@@ -14127,12 +14650,14 @@
               "label": "💹 Capital",
               "icon": "ic_link_tile",
               "emoji_only": true,
+              "banner_url": "https://linktree.diegonmarcos.com/public/images/banners/nexus.webp",
               "pages": [
                 {
                   "id": "prj-capital-cb",
                   "label": "📈 CB",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_capital_cb",
                   "project": "pj-capital-cb",
                   "pages": [
                     {
@@ -14204,6 +14729,7 @@
                   "label": "🏢 PM",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_capital_pm",
                   "project": "pj-capital-pm",
                   "pages": [
                     {
@@ -14275,6 +14801,7 @@
                   "label": "📰 FinTerm",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_capital_finterm",
                   "project": "pj-capital-finterm",
                   "pages": [
                     {
@@ -14505,12 +15032,14 @@
               "label": "🔬 Hardtech",
               "icon": "ic_link_tile",
               "emoji_only": true,
+              "banner_url": "https://linktree.diegonmarcos.com/public/images/banners/structural.gif",
               "pages": [
                 {
                   "id": "prj-hardtech-biomed",
                   "label": "💊 BioMed",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_hardtech_biomed",
                   "project": "pj-hardtech-biomed",
                   "pages": [
                     {
@@ -14582,6 +15111,7 @@
                   "label": "📐 CAD",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_hardtech_cad",
                   "project": "pj-hardtech-cad",
                   "pages": [
                     {
@@ -14653,6 +15183,7 @@
                   "label": "🧬 DeepXTech",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_hardtech_deepxtech",
                   "project": "pj-hardtech-deepxtech",
                   "pages": [
                     {
@@ -14726,12 +15257,14 @@
               "label": "📖 Wiki",
               "icon": "ic_link_tile",
               "emoji_only": true,
+              "banner_url": "https://linktree.diegonmarcos.com/public/images/banners/suite.gif",
               "pages": [
                 {
                   "id": "prj-wiki-modernsc",
                   "label": "🔭 ModernSc",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_wiki_modernsc",
                   "project": "pj-wiki-modernsc",
                   "pages": [
                     {
@@ -14803,6 +15336,7 @@
                   "label": "🔮 Arcanum",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_wiki_arcanum",
                   "project": "pj-wiki-arcanum",
                   "pages": [
                     {
@@ -14874,6 +15408,7 @@
                   "label": "🗂️ Projects",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_wiki_projects",
                   "project": "pj-wiki-projects",
                   "pages": [
                     {
@@ -14947,12 +15482,14 @@
               "label": "🎨 Projects",
               "icon": "ic_link_tile",
               "emoji_only": true,
+              "banner_url": "https://linktree.diegonmarcos.com/public/images/banners/lab-tools.gif",
               "pages": [
                 {
                   "id": "prj-projects-endeavours",
                   "label": "🚀 Endeavours",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_projects_endeavours",
                   "project": "pj-projects-endeavours",
                   "pages": [
                     {
@@ -15025,6 +15562,7 @@
                   "label": "🦆 DuckPeng",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_projects_duckpeng",
                   "project": "pj-projects-duckpeng",
                   "pages": [
                     {
@@ -15098,12 +15636,14 @@
               "label": "🎓 42",
               "icon": "ic_link_tile",
               "emoji_only": true,
+              "banner_url": "https://linktree.diegonmarcos.com/public/images/banners/repos.gif",
               "pages": [
                 {
                   "id": "prj-lecole42-algo",
                   "label": "🧮 Algo",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_lecole42_algo",
                   "project": "pj-lecole42-algo",
                   "pages": [
                     {
@@ -15175,6 +15715,7 @@
                   "label": "🖼️ Graphic",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_lecole42_graphic",
                   "project": "pj-lecole42-graphic",
                   "pages": [
                     {
@@ -15246,6 +15787,7 @@
                   "label": "⚙️ System",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_lecole42_system",
                   "project": "pj-lecole42-system",
                   "pages": [
                     {
@@ -15317,6 +15859,7 @@
                   "label": "📚 Mylibs",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_lecole42_mylibs",
                   "project": "pj-lecole42-mylibs",
                   "pages": [
                     {
@@ -15388,6 +15931,7 @@
                   "label": "🗂️ Curriculum",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_lecole42_curriculum",
                   "project": "pj-lecole42-curriculum",
                   "pages": [
                     {
@@ -15459,6 +16003,7 @@
                   "label": "🤖 Agentic",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_lecole42_agentic",
                   "project": "pj-lecole42-agentic",
                   "pages": [
                     {
@@ -15530,6 +16075,7 @@
                   "label": "📊 DataScience",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_lecole42_datascience",
                   "project": "pj-lecole42-datascience",
                   "pages": [
                     {
@@ -15601,6 +16147,7 @@
                   "label": "🧠 MachineLearning",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_lecole42_machinelearning",
                   "project": "pj-lecole42-machinelearning",
                   "pages": [
                     {
@@ -15672,6 +16219,7 @@
                   "label": "🛡️ Cyberwarfare",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_lecole42_cyberwarfare",
                   "project": "pj-lecole42-cyberwarfare",
                   "pages": [
                     {
@@ -15743,6 +16291,7 @@
                   "label": "💻 Dev",
                   "icon": "ic_world",
                   "emoji_only": true,
+                  "tile_icon": "ic_pj_lecole42_dev",
                   "project": "pj-lecole42-dev",
                   "pages": [
                     {
@@ -16977,14 +17526,13 @@
           "groups": [
             {
               "id": "workflows",
-              "label": "Workflows",
+              "label": "Pipeline",
               "icon": "ic_p_c3_workflows",
               "pages": [
-                "stores_workflows",
                 "stores_commits",
+                "stores_workflows",
                 "stores_queues",
-                "stores_builds",
-                "stores_containers"
+                "stores_builds"
               ]
             },
             {
@@ -16994,7 +17542,7 @@
               "pages": [
                 "stores_releases",
                 "stores_images",
-                "stores_release_topology"
+                "stores_bin"
               ]
             },
             {
@@ -17009,18 +17557,6 @@
           ],
           "pages": [
             {
-              "id": "stores_workflows",
-              "label": "Workflows",
-              "icon": "ic_p_c3_workflows",
-              "datasets": [
-                "gha_workflows",
-                "dagu_dags",
-                "pipeline_stages",
-                "flow_map",
-                "agents"
-              ]
-            },
-            {
               "id": "stores_commits",
               "label": "Commits",
               "icon": "ic_code",
@@ -17029,8 +17565,17 @@
               ]
             },
             {
+              "id": "stores_workflows",
+              "label": "Actions",
+              "icon": "ic_p_c3_workflows",
+              "datasets": [
+                "gha_actions",
+                "dagu_dags"
+              ]
+            },
+            {
               "id": "stores_queues",
-              "label": "Queues",
+              "label": "Queue",
               "icon": "ic_p_c3_workflows",
               "datasets": [
                 "ship_queue"
@@ -17041,21 +17586,19 @@
               "label": "Builds",
               "icon": "ic_p_c3_workflows",
               "datasets": [
-                "ship_builds"
-              ]
-            },
-            {
-              "id": "stores_containers",
-              "label": "Containers",
-              "icon": "ic_p_c3_stack",
-              "datasets": [
+                "gha_workflows",
+                "dagu_run_history",
+                "pipeline_stages",
+                "flow_map",
+                "agents",
+                "ship_builds",
                 "ship_apps",
                 "container_builds"
               ]
             },
             {
               "id": "stores_releases",
-              "label": "Releases",
+              "label": "All",
               "icon": "ic_code",
               "datasets": [
                 "releases_table",
@@ -17072,11 +17615,11 @@
               ]
             },
             {
-              "id": "stores_release_topology",
-              "label": "Topology",
-              "icon": "ic_p_c3_reports",
+              "id": "stores_bin",
+              "label": "Bin",
+              "icon": "ic_code",
               "datasets": [
-                "release_topology"
+                "binaries_by_name"
               ]
             },
             {
@@ -17104,6 +17647,65 @@
           "icon": "ic_robot",
           "pages": [
             {
+              "id": "alerts",
+              "label": "Alerts",
+              "icon": "ic_p_c3_health",
+              "source": "/alerts/channels",
+              "messages": "/alerts/channels/{id}/messages",
+              "views": [
+                {
+                  "id": "channels",
+                  "label": "Channels"
+                },
+                {
+                  "id": "channel",
+                  "label": "Posts"
+                },
+                {
+                  "id": "post",
+                  "label": "Post"
+                }
+              ],
+              "pages": [
+                {
+                  "id": "alerts_apps",
+                  "label": "Channels Apps",
+                  "icon": "ic_p_c3_stack",
+                  "section": "apps"
+                },
+                {
+                  "id": "alerts_websites",
+                  "label": "Channels Websites",
+                  "icon": "ic_link_tile",
+                  "section": "websites"
+                },
+                {
+                  "id": "alerts_infra",
+                  "label": "Channels Infra",
+                  "icon": "ic_p_c3_vms",
+                  "section": "infra"
+                },
+                {
+                  "id": "alerts_network",
+                  "label": "Channels Network",
+                  "icon": "ic_p_c3_health",
+                  "section": "network"
+                },
+                {
+                  "id": "alerts_stores",
+                  "label": "Channels Stores",
+                  "icon": "ic_p_c3_stack",
+                  "section": "stores"
+                },
+                {
+                  "id": "alerts_obsv",
+                  "label": "Channels Obsv",
+                  "icon": "ic_p_c3_reports",
+                  "section": "obsv"
+                }
+              ]
+            },
+            {
               "id": "ops_health",
               "label": "Health",
               "icon": "ic_p_c3_health",
@@ -17126,8 +17728,34 @@
                   ]
                 },
                 {
-                  "id": "ops_health_services",
-                  "label": "Services",
+                  "id": "ops_health_network",
+                  "label": "Network",
+                  "icon": "ic_p_c3_health",
+                  "sources": [
+                    "/security/wireguard",
+                    "/alerts/open"
+                  ]
+                },
+                {
+                  "id": "ops_health_stores",
+                  "label": "Stores",
+                  "icon": "ic_p_c3_stack",
+                  "sources": [
+                    "/ship/progress",
+                    "/alerts/open"
+                  ]
+                },
+                {
+                  "id": "ops_health_webs",
+                  "label": "Webs",
+                  "icon": "ic_link_tile",
+                  "sources": [
+                    "/alerts/channels"
+                  ]
+                },
+                {
+                  "id": "ops_health_apps",
+                  "label": "Apps",
                   "icon": "ic_link_tile",
                   "sources": [
                     "/alerts/channels"
@@ -17144,27 +17772,24 @@
                   ]
                 },
                 {
+                  "id": "ops_health_sec",
+                  "label": "Sec",
+                  "icon": "ic_p_c3_health",
+                  "sources": [
+                    "/alerts/open"
+                  ]
+                },
+                {
                   "id": "ops_health_engines",
                   "label": "Engines",
                   "icon": "ic_robot",
                   "sources": [
                     "/reports/status",
                     "/reports/runs",
+                    "/alerts/open",
                     "/reports/data/{family}",
                     "github:actions/workflows/{file}/runs"
                   ]
-                }
-              ]
-            },
-            {
-              "id": "obs",
-              "label": "Logs",
-              "icon": "ic_p_logs",
-              "pages": [
-                {
-                  "id": "obs_logs",
-                  "label": "Logs",
-                  "icon": "ic_p_logs"
                 }
               ]
             },
@@ -17416,43 +18041,19 @@
               }
             },
             {
-              "id": "alerts",
-              "label": "Alerts",
-              "icon": "ic_p_c3_health",
-              "source": "/alerts/channels",
-              "messages": "/alerts/channels/{id}/messages",
-              "views": [
-                {
-                  "id": "channels",
-                  "label": "Channels"
-                },
-                {
-                  "id": "channel",
-                  "label": "Posts"
-                },
-                {
-                  "id": "post",
-                  "label": "Post"
-                }
-              ],
+              "id": "obs",
+              "label": "Logs",
+              "icon": "ic_p_logs",
               "pages": [
                 {
-                  "id": "alerts_apps",
-                  "label": "Channels Apps",
-                  "icon": "ic_p_c3_stack",
-                  "section": "apps"
+                  "id": "obs_logs",
+                  "label": "Logs",
+                  "icon": "ic_p_logs"
                 },
                 {
-                  "id": "alerts_websites",
-                  "label": "Channels Websites",
-                  "icon": "ic_link_tile",
-                  "section": "websites"
-                },
-                {
-                  "id": "alerts_infra",
-                  "label": "Channels Infra",
-                  "icon": "ic_p_c3_health",
-                  "section": "infra"
+                  "id": "obs_logcat",
+                  "label": "Logcat Fleet",
+                  "icon": "ic_p_logs"
                 }
               ]
             }
@@ -19597,7 +20198,7 @@
       "name": "Cloud Store",
       "label": "Store",
       "icon": "ic_refresh",
-      "group": "Setup",
+      "group": "Setup Device",
       "category": "android",
       "description": "Diego's Cloud Store — the constellation app store as its own APK (#865). Hosts libs:appstore: the Cloud fleet list (install, update, download-all, auto-update on Wi-Fi), the phone's installed apps (stop, uninstall, sources) and the apps mesh. It also runs the background fleet pass that keeps every constellation app updated, Cloud SuperApp and itself included. Split out of cloud-superapp so the store ships and updates on its own.",
       "kind": "app",
