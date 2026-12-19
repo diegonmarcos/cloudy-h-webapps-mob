@@ -28,6 +28,8 @@ jobs:
           node scripts/gen-cloud-apps.mjs
           node scripts/gen-phone-apps.mjs
           node scripts/gen-finterm.mjs
+          node scripts/gen-nav.mjs
+          node scripts/gen-fallback.mjs
       - name: Commit
         run: |
           git add -A
