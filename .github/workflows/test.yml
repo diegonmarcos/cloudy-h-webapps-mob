@@ -41,7 +41,9 @@ jobs:
           npm run sync --workspaces --if-present
           : > "$RUNNER_TEMP/sc.txt"
           for site in cloudy-webapps cloudy-c3; do
-            ( cd "sites/$site" && npx --yes svelte-check@4.3.2 --tsconfig ./tsconfig.json --output machine ) > "$RUNNER_TEMP/sc-$site.txt" || true
+            ( cd "sites/$site" && npx --yes -p svelte-check@4.3.2 -p typescript@5.9.3 svelte-check --tsconfig ./tsconfig.json --output machine ) > "$RUNNER_TEMP/sc-$site.txt" 2> "$RUNNER_TEMP/sc-$site.err" || true
+            # a crashed tool is red, never a silent pass: the machine output ends with a COMPLETED line
+            grep -q " COMPLETED " "$RUNNER_TEMP/sc-$site.txt" || { echo "::error::svelte-check did not complete for $site"; cat "$RUNNER_TEMP/sc-$site.err" | tail -20; exit 1; }
             sed "s#^#$site #" "$RUNNER_TEMP/sc-$site.txt" >> "$RUNNER_TEMP/sc.txt"
           done
           python3 - "$RUNNER_TEMP/sc.txt" "$RUNNER_TEMP/sc.json" <<'PY'
