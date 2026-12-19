@@ -17547,11 +17547,11 @@
             },
             {
               "id": "deployments",
-              "label": "Deployments",
+              "label": "Deploys",
               "icon": "ic_p_c3_reports",
               "pages": [
                 "stores_deployments",
-                "stores_deploy_history"
+                "stores_drift"
               ]
             }
           ],
@@ -17624,19 +17624,20 @@
             },
             {
               "id": "stores_deployments",
-              "label": "Deployments",
+              "label": "Deploys",
               "icon": "ic_p_c3_stack",
               "datasets": [
                 "host_drift",
-                "ship_installs"
+                "ship_installs",
+                "deploy_history"
               ]
             },
             {
-              "id": "stores_deploy_history",
-              "label": "History",
-              "icon": "ic_p_c3_reports",
+              "id": "stores_drift",
+              "label": "Drift",
+              "icon": "ic_p_c3_stack",
               "datasets": [
-                "deploy_history"
+                "drift_rows"
               ]
             }
           ]

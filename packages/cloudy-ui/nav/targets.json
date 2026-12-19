@@ -807,7 +807,7 @@
     "extapp:cloud-c3#page:stores/stores_images": "cloud-c3/stores/stores_images/",
     "extapp:cloud-c3#page:stores/stores_bin": "cloud-c3/stores/stores_bin/",
     "extapp:cloud-c3#page:stores/stores_deployments": "cloud-c3/stores/stores_deployments/",
-    "extapp:cloud-c3#page:stores/stores_deploy_history": "cloud-c3/stores/stores_deploy_history/",
+    "extapp:cloud-c3#page:stores/stores_drift": "cloud-c3/stores/stores_drift/",
     "extapp:cloud-c3#page:ops/": "cloud-c3/ops/",
     "extapp:cloud-c3#page:ops/alerts": "cloud-c3/ops/alerts/",
     "extapp:cloud-c3#page:ops/ops_health": "cloud-c3/ops/ops_health/",

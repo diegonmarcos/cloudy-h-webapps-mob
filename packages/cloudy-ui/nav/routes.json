@@ -13757,12 +13757,12 @@
       "depth": 1
     },
     {
-      "path": "cloud-c3/stores/stores_deploy_history/",
+      "path": "cloud-c3/stores/stores_drift/",
       "kind": "app-page",
       "app": "cloud-c3",
       "section": "stores",
       "page": [
-        "stores_deploy_history"
+        "stores_drift"
       ],
       "depth": 1
     },
