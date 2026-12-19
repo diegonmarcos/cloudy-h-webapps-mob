@@ -18601,7 +18601,7 @@
       "category": "android",
       "description": "Cloud Canvas (#1780): Draw, a paint app on the shared Compose canvas (brush, pencil, marker, eraser, fill, shapes, line, text, eyedropper, layers, undo/redo, pinch zoom, PNG export through the Storage Access Framework), with a sibling page Board, an infinite whiteboard (Quickdraw, MIT, vendored offline in a WebView, boards saved to app storage, #1787; the fleet's tldraw build is kept pinned but not shipped: tldraw 5 does not render without a licence key), and Play, a music mixer whose instruments play through a SoundFont engine by default (#1809: FluidSynth 2.5.1, LGPL-2.1, playing the General MIDI bank GeneralUser GS v2.0.3 on a low-latency Oboe stream; every instrument mapped to a GM preset and the kit to the GM drum map) or, as the selectable Classic engine, a sampled grand piano (Salamander Grand Piano, CC-BY 3.0), a sampled acoustic drum kit (MuldjordKit, CC-BY 4.0) and a synth (low-latency AudioTrack, polyphony, velocity layers; the synthesized piano and kit stay as the fallback), a 4 to 8 track mixer with loop recording and WAV export. Draw Enhancer sends a picture and a preset prompt to an image model through OpenRouter (key from Configs > AI or the fleet Account); Music Enhancer is a coming-soon placeholder. #1808 Painter: the Interactive Hexagon Grid, a cell painter on hex, square, triangle and octagon grids in 2D or on a 3D sphere (Three.js r128 and Inter vendored offline in a WebView, state saved to app storage). Bottom nav Draw | Painter | Board | Play | Enhancers: Board also has its own entry (the Draw > Board page stays), and Enhancers holds Draw Enhancer and Music Enhancer on one shared second row.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-canvas",
       "default_section": "draw",
       "bottom_nav": [
         "draw",
@@ -19446,7 +19446,7 @@
       "category": "android",
       "description": "Cloud SuperIntel (SI, #1162) - the fleet's Gemini-style AI chat as its own app, now with three sections (Notebook: source-grounded Q&A with citations and an explicit not-in-your-sources answer; SI: the router chat; CGCs: the experts, one persona chat each in six groups): a chat screen, a left side drawer listing the sessions (new chat, rename, delete), a model selector and an agent picker, answers streaming in, replies drawn as Markdown. The page, the sessions, the streaming and the Markdown are libs:ai's (shared with Cloud Drive's AI tab, Cloud Code's chat and the SuperApp assistant), so the look is the fleet's AI default; this app adds only the shell: the shared first row (Profile at the top right opens Cloud Account), the second row with icons, the bottom nav, the shared page gradient and the shared scroll collapse. Backends: the fleet agent gateway (my-ai-api on the mesh: Claude through claude-superset-api on oci-apps, Hermes, Goose, OpenClaw and the OpenRouter models), the address baked from the fleet catalogue; no token is held or read by this app (decisions-use guard D5) and none is in the repository. Dark is the default theme (#336); English is the base language (#299).",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-superintel",
       "default_section": "si",
       "bottom_nav": [
         "notebook",
