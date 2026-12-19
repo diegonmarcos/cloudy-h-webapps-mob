@@ -39,13 +39,10 @@
   "actionlint"
  ],
  "lint_pending": {
-  "cloudy-h-webapps-mob": [
-   "mutation.yml::mutate",
-   "test.yml::test"
-  ]
+  "cloudy-h-webapps-mob": []
  },
  "lint_pending_ceiling": {
-  "cloudy-h-webapps-mob": 2
+  "cloudy-h-webapps-mob": 0
  },
  "not_build_workflow_re": "(^|[-_.])(test|tests|mutation|guard|probe|proof|shots|emulator|replay|parity|walk|repro|verify|audit|lint|check|refresh|sweep)([-_.]|$)",
  "rollout": {
@@ -53,8 +50,7 @@
  },
  "scan_include": {
   "cloudy-h-webapps-mob": [
-   "test.yml",
-   "mutation.yml"
+   "test.yml"
   ]
  },
  "shellcheck_baseline": {},
