@@ -1,0 +1,3 @@
+{
+ "_doc": "#2208 P1c: shrink-only tsc --noEmit baseline per site ({sites/<site>|TScode: count}); learned from the first CI run, then only lowered."
+}

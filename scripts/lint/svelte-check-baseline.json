@@ -1,3 +1,0 @@
-{
- "_doc": "#2208 P1c: shrink-only svelte-check baseline per site ({sites/<site>|ERROR|WARNING: count}); learned from the first CI run, then only lowered. Checked by the guard's findings-baseline mode."
-}
