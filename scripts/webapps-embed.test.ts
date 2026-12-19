@@ -58,13 +58,15 @@ describe('embed layout', () => {
   it('every published Kotlin/Wasm build has a tile in its own group (the merged former row, #2212): the tile set is the PUBLISHED builds (nav-overlay.json web_builds): Calc and C3 in, retired Cloud Account out, a real icon each', () => {
     const wb = overlay.web_builds as { published_extra: string[]; retired: string[] };
     const slugs = new Set(nav.apps.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => a.id).concat(wb.published_extra));
-    expect(slugs.size).toBe(18);   // 16 nav.json wasm builds (Cloud Account left nav.json with its retirement) + Calc + C3
+    expect(slugs.size).toBe(19);   // 16 nav.json wasm builds (Cloud Account left nav.json with its retirement) + Calc + C3 + SuperApp (#2212)
     expect(slugs.has('cloud-account')).toBe(false);
-    for (const id of ['cloud-calc', 'cloud-c3', 'cloud-camera', 'cloud-dialer', 'cloud-nav']) expect(slugs.has(id), id).toBe(true);
+    for (const id of ['cloud-calc', 'cloud-c3', 'cloud-superapp', 'cloud-camera', 'cloud-dialer', 'cloud-nav']) expect(slugs.has(id), id).toBe(true);
     // parity: every app that was listed in the former row (nav.json wasm apps) has a tile in the Cloud groups, which webappsGroups points at its wasm build
     const cloudTxt = JSON.stringify((nav.superapp.sections.find((x) => x.id === 'cloud') as unknown as { tile_groups: unknown }).tile_groups);
     for (const a of nav.apps.filter((x) => x.wasm && !wb.retired.includes(x.id))) expect(cloudTxt, `${a.id} reachable from its own tile`).toContain(`extapp:${a.id}`);
-    for (const id of slugs) expect((nav.apps.find((a) => a.id === id) as unknown as { icon?: string })?.icon, `${id} has a real icon`).toBeTruthy();
+    // an app outside nav.json apps[] (the SuperApp, #2212) wears the icon of its own Cloud > Apps tile
+    const cloudTiles = (nav.superapp.sections.find((x) => x.id === 'cloud') as unknown as { tile_groups: { tiles: { id?: string; icon?: string }[] }[] }).tile_groups.flatMap((g) => g.tiles);
+    for (const id of slugs) expect((nav.apps.find((a) => a.id === id) as unknown as { icon?: string })?.icon ?? cloudTiles.find((t) => t.id === id)?.icon, `${id} has a real icon`).toBeTruthy();
   });
   it('#2212 P5 every published wasm build has a sha and a date, the tile carries them and the merge dropped no field', () => {
     const wb = overlay.web_builds as { published_extra: string[]; retired: string[] };

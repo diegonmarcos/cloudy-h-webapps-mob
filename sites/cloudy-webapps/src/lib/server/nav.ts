@@ -109,7 +109,7 @@ export function webappsGroups(base: string): TileGroup[] {
   cloudGroups(base).forEach((g, gi) => {
     const src = (srcGroups[gi]?.title === g.title ? srcGroups[gi].tiles : []).filter((t) => !(t.separator || t.label === '|'));
     const tiles = g.tiles.flatMap((t, i): TileItem[] => {
-      const app = src[i] ? (linkOf(src[i])?.id ?? '') : '';
+      const app = src[i] ? (linkOf(src[i])?.id ?? (wasm.has(src[i].id ?? '') ? (src[i].id as string) : '')) : '';   // #2212 the SuperApp tile targets app://, its id is the published slug
       if (retired.has(app)) return [];
       const w = wasm.get(app);
       if (w) return [{ ...t, href: `${WASM_BASE}/${w}/`, external: true, badge: 'wasm', build: wasmBuilds.builds[w as keyof typeof wasmBuilds.builds] ?? undefined }];
