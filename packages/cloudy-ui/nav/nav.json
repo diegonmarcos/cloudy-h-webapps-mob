@@ -5761,7 +5761,7 @@
           {
             "id": "buds",
             "label": "Buds",
-            "icon": "ic_bluetooth",
+            "icon": "ic_qs_music",
             "group": "Fleet",
             "subgroup": "",
             "parent": "Cloud"
@@ -5769,7 +5769,7 @@
           {
             "id": "watch",
             "label": "Watch",
-            "icon": "ic_watchtower",
+            "icon": "ic_p_health_activity",
             "group": "Fleet",
             "subgroup": "",
             "parent": "Cloud"
@@ -5777,7 +5777,7 @@
           {
             "id": "ring",
             "label": "Ring",
-            "icon": "ic_p_accounts",
+            "icon": "ic_p_health_vitals",
             "group": "Fleet",
             "subgroup": "",
             "parent": "Cloud"
@@ -5785,7 +5785,7 @@
           {
             "id": "others",
             "label": "Others",
-            "icon": "ic_apps",
+            "icon": "ic_p_more",
             "group": "Fleet",
             "subgroup": "",
             "parent": "Cloud"
@@ -5819,7 +5819,7 @@
           {
             "id": "c3-network",
             "label": "Cloud-Network",
-            "icon": "ic_wg",
+            "icon": "ic_p_wg_status",
             "action": "extapp:cloud-c3#page:network/vpn_health",
             "group": "C3",
             "subgroup": "",
@@ -5837,7 +5837,7 @@
           {
             "id": "c3-topology",
             "label": "Cloud-Topology",
-            "icon": "ic_hub",
+            "icon": "ic_p_c3_stack",
             "action": "extapp:cloud-c3#page:topology/topo_net_all",
             "group": "C3",
             "subgroup": "",
@@ -5846,7 +5846,7 @@
           {
             "id": "c3-stores",
             "label": "Cloud-Stores",
-            "icon": "ic_storefront",
+            "icon": "ic_p_c3_workflows",
             "action": "extapp:cloud-c3#page:stores/stores_commits",
             "group": "C3",
             "subgroup": "",
@@ -5855,7 +5855,7 @@
           {
             "id": "c3-obsv",
             "label": "Cloud-Obsv",
-            "icon": "ic_monitor_heart",
+            "icon": "ic_solutions",
             "action": "extapp:cloud-c3#page:ops/alerts",
             "group": "C3",
             "subgroup": "",
