@@ -10161,7 +10161,7 @@
       "category": "android",
       "description": "Cloud Wiki (#1778, #1867): an encyclopedia of Markdown pages. No bottom nav: a collapsed left side menu (libs:ui-nav-bars vertical_side_menu) under three parents, Modern Science (hubs Sciences: Math, Computer Science, Physics, Astronomy, Engineering, Medicine; Humanities: Anthropology, Human Belief Systems; Arts: Art, Theater, Music, Movies; Explore: Graph), Arcanum Science (the Esoteric Arcanum master taxonomy: A Architecture of Sacred Sciences & Wisdom, B Interactions: Magic & Grimoires, C Esoteric Schools & Traditions, their sections I-V as topics and their leaves as pages, a historical and cultural encyclopedia, not instructions for practice) and Projects (Chronos, Sacred Geometry). A hub page shows its intro and its topics; each topic has its subpages as top tabs after an Overview tab. A page is a short, neutral, educational Markdown explanation with tag chips; tapping a chip filters every page by that tag. Graph is an Obsidian-style force-directed graph (libs:graph-view, shared with Cloud Notes) joining pages by their [[links]] and shared tags, with pan, zoom and tap to open. #1867 THE CONTENT IS THE REPO diegonmarcos/Projects-Library-KG: one numbered folder per node (1.Modern-science/1.0.Science/1.0.0.Math/1.0.0.0.Algebra/index.md, 2.Arcanum-science/..., 3.Projects/3.0.Chronos, 3.Projects/3.1.Sacred-geo), its root wiki.json generated from the tree by the repo's tools/gen-wiki.py. The app clones that repo at run time, read-only, into its own storage (libs:git-ui GitConnect, ChronosRepo; refreshed per the chosen mode, served offline from the clone) and reads the pages from the clone's wiki.json; until the first clone lands it reads the runtime dataset wiki (data/fleet/app/com.diegonmarcos.cloudwiki/wiki.json, the same file at the pin) served by Cloud Store. The Chronos simulators (3.Projects/3.0.Chronos, one nested page per index.html, in its hierarchy and with its titles) and the Sacred Geometry explorer are shown in the fleet web view (libs:web-core, APP_PAGE) from the clone through WebViewAssetLoader on the asset origin (every other request answered 403). The copy baked into the APK at the pin (tools/chronos-pin.json, tools/regen-chronos.py, drift-checked by test/test-chronos.sh) is the OFFLINE SEED served until the first clone; the same tool writes the side menu (ui.sections wiki pages and groups) and the Cloud Store dataset from the repo at the pin. Configs are the fleet's General | Perms | About.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-wiki",
       "default_section": "wiki",
       "bottom_nav": [],
       "top_bar": null,
@@ -20648,7 +20648,7 @@
       "category": "android",
       "description": "CG-Omniverse: the CG area's Android app behind the SuperApp's Cloud > Lnktree row. Three pages on the shared bottom nav: Avatar (a 3D avatar configurator: three.js in a WebView over bundled assets, options declared in data/avatar.json, the configuration saved and backed up), Galaxy (a Store world loaded full screen in a WebView, WebGL on) and Store (the worlds of data/store.json, generated from data/fwa.md, with Type / Dimension / Device multi-select filters). The pages are declared in build.json::ui and drawn by declared kinds.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cg-omniverse",
       "default_section": "avatar",
       "bottom_nav": [
         "avatar",
