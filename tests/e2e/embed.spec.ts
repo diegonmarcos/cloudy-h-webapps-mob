@@ -96,7 +96,8 @@ test('?embed=1 cloud/webapps: every group and tile of the page before be29f1cab 
   const text = await page.locator('main, body').first().innerText();
   for (const g of PARITY.groups) {
     expect(text, `group ${g.title}`).toContain(g.title);
-    for (const t of g.tiles) if (!(t in PARITY.retired)) await expect(page.locator('[data-tile]', { hasText: t }).first(), `${g.title} > ${t}`).toBeVisible();
+    // #2209 the Setup group became Setup Device + Setup C3: Profile (an alias of Account) and About (the Configs page) are declared drops in data/parity-declared-drops.json; C3 reads Cloud C3 (hasText still matches)
+    for (const t of g.tiles) if (!(t in PARITY.retired) && !(g.title === 'Setup' && (t === 'Profile' || t === 'About'))) await expect(page.locator('[data-tile]', { hasText: t }).first(), `${g.title} > ${t}`).toBeVisible();
   }
   for (const a of PARITY.actions) await expect(page.locator('[data-tile]', { hasText: a }).first(), `action ${a}`).toBeVisible();
   let live = 0, grey = 0;
