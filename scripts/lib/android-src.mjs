@@ -17,6 +17,16 @@ const cache = new Map();
 /** Raw text of <rel> in cloudy-u-android, or null when the file does not exist. */
 export function readRaw(rel) {
   if (cache.has(rel)) return cache.get(rel);
+  const own = readRawExact(rel);
+  if (own != null) return own;
+  // #2212 a lib source moves between Kotlin source sets (src/main/kotlin <-> src/commonMain/kotlin) when it is made wasm-safe: the generators
+  // read the file wherever the lib keeps it, so that move is not a red regenerate.
+  const alt = rel.includes('/src/main/kotlin/') ? rel.replace('/src/main/kotlin/', '/src/commonMain/kotlin/') : rel.includes('/src/commonMain/kotlin/') ? rel.replace('/src/commonMain/kotlin/', '/src/main/kotlin/') : null;
+  const out = alt ? readRawExact(alt) : null;
+  cache.set(rel, out);
+  return out;
+}
+function readRawExact(rel) {
   let out = null;
   if (LOCAL) out = existsSync(join(LOCAL, rel)) ? readFileSync(join(LOCAL, rel), 'utf8') : null;
   else {
