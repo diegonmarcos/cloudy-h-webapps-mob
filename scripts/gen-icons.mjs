@@ -46,9 +46,10 @@ if (sa.length < 150) throw new Error(`only ${sa.length} SuperApp glyphs converte
 const kt = need(UI_ICONS);
 const table = /tintedTable[\s\S]*?mapOf\(([\s\S]*?)\n\s*\)\s*\n\s*\}/.exec(kt)?.[1] ?? (() => { throw new Error('UiIcons tintedTable not found'); })();
 const ui = {};
-for (const m of table.matchAll(/"([^"]+)" to Icons\.Outlined\.(\w+)/g)) ui[m[1]] = snake(m[2]);
+// #2207 the catalog reads its Material glyphs through the platform seam outlined("Name") (was Icons.Outlined.Name): both spellings
+for (const m of table.matchAll(/"([^"]+)" to (?:Icons\.Outlined\.(\w+)|outlined\("(\w+)"\))/g)) ui[m[1]] = snake(m[2] ?? m[3]);
 if (Object.keys(ui).length < 150) throw new Error(`UiIcons: only ${Object.keys(ui).length} names read`);
-const fallbackIdent = /val FALLBACK: ImageVector get\(\) = Icons\.Outlined\.(\w+)/.exec(kt)?.[1] ?? 'Tab';
+const fallbackIdent = (/val FALLBACK: ImageVector get\(\) = (?:Icons\.Outlined\.(\w+)|outlined\("(\w+)"\))/.exec(kt) ?? []).slice(1).find(Boolean) ?? 'Tab';
 const fallback = snake(fallbackIdent);
 const glyphs = [...new Set([...Object.values(ui), fallback])].sort();
 async function fetchGlyph(g) {
