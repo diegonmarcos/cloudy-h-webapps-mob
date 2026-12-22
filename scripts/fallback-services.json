@@ -29,6 +29,15 @@
       "bearer": true
     },
     {
+      "slug": "c3-ml-routing-api",
+      "dir": "infra-ai_c3-ml-routing-api",
+      "description": "C3 ML Routing API (#2217): the fleet's one AI gateway. OpenAI-compatible chat front door (whole and SSE), Decisions passthrough, model catalogue and key test in OpenRouter's shapes, and a typed POST /v1/route to self-hosted tiny and lite ex",
+      "mesh": "c3-ml-routing-api.mesh.diegonmarcos.com",
+      "hosts": [],
+      "signin": false,
+      "bearer": true
+    },
+    {
       "slug": "cloudy-ai-api",
       "dir": "infra-ai_cloudy-ai-api",
       "description": "AI gateway: /ai/{tokens,embeddings,agents,claude,memory} -> separate backend containers (cloudy-ai-*-api); legacy /<old-name>/ paths kept for one release.",
@@ -884,6 +893,15 @@
       "hosts": [],
       "signin": false,
       "bearer": false
+    },
+    {
+      "slug": "cloud-mail-intel-api",
+      "dir": "user-comm_cloud-mail-intel-api",
+      "description": "Cloud Mail Intelligence (#2214): the Smart Folder System (tier 1 local classifier and tier 2 escalation through the C3 ML Routing gateway, written as JMAP keywords the Stalwart jmap-sorter files) and the Search System (semantic and hybrid s",
+      "mesh": "cloud-mail-intel-api.mesh.diegonmarcos.com",
+      "hosts": [],
+      "signin": false,
+      "bearer": true
     },
     {
       "slug": "cloud-webmail",
