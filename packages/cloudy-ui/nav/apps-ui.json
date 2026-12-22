@@ -6149,7 +6149,6 @@
       "aliases": {
         "sections": {
           "orch": "stores",
-          "containers": "projects",
           "apps": "ops",
           "observ": "ops",
           "services": "projects"
@@ -6165,13 +6164,13 @@
           "stores_host_history": "stores/stores_deployments",
           "analytics_matomo": "ops/analytics",
           "analytics_umami": "ops/analytics",
-          "public": "projects/all_table",
-          "private": "projects/all_table",
-          "table": "projects/all_table",
+          "public": "containers/all_table",
+          "private": "containers/all_table",
+          "table": "containers/all_table",
           "stack": "infra/providers",
-          "service": "projects/all_table",
-          "infrastructure": "projects/all_table",
-          "orchestration": "projects/all_table",
+          "service": "containers/all_table",
+          "infrastructure": "containers/all_table",
+          "orchestration": "containers/all_table",
           "net_wg": "network/net_wgmesh",
           "net_auth": "network/net_security",
           "vpn": "network/vpn_health",
@@ -6197,14 +6196,14 @@
           "dagu": "stores/stores_workflows",
           "mesh": "network/net_wgmesh",
           "net_mesh": "network/net_wgmesh",
-          "lib": "projects/pj-wiki-modernsc_topology",
-          "pj-lib": "projects/pj-wiki-modernsc_topology",
-          "lib_topology": "projects/pj-wiki-modernsc_topology",
-          "lib_table": "projects/pj-wiki-modernsc_table",
+          "lib": "containers/pj-wiki-modernsc_topology",
+          "pj-lib": "containers/pj-wiki-modernsc_topology",
+          "lib_topology": "containers/pj-wiki-modernsc_topology",
+          "lib_table": "containers/pj-wiki-modernsc_table",
           "api_mcp": "infra/api_endpoints",
-          "orch_infrastructure": "projects/all_table",
-          "orch_service": "projects/all_table",
-          "orch_orchestration": "projects/all_table",
+          "orch_infrastructure": "containers/all_table",
+          "orch_service": "containers/all_table",
+          "orch_orchestration": "containers/all_table",
           "orch_release": "topology/topo_infra_release",
           "orch_flow": "stores/stores_builds",
           "orch_home": "stores/stores_builds",
@@ -6267,7 +6266,62 @@
           "ops_health_tests_full": "ops/ops_health_engines",
           "ops_health_tests_vms": "ops/ops_health_engines",
           "ops_health_tests_services": "ops/ops_health_engines",
-          "ops_health_tests_suites": "ops/ops_health_engines"
+          "ops_health_tests_suites": "ops/ops_health_engines",
+          "prj-unix": "projects/prj-unix-superapp",
+          "prj-unix-superapp_services": "projects/prj-unix-superapp_docs_services",
+          "prj-unix-cloudme_services": "projects/prj-unix-cloudme_docs_services",
+          "prj-unix-cloudy_services": "projects/prj-unix-cloudy_docs_services",
+          "prj-cg": "projects/prj-cg-omniverse",
+          "prj-cg-omniverse_services": "projects/prj-cg-omniverse_docs_services",
+          "prj-cg-omniverse_services_none": "projects/prj-cg-omniverse_docs_services_none",
+          "prj-cg-zirkusverse_services": "projects/prj-cg-zirkusverse_docs_services",
+          "prj-cg-zirkusverse_services_none": "projects/prj-cg-zirkusverse_docs_services_none",
+          "prj-capital": "projects/prj-capital-cb",
+          "prj-capital-cb_services": "projects/prj-capital-cb_docs_services",
+          "prj-capital-cb_services_none": "projects/prj-capital-cb_docs_services_none",
+          "prj-capital-pm_services": "projects/prj-capital-pm_docs_services",
+          "prj-capital-pm_services_none": "projects/prj-capital-pm_docs_services_none",
+          "prj-capital-finterm_services": "projects/prj-capital-finterm_docs_services",
+          "prj-hardtech": "projects/prj-hardtech-biomed",
+          "prj-hardtech-biomed_services": "projects/prj-hardtech-biomed_docs_services",
+          "prj-hardtech-biomed_services_none": "projects/prj-hardtech-biomed_docs_services_none",
+          "prj-hardtech-cad_services": "projects/prj-hardtech-cad_docs_services",
+          "prj-hardtech-cad_services_none": "projects/prj-hardtech-cad_docs_services_none",
+          "prj-hardtech-deepxtech_services": "projects/prj-hardtech-deepxtech_docs_services",
+          "prj-hardtech-deepxtech_services_none": "projects/prj-hardtech-deepxtech_docs_services_none",
+          "prj-wiki": "projects/prj-wiki-modernsc",
+          "prj-wiki-modernsc_services": "projects/prj-wiki-modernsc_docs_services",
+          "prj-wiki-modernsc_services_none": "projects/prj-wiki-modernsc_docs_services_none",
+          "prj-wiki-arcanum_services": "projects/prj-wiki-arcanum_docs_services",
+          "prj-wiki-arcanum_services_none": "projects/prj-wiki-arcanum_docs_services_none",
+          "prj-wiki-projects_services": "projects/prj-wiki-projects_docs_services",
+          "prj-wiki-projects_services_none": "projects/prj-wiki-projects_docs_services_none",
+          "prj-projects": "projects/prj-projects-endeavours",
+          "prj-projects-endeavours_services": "projects/prj-projects-endeavours_docs_services",
+          "prj-projects-endeavours_services_none": "projects/prj-projects-endeavours_docs_services_none",
+          "prj-projects-duckpeng_services": "projects/prj-projects-duckpeng_docs_services",
+          "prj-projects-duckpeng_services_none": "projects/prj-projects-duckpeng_docs_services_none",
+          "prj-lecole42": "projects/prj-lecole42-algo",
+          "prj-lecole42-algo_services": "projects/prj-lecole42-algo_docs_services",
+          "prj-lecole42-algo_services_none": "projects/prj-lecole42-algo_docs_services_none",
+          "prj-lecole42-graphic_services": "projects/prj-lecole42-graphic_docs_services",
+          "prj-lecole42-graphic_services_none": "projects/prj-lecole42-graphic_docs_services_none",
+          "prj-lecole42-system_services": "projects/prj-lecole42-system_docs_services",
+          "prj-lecole42-system_services_none": "projects/prj-lecole42-system_docs_services_none",
+          "prj-lecole42-mylibs_services": "projects/prj-lecole42-mylibs_docs_services",
+          "prj-lecole42-mylibs_services_none": "projects/prj-lecole42-mylibs_docs_services_none",
+          "prj-lecole42-curriculum_services": "projects/prj-lecole42-curriculum_docs_services",
+          "prj-lecole42-curriculum_services_none": "projects/prj-lecole42-curriculum_docs_services_none",
+          "prj-lecole42-agentic_services": "projects/prj-lecole42-agentic_docs_services",
+          "prj-lecole42-agentic_services_none": "projects/prj-lecole42-agentic_docs_services_none",
+          "prj-lecole42-datascience_services": "projects/prj-lecole42-datascience_docs_services",
+          "prj-lecole42-datascience_services_none": "projects/prj-lecole42-datascience_docs_services_none",
+          "prj-lecole42-machinelearning_services": "projects/prj-lecole42-machinelearning_docs_services",
+          "prj-lecole42-machinelearning_services_none": "projects/prj-lecole42-machinelearning_docs_services_none",
+          "prj-lecole42-cyberwarfare_services": "projects/prj-lecole42-cyberwarfare_docs_services",
+          "prj-lecole42-cyberwarfare_services_none": "projects/prj-lecole42-cyberwarfare_docs_services_none",
+          "prj-lecole42-dev_services": "projects/prj-lecole42-dev_docs_services",
+          "prj-lecole42-dev_services_none": "projects/prj-lecole42-dev_docs_services_none"
         }
       },
       "projects_nav": {
@@ -6295,827 +6349,50 @@
         "service_icon": "ic_p_c3_workflows",
         "link_label": "Open the Network tab",
         "no_services_label": "No service",
-        "project_pages": [
-          {
-            "id": "readme",
-            "label": "README",
-            "icon": "ic_code",
-            "kind": "readme"
-          },
-          {
-            "id": "docs",
-            "label": "Docs",
-            "icon": "info",
-            "pages": [
-              {
-                "id": "decl",
-                "label": "Declaration",
-                "icon": "info",
-                "kind": "decl"
-              },
-              {
-                "id": "topology",
-                "label": "Topology",
-                "icon": "ic_p_c3_stack",
-                "kind": "topology"
-              },
-              {
-                "id": "table",
-                "label": "Table",
-                "icon": "ic_link_tile",
-                "kind": "project_table"
-              }
-            ]
-          },
-          {
-            "id": "services",
-            "label": "Services",
-            "icon": "ic_p_c3_workflows",
-            "kind": "services"
-          }
-        ],
-        "apps_pages": [
-          {
-            "id": "all",
-            "label": "All",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "all_topology",
-                "label": "Topology",
-                "icon": "ic_p_c3_stack"
-              },
-              {
-                "id": "all_table",
-                "label": "Table",
-                "icon": "ic_link_tile"
-              }
-            ]
-          },
-          {
-            "id": "cat-unix",
-            "label": "Unix",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "cat-unix_all",
-                "label": "All",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "cat-unix_all_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "cat-unix_all_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-unix-superapp",
-                "label": "SuperApp",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-unix-superapp_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-unix-superapp_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-unix-cloudme",
-                "label": "Cloud-me",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-unix-cloudme_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-unix-cloudme_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-unix-cloudy",
-                "label": "Cloudy",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-unix-cloudy_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-unix-cloudy_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "cat-cg",
-            "label": "CG",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "cat-cg_all",
-                "label": "All",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "cat-cg_all_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "cat-cg_all_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-cg-omniverse",
-                "label": "Omniverse",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-cg-omniverse_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-cg-omniverse_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-cg-zirkusverse",
-                "label": "Zirkusverse",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-cg-zirkusverse_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-cg-zirkusverse_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "cat-capital",
-            "label": "Capital",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "cat-capital_all",
-                "label": "All",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "cat-capital_all_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "cat-capital_all_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-capital-cb",
-                "label": "CB",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-capital-cb_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-capital-cb_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-capital-pm",
-                "label": "PM",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-capital-pm_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-capital-pm_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-capital-finterm",
-                "label": "FinTerm",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-capital-finterm_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-capital-finterm_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "cat-hardtech",
-            "label": "Hardtech",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "cat-hardtech_all",
-                "label": "All",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "cat-hardtech_all_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "cat-hardtech_all_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-hardtech-biomed",
-                "label": "BioMed",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-hardtech-biomed_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-hardtech-biomed_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-hardtech-cad",
-                "label": "CAD",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-hardtech-cad_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-hardtech-cad_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-hardtech-deepxtech",
-                "label": "DeepXTech",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-hardtech-deepxtech_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-hardtech-deepxtech_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "cat-wiki",
-            "label": "Wiki",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "cat-wiki_all",
-                "label": "All",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "cat-wiki_all_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "cat-wiki_all_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-wiki-modernsc",
-                "label": "ModernSc",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-wiki-modernsc_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-wiki-modernsc_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-wiki-arcanum",
-                "label": "Arcanum",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-wiki-arcanum_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-wiki-arcanum_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-wiki-projects",
-                "label": "Projects",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-wiki-projects_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-wiki-projects_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "cat-projects",
-            "label": "Projects",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "cat-projects_all",
-                "label": "All",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "cat-projects_all_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "cat-projects_all_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-projects-endeavours",
-                "label": "Endeavours",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-projects-endeavours_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-projects-endeavours_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-projects-duckpeng",
-                "label": "DuckPeng",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-projects-duckpeng_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-projects-duckpeng_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "cat-42",
-            "label": "42",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "cat-42_all",
-                "label": "All",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "cat-42_all_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "cat-42_all_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-lecole42-algo",
-                "label": "Algo",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-lecole42-algo_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-lecole42-algo_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-lecole42-graphic",
-                "label": "Graphic",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-lecole42-graphic_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-lecole42-graphic_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-lecole42-system",
-                "label": "System",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-lecole42-system_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-lecole42-system_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-lecole42-mylibs",
-                "label": "Mylibs",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-lecole42-mylibs_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-lecole42-mylibs_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-lecole42-curriculum",
-                "label": "Curriculum",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-lecole42-curriculum_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-lecole42-curriculum_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-lecole42-agentic",
-                "label": "Agentic",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-lecole42-agentic_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-lecole42-agentic_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-lecole42-datascience",
-                "label": "DataScience",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-lecole42-datascience_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-lecole42-datascience_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-lecole42-machinelearning",
-                "label": "MachineLearning",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-lecole42-machinelearning_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-lecole42-machinelearning_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-lecole42-cyberwarfare",
-                "label": "Cyberwarfare",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-lecole42-cyberwarfare_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-lecole42-cyberwarfare_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              },
-              {
-                "id": "pj-lecole42-dev",
-                "label": "Dev",
-                "icon": "ic_p_c3_stack",
-                "pages": [
-                  {
-                    "id": "pj-lecole42-dev_topology",
-                    "label": "Topology",
-                    "icon": "ic_p_c3_stack"
-                  },
-                  {
-                    "id": "pj-lecole42-dev_table",
-                    "label": "Table",
-                    "icon": "ic_link_tile"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "id": "vm-all",
-            "label": "All",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "vm-all_topology",
-                "label": "Topology",
-                "icon": "ic_p_c3_stack"
-              },
-              {
-                "id": "vm-all_table",
-                "label": "Table",
-                "icon": "ic_link_tile"
-              }
-            ]
-          },
-          {
-            "id": "vm-oci-apps",
-            "label": "oci-apps",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "vm-oci-apps_topology",
-                "label": "Topology",
-                "icon": "ic_p_c3_stack"
-              },
-              {
-                "id": "vm-oci-apps_table",
-                "label": "Table",
-                "icon": "ic_link_tile"
-              }
-            ]
-          },
-          {
-            "id": "vm-oci-analytics",
-            "label": "oci-analytics",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "vm-oci-analytics_topology",
-                "label": "Topology",
-                "icon": "ic_p_c3_stack"
-              },
-              {
-                "id": "vm-oci-analytics_table",
-                "label": "Table",
-                "icon": "ic_link_tile"
-              }
-            ]
-          },
-          {
-            "id": "vm-oci-mail",
-            "label": "oci-mail",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "vm-oci-mail_topology",
-                "label": "Topology",
-                "icon": "ic_p_c3_stack"
-              },
-              {
-                "id": "vm-oci-mail_table",
-                "label": "Table",
-                "icon": "ic_link_tile"
-              }
-            ]
-          },
-          {
-            "id": "vm-gcp-proxy",
-            "label": "gcp-proxy",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "vm-gcp-proxy_topology",
-                "label": "Topology",
-                "icon": "ic_p_c3_stack"
-              },
-              {
-                "id": "vm-gcp-proxy_table",
-                "label": "Table",
-                "icon": "ic_link_tile"
-              }
-            ]
-          },
-          {
-            "id": "vm-surface-8-pro",
-            "label": "SurfacePro8",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "vm-surface-8-pro_topology",
-                "label": "Topology",
-                "icon": "ic_p_c3_stack"
-              },
-              {
-                "id": "vm-surface-8-pro_table",
-                "label": "Table",
-                "icon": "ic_link_tile"
-              }
-            ]
-          },
-          {
-            "id": "vm-samsung-a37",
-            "label": "SamsungA37",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "vm-samsung-a37_topology",
-                "label": "Topology",
-                "icon": "ic_p_c3_stack"
-              },
-              {
-                "id": "vm-samsung-a37_table",
-                "label": "Table",
-                "icon": "ic_link_tile"
-              }
-            ]
-          },
-          {
-            "id": "vm-samsung-s21plus",
-            "label": "SamsungS21",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "vm-samsung-s21plus_topology",
-                "label": "Topology",
-                "icon": "ic_p_c3_stack"
-              },
-              {
-                "id": "vm-samsung-s21plus_table",
-                "label": "Table",
-                "icon": "ic_link_tile"
-              }
-            ]
-          },
-          {
-            "id": "vm-unknown",
-            "label": "Unknown host",
-            "icon": "ic_p_c3_stack",
-            "pages": [
-              {
-                "id": "vm-unknown_topology",
-                "label": "Topology",
-                "icon": "ic_p_c3_stack"
-              },
-              {
-                "id": "vm-unknown_table",
-                "label": "Table",
-                "icon": "ic_link_tile"
-              }
-            ]
-          }
-        ],
+        "docs_page": {
+          "id": "docs",
+          "label": "Docs",
+          "icon": "info",
+          "pages": [
+            {
+              "id": "readme",
+              "top_id": "readme",
+              "label": "README",
+              "icon": "ic_code",
+              "kind": "readme"
+            },
+            {
+              "id": "decl",
+              "label": "Declaration",
+              "icon": "info",
+              "kind": "decl"
+            },
+            {
+              "id": "topology",
+              "label": "Topology",
+              "icon": "ic_p_c3_stack",
+              "kind": "topology"
+            },
+            {
+              "id": "table",
+              "label": "Table",
+              "icon": "ic_link_tile",
+              "kind": "project_table"
+            },
+            {
+              "id": "services",
+              "label": "Services",
+              "icon": "ic_p_c3_workflows",
+              "kind": "services"
+            }
+          ]
+        },
+        "row_services": {
+          "pj-unix-cloudy": [
+            "svc_network",
+            "svc_agi"
+          ]
+        },
         "service_pages": [
           {
             "id": "docs",
@@ -7202,6 +6479,15 @@
               "group": "Infra",
               "nav_view": "svc_network_containers",
               "link": "page:network/vpn"
+            },
+            {
+              "id": "svc_agi",
+              "label": "AGI",
+              "icon": "ic_robot",
+              "group": "AGI",
+              "select": {
+                "category": "AGI"
+              }
             }
           ]
         },

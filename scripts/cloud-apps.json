@@ -487,7 +487,7 @@
           "id": "setup-c3-network",
           "label": "Cloud - Network",
           "icon": "ic_p_wg_tunnels",
-          "target": "extapp:cloud-c3#page:network/vpn_health"
+          "target": "extapp:cloud-c3#page:network/net_health/vpn_health"
         },
         {
           "id": "setup-c3-projects",
