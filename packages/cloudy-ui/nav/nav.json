@@ -21161,7 +21161,7 @@
       "category": "android",
       "description": "Hardtech-CAD: the HardTech area's CAD and simulation app behind the SuperApp's Cloud > Lnktree row. Three sections on the shared bottom nav: Models (MCAD and BIM, their folders of the HardTech-Stack-CAD-Simulators repository, the address read at build time from the SuperApp's declarations, and SolidWorks, planned, greyed), Home (an overview that opens every page) and Sim2Real (SAP2000, MATLAB and Ansys, planned pages that describe how each tool is meant to connect).",
       "kind": "app",
-      "wasm": null,
+      "wasm": "hardtech-cad",
       "default_section": "models",
       "bottom_nav": [
         "models",
@@ -21243,7 +21243,7 @@
       "category": "android",
       "description": "Hardtech-BioMed: the HardTech area's human biology and medicine app behind the SuperApp's Cloud > Lnktree row. Seven tabs on the shared bottom nav, Physiology, BioChem, BioMech, Anatomy, Genetic, Neuro and Immuno, each a 3D scene (the CAD viewer engine, libs:cad-core) of an openly licensed model (BodyParts3D, CC BY-SA 2.1 JP, and a generated DNA helix, CC0) with educational topics. The models and the texts are served at run time from data/fleet/biomed, never baked into the APK.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "hardtech-biomed",
       "default_section": "physiology",
       "bottom_nav": [
         "physiology",
