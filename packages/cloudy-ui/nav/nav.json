@@ -9479,6 +9479,92 @@
           ]
         },
         {
+          "id": "intel",
+          "label": "Intelligence",
+          "icon": "psychology",
+          "background": "theme",
+          "nav_mode": "horizontal_two_rows",
+          "pages": [
+            {
+              "id": "intel",
+              "label": "Folder design",
+              "icon": "account_tree"
+            },
+            {
+              "id": "intel-models",
+              "label": "ML libs & models",
+              "icon": "insights"
+            },
+            {
+              "id": "intel-folder-costs",
+              "label": "Costs",
+              "icon": "payments"
+            },
+            {
+              "id": "intel-semantic",
+              "label": "Semantic",
+              "icon": "search"
+            },
+            {
+              "id": "intel-graph",
+              "label": "Knowledge graph",
+              "icon": "hub"
+            },
+            {
+              "id": "intel-search-costs",
+              "label": "Models & costs",
+              "icon": "bar_chart"
+            },
+            {
+              "id": "intel-or-token",
+              "label": "Token",
+              "icon": "key"
+            },
+            {
+              "id": "intel-or-budgets",
+              "label": "Budgets",
+              "icon": "payments"
+            },
+            {
+              "id": "intel-or-spend",
+              "label": "Spend",
+              "icon": "bar_chart"
+            }
+          ],
+          "groups": [
+            {
+              "id": "intel-folders",
+              "label": "Smart Folders",
+              "icon": "folder",
+              "pages": [
+                "intel",
+                "intel-models",
+                "intel-folder-costs"
+              ]
+            },
+            {
+              "id": "intel-search",
+              "label": "Search",
+              "icon": "search",
+              "pages": [
+                "intel-semantic",
+                "intel-graph",
+                "intel-search-costs"
+              ]
+            },
+            {
+              "id": "intel-openrouter",
+              "label": "OpenRouter",
+              "icon": "token",
+              "pages": [
+                "intel-or-token",
+                "intel-or-budgets",
+                "intel-or-spend"
+              ]
+            }
+          ]
+        },
+        {
           "id": "contacts",
           "label": "Contacts",
           "icon": "contacts",
