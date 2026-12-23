@@ -11159,7 +11159,8 @@
                 "personal-hub",
                 "pers-profiles",
                 "social",
-                "astro"
+                "astro",
+                "prakriti"
               ]
             },
             {
@@ -11424,6 +11425,11 @@
             {
               "id": "astro",
               "label": "Astro",
+              "icon": "ic_world"
+            },
+            {
+              "id": "prakriti",
+              "label": "Prakriti",
               "icon": "ic_world"
             },
             {
