@@ -25,3 +25,12 @@ export const groupOf = (id: string) => cloudGroups.find((g) => g.tiles.some((t) 
 /** The Cloud strip as declared (build.json ui.sections[cloud].pages, the ones the strip draws), upper-cased as the tab row draws them. */
 export const cloudTabs: string[] = (JSON.parse(readFileSync('packages/cloudy-ui/nav/nav.json', 'utf8')).superapp.sections as { id: string; pages?: { label: string; hidden?: boolean }[] }[])
   .find((s) => s.id === 'cloud')!.pages!.filter((p) => !p.hidden).map((p) => p.label.toUpperCase());
+/** Cloud C3's all-projects containers table as declared (routes.json, generated from ac_cloud-c3's ui): the page whose id is `all_table`,
+ *  wherever C3 puts it (it moved from projects/ to containers/ in a C3 hierarchy change, and the hard-coded path took test.yml red).
+ *  A path, no leading slash; throws, naming the page, when C3 no longer declares it. */
+export const c3TablePath: string = (() => {
+  const r = (JSON.parse(readFileSync('packages/cloudy-ui/nav/routes.json', 'utf8')).routes as { path: string; app?: string; page?: string[] }[])
+    .filter((x) => x.app === 'cloud-c3' && x.page?.[x.page.length - 1] === 'all_table');
+  if (r.length !== 1) throw new Error(`cloud-c3 declares ${r.length} pages with id all_table (routes.json), want exactly 1`);
+  return r[0].path;
+})();

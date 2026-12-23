@@ -1,6 +1,6 @@
 import { test } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
-import { BASE } from './helpers';
+import { BASE, c3TablePath } from './helpers';
 
 // The web halves of the M4 baseline pairs (scripts/compare-baseline.mjs): the same screens BaselineShots renders on
 // Android, captured full viewport at the same size and density, reduced motion (still frames), clock frozen.
@@ -15,7 +15,7 @@ const SHOTS: [string, string][] = [
   ['kit-cloud_minimalist_black', '/_gallery/kit/?theme=cloud_minimalist_black'],
   ['fleet-cloud-calc', '/cloud-calc/calculator/calc/'],
   ['fleet-cloud-tasks', '/cloud-tasks/tasks/calendar/'],
-  ['fleet-cloud-c3', '/cloud-c3/projects/all/all_table/'],
+  ['fleet-cloud-c3', `/${c3TablePath}`],
   ['launcher-home', '/'],
   ['launcher-cloud-apps', '/cloud/apps/'],
   ['launcher-notify', '/communication/'],

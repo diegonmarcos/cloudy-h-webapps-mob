@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { shot } from './shot';
-import { BASE, isTablet } from './helpers';
+import { BASE, c3TablePath, isTablet } from './helpers';
 
 // M3 pilots: every declared page of cloud-calc, cloud-c3 and cloud-tasks renders in the fleet chrome at phone and tablet.
 type P = { id: string; pages?: P[] };
@@ -68,12 +68,12 @@ test('cloud-c3: home stats and the containers table', async ({ page }, info) => 
   await page.goto(`${BASE}/cloud-c3/`);
   await expect(page.locator('[data-testid="app-body"]')).toContainText('machines');
   await shot(page, info, 'c3-app-home');
-  await page.goto(`${BASE}/cloud-c3/projects/all/all_table/`);
+  await page.goto(`${BASE}/${c3TablePath}`);
   await expect(page.getByTestId('c3-list').locator('[data-testid="list-row"]').first()).toBeVisible();
   await shot(page, info, 'c3-app-table');
 });
 
-for (const p of ['cloud-calc/calculator/calc/', 'cloud-tasks/tasks/calendar/', 'cloud-c3/projects/all/all_table/']) {
+for (const p of ['cloud-calc/calculator/calc/', 'cloud-tasks/tasks/calendar/', c3TablePath]) {
   test(`a11y: no critical axe violation on ${p}`, async ({ page }) => {
     await page.goto(`${BASE}/${p}`);
     const r = await new AxeBuilder({ page }).analyze();
