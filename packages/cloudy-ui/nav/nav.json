@@ -13369,6 +13369,11 @@
               "icon": "smart_toy"
             },
             {
+              "id": "webview",
+              "label": "WebView",
+              "icon": "public"
+            },
+            {
               "id": "files",
               "label": "Files Cached",
               "icon": "folder_open"
