@@ -49,6 +49,10 @@ jobs:
         run: |
           git add -A
           if git diff --cached --quiet; then echo "generated data current"; exit 0; fi
+          # #2212 the data changed: record the cloudy-u-android commit it was rendered from, beside it, so every test.yml run (push included)
+          # checks the committed data against that same snapshot (written only with a data change: a quiet cycle commits nothing)
+          printf '%s\n' "$CLOUD_U_ANDROID_REF" > packages/cloudy-ui/nav/android-ref.txt
+          git add packages/cloudy-ui/nav/android-ref.txt
           git diff --cached --stat | tail -8
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

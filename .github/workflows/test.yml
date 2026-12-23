@@ -80,8 +80,12 @@ jobs:
       - name: Drift - tokens, nav data, icon sprites, FinTerm sources and dashboards == cloudy-u-android main (or the sha regenerate rendered from)
         env:
           GH_TOKEN: ${{ github.token }}
-          CLOUD_U_ANDROID_REF: ${{ inputs.android_ref || 'main' }}
+          ANDROID_REF_INPUT: ${{ inputs.android_ref }}
         run: |
+          # #2212 the snapshot the committed data was rendered from: the dispatch input, else the sha regenerate recorded beside the data,
+          # else main. Checked against moving main, every Android push in between turned this red and nothing was republished.
+          ref="$ANDROID_REF_INPUT"; [ -n "$ref" ] || ref="$(cat packages/cloudy-ui/nav/android-ref.txt 2>/dev/null || true)"; [ -n "$ref" ] || ref=main
+          export CLOUD_U_ANDROID_REF="$ref"; echo "drift checked against cloudy-u-android $ref"
           node scripts/gen-tokens.mjs --check
           node scripts/gen-navdata.mjs --check
           node scripts/gen-icons.mjs --check

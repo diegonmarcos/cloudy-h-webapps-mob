@@ -5,8 +5,9 @@
 // WebApps tiles stayed unpublished (12-22 17:40 to 12-23: the staleness job saw 12 h). Holds:
 //   1. scripts/lib/android-src.mjs reads the pinned ref in both gh calls (file read and dir listing), main when unset (stub gh on PATH);
 //   2. regenerate.yml exports the resolved sha before Regenerate and passes it to test.yml;
-//   3. test.yml declares the input and its drift step reads it (main when empty).
-// Mutants (each must go red): android-src with the ref hard-coded to main; a test.yml drift step without the input.
+//   3. regenerate records the sha beside the data (packages/cloudy-ui/nav/android-ref.txt) only with a data change;
+//   4. test.yml's drift step reads the input, else the recorded sha, else main (a push run checks the same snapshot too).
+// Mutants (each must go red): android-src with the ref hard-coded to main; a drift step that ignores the recorded sha; a regenerate that records none.
 import { mkdtempSync, writeFileSync, readFileSync, chmodSync, cpSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -48,15 +49,22 @@ function checkWorkflows(regen, test) {
   const pin = regen.indexOf('echo "CLOUD_U_ANDROID_REF=$sha" >> "$GITHUB_ENV"');
   if (pin < 0 || pin > regen.indexOf('- name: Regenerate')) out.push('regenerate.yml does not pin CLOUD_U_ANDROID_REF before Regenerate');
   if (!regen.includes('gh workflow run test.yml -f android_ref="$CLOUD_U_ANDROID_REF"')) out.push('regenerate.yml does not pass the pinned sha to test.yml');
+  const commit = regen.slice(regen.indexOf('- name: Commit'));
+  const quiet = commit.indexOf('echo "generated data current"; exit 0'), rec = commit.indexOf('"$CLOUD_U_ANDROID_REF" > packages/cloudy-ui/nav/android-ref.txt');
+  if (rec < 0 || quiet < 0 || rec < quiet) out.push('regenerate.yml does not record the rendered sha beside the data (only with a data change)');
   if (!/workflow_dispatch:\n\s+inputs:\n\s+android_ref:/.test(test)) out.push('test.yml declares no android_ref input');
   const drift = test.slice(test.indexOf('- name: Drift'), test.indexOf('- name: Portal probe'));
-  if (!drift.includes("CLOUD_U_ANDROID_REF: ${{ inputs.android_ref || 'main' }}")) out.push("test.yml's drift step does not read the android_ref input");
+  if (!drift.includes('ANDROID_REF_INPUT: ${{ inputs.android_ref }}') || !drift.includes('ref="$ANDROID_REF_INPUT"')) out.push("test.yml's drift step does not read the android_ref input");
+  if (!drift.includes('cat packages/cloudy-ui/nav/android-ref.txt') || !drift.includes('export CLOUD_U_ANDROID_REF="$ref"')) out.push("test.yml's drift step does not fall back to the recorded sha");
   return out;
 }
 bad.push(...checkWorkflows(wf('regenerate.yml'), wf('test.yml')));
 // M2: the drift step without the input
-if (!checkWorkflows(wf('regenerate.yml'), wf('test.yml').replace("          CLOUD_U_ANDROID_REF: ${{ inputs.android_ref || 'main' }}\n", '')).length)
-  bad.push('M2 a drift step that ignores the pinned sha stayed green');
+if (!checkWorkflows(wf('regenerate.yml'), wf('test.yml').replace('cat packages/cloudy-ui/nav/android-ref.txt', 'echo main')).length)
+  bad.push('M2 a drift step that ignores the recorded sha stayed green');
+// M3: regenerate that stops recording the sha
+if (!checkWorkflows(wf('regenerate.yml').replace(' > packages/cloudy-ui/nav/android-ref.txt', ' > /dev/null'), wf('test.yml')).length)
+  bad.push('M3 a regenerate that records no sha stayed green');
 
 if (bad.length) { console.error('FAIL android ref pin:\n  ' + bad.join('\n  ')); process.exit(1); }
-console.log('ok: regenerate and test.yml read one cloudy-u-android snapshot (pinned sha in both gh calls, main when unset; 2 mutants red)');
+console.log('ok: regenerate and test.yml read one cloudy-u-android snapshot (pinned sha in both gh calls, main when unset, the sha recorded beside the data; 3 mutants red)');
