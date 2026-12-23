@@ -17,6 +17,11 @@ on:
   repository_dispatch:
     types: [superapp-updated]
   workflow_dispatch:
+    inputs:
+      android_ref:
+        description: 'cloudy-u-android commit the drift check compares against (regenerate passes the sha it rendered from); empty = main'
+        required: false
+        default: ''
 permissions:
   contents: write
   actions: write
@@ -72,9 +77,10 @@ jobs:
         run: bash scripts/test.sh
       - name: Vendored service data == cloud-u-containers
         run: node scripts/sync-fallback-services.mjs --check
-      - name: Drift - tokens, nav data, icon sprites, FinTerm sources and dashboards == cloudy-u-android main
+      - name: Drift - tokens, nav data, icon sprites, FinTerm sources and dashboards == cloudy-u-android main (or the sha regenerate rendered from)
         env:
           GH_TOKEN: ${{ github.token }}
+          CLOUD_U_ANDROID_REF: ${{ inputs.android_ref || 'main' }}
         run: |
           node scripts/gen-tokens.mjs --check
           node scripts/gen-navdata.mjs --check

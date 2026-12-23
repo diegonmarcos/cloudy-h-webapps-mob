@@ -30,4 +30,5 @@ grep -q 'url=/cloud-webapps/cloud-c3/infra/machines/"' "$rt/cloud-superapp/apps/
 grep -q 'url=/cloudy-c3/portal/products/"' "$rt/cloud/products.html" || { echo "FAIL /cloud/products.html does not redirect to cloudy-c3"; exit 1; }
 grep -q 'url=/cloud-webapps/"' "$rt/cloud-mobile/index.html" || { echo "FAIL /cloud-mobile/ does not redirect"; exit 1; }
 rm -rf "$rt"
+node scripts/test-android-ref-pin.mjs
 echo "cloud-webapps tests green"

@@ -22,6 +22,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Pin the cloudy-u-android commit this cycle renders from
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # #2212 one snapshot per cycle: every generator reads this sha, and test.yml's drift check compares against the same sha (an
+          # Android push in between is the next cycle's change; checked against moving main, test.yml went red and nothing was republished)
+          sha="$(gh api repos/diegonmarcos/cloudy-u-android/commits/main --jq .sha)"
+          [ "${#sha}" = 40 ] || { echo "::error::could not resolve cloudy-u-android main"; exit 1; }
+          echo "CLOUD_U_ANDROID_REF=$sha" >> "$GITHUB_ENV"
+          echo "rendering from cloudy-u-android ${sha::10}"
       - name: Regenerate
         env:
           GH_TOKEN: ${{ github.token }}
@@ -46,7 +56,7 @@ jobs:
           Claude-Session: https://claude.ai/code/session_0172rQF2sCRHaeMtr1E7pzQ8"
           git pull --rebase origin main
           git push origin HEAD:main
-          gh workflow run test.yml
+          gh workflow run test.yml -f android_ref="$CLOUD_U_ANDROID_REF"
   # #2212 P5 staleness guard: the LIVE Cloud > WebApps tiles (build sha/date) vs the latest published wasm builds; red past one cycle (+ deploy allowance)
   staleness:
     if: always()
