@@ -10151,6 +10151,41 @@
           "kind": "image_route"
         },
         {
+          "id": "configs_calc",
+          "label": "Calc",
+          "icon": "calculate",
+          "tab": "configs",
+          "kind": "calc_rounding",
+          "spec": {
+            "modes": [
+              {
+                "value": "round_up",
+                "label": "Round up (toward +∞)"
+              },
+              {
+                "value": "round_down",
+                "label": "Round down (toward −∞)"
+              },
+              {
+                "value": "truncate",
+                "label": "Truncate (toward zero)"
+              }
+            ],
+            "default_mode": "truncate",
+            "default_decimals": 7,
+            "min_decimals": 0,
+            "max_decimals": 15,
+            "pages": [
+              "calc"
+            ],
+            "preview": [
+              "0.1428571429",
+              "-0.6666666667",
+              "2.5"
+            ]
+          }
+        },
+        {
           "id": "configs_general",
           "label": "General",
           "icon": "settings",

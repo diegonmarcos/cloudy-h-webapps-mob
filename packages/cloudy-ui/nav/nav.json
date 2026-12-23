@@ -13252,14 +13252,14 @@
               "icon": "apps"
             },
             {
-              "id": "general",
-              "label": "General",
-              "icon": "settings"
-            },
-            {
               "id": "cache",
               "label": "Cache & Data",
               "icon": "folder"
+            },
+            {
+              "id": "general",
+              "label": "General",
+              "icon": "settings"
             },
             {
               "id": "perms",

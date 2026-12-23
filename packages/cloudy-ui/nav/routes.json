@@ -7478,22 +7478,22 @@
       "depth": 1
     },
     {
-      "path": "cloud-me/configs/general/",
-      "kind": "app-page",
-      "app": "cloud-me",
-      "section": "configs",
-      "page": [
-        "general"
-      ],
-      "depth": 1
-    },
-    {
       "path": "cloud-me/configs/cache/",
       "kind": "app-page",
       "app": "cloud-me",
       "section": "configs",
       "page": [
         "cache"
+      ],
+      "depth": 1
+    },
+    {
+      "path": "cloud-me/configs/general/",
+      "kind": "app-page",
+      "app": "cloud-me",
+      "section": "configs",
+      "page": [
+        "general"
       ],
       "depth": 1
     },
