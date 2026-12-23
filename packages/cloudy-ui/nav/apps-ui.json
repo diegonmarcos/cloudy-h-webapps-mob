@@ -6132,7 +6132,7 @@
           "providers": "infra_vms",
           "domains": "infra_domains",
           "domains_public": "infra_domains",
-          "projects": "projects_status",
+          "prj-table": "projects_status",
           "stores_workflows": "stores_runs",
           "stores_releases": "stores_runs",
           "stores_deployments": "stores_runs",
@@ -6183,6 +6183,7 @@
           "net_c3": "network/rt_private",
           "net_dns": "network/rt_dns",
           "vpn_keys": "network/vpn_keys",
+          "infra/projects": "projects/prj-table",
           "mail_map": "projects/mail_tables",
           "mail": "projects/mail",
           "mail_tables": "projects/mail_tables",
@@ -6342,6 +6343,18 @@
           "emoji_only",
           "tile_icon"
         ],
+        "docs_row": {
+          "label": "Docs",
+          "extra": [
+            {
+              "id": "prj-table",
+              "label": "📋 Table",
+              "icon": "ic_link_tile",
+              "emoji_only": true,
+              "kind": "projects_table"
+            }
+          ]
+        },
         "top_kinds": {
           "pj-home": "home",
           "pj-repos": "repos"

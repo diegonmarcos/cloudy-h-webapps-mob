@@ -7951,16 +7951,6 @@
       "depth": 1
     },
     {
-      "path": "cloud-c3/infra/projects/",
-      "kind": "app-page",
-      "app": "cloud-c3",
-      "section": "infra",
-      "page": [
-        "projects"
-      ],
-      "depth": 1
-    },
-    {
       "path": "cloud-c3/network/",
       "kind": "app-section",
       "app": "cloud-c3",
@@ -8320,6 +8310,16 @@
       "section": "projects",
       "page": [
         "prj-repos"
+      ],
+      "depth": 1
+    },
+    {
+      "path": "cloud-c3/projects/prj-table/",
+      "kind": "app-page",
+      "app": "cloud-c3",
+      "section": "projects",
+      "page": [
+        "prj-table"
       ],
       "depth": 1
     },

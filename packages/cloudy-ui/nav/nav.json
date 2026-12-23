@@ -13568,7 +13568,6 @@
         "network",
         "projects",
         "home",
-        "topology",
         "stores",
         "ops"
       ],
@@ -13631,14 +13630,32 @@
                 "domains",
                 "domains_public"
               ]
+            }
+          ],
+          "parents": [
+            {
+              "id": "infra_bare",
+              "label": "Bare",
+              "icon": "ic_p_c3_vms",
+              "groups": [
+                "bare",
+                "personal"
+              ]
             },
             {
-              "id": "projects_row",
-              "label": "Projects",
-              "icon": "ic_link_tile",
-              "pages": [
-                "projects"
+              "id": "infra_services",
+              "label": "Services",
+              "icon": "ic_robot",
+              "groups": [
+                "apis",
+                "domains_row"
               ]
+            },
+            {
+              "id": "infra_diagrams",
+              "label": "Diagrams",
+              "icon": "ic_p_c3_stack",
+              "hosts": "topology"
             }
           ],
           "pages": [
@@ -13705,11 +13722,6 @@
             {
               "id": "domains_public",
               "label": "Public",
-              "icon": "ic_link_tile"
-            },
-            {
-              "id": "projects",
-              "label": "Projects",
               "icon": "ic_link_tile"
             }
           ]
@@ -13952,12 +13964,13 @@
           "groups": [
             {
               "id": "home",
-              "label": "Home",
+              "label": "Docs",
               "icon": "ic_link_tile",
               "gen": "projects",
               "pages": [
                 "prj-home",
-                "prj-repos"
+                "prj-repos",
+                "prj-table"
               ]
             },
             {
@@ -14074,6 +14087,13 @@
               "emoji_only": true,
               "kind": "repos",
               "banner_url": "https://linktree.diegonmarcos.com/public/images/banners/repos.gif"
+            },
+            {
+              "id": "prj-table",
+              "label": "📋 Table",
+              "icon": "ic_link_tile",
+              "emoji_only": true,
+              "kind": "projects_table"
             },
             {
               "id": "prj-unix-superapp",
@@ -18091,6 +18111,18 @@
           "id": "ops",
           "label": "Obsv",
           "icon": "ic_robot",
+          "hosts": [
+            {
+              "page": "ops_health_apps_proj",
+              "section": "containers",
+              "group": "apps_proj"
+            },
+            {
+              "page": "ops_health_apps_host",
+              "section": "containers",
+              "group": "apps_host"
+            }
+          ],
           "pages": [
             {
               "id": "alerts",
