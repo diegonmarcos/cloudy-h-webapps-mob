@@ -18171,6 +18171,41 @@
                     "/v2/health/uptime",
                     "/health/tier3/{vm}",
                     "/security/wireguard"
+                  ],
+                  "limits": {
+                    "load_per_core": 1.5,
+                    "cpu_pct": 85,
+                    "mem_pct": 90,
+                    "iowait_pct": 20
+                  },
+                  "remedies": [
+                    {
+                      "label": "Declare a resource limit (edit build.json)",
+                      "url": "https://github.com/diegonmarcos/cloudy-u-containers/edit/main/{folder}/build.json"
+                    }
+                  ],
+                  "views_only": true,
+                  "pages": [
+                    {
+                      "id": "ops_health_infra_overview",
+                      "label": "Overview",
+                      "icon": "ic_p_c3_health"
+                    },
+                    {
+                      "id": "ops_health_infra_host",
+                      "label": "Host detail",
+                      "icon": "ic_p_c3_vms"
+                    },
+                    {
+                      "id": "ops_health_infra_consumers",
+                      "label": "Consumers",
+                      "icon": "ic_p_c3_stack"
+                    },
+                    {
+                      "id": "ops_health_infra_profiler",
+                      "label": "Profiler",
+                      "icon": "ic_robot"
+                    }
                   ]
                 },
                 {
@@ -18180,6 +18215,29 @@
                   "sources": [
                     "/security/wireguard",
                     "/alerts/open"
+                  ],
+                  "views_only": true,
+                  "pages": [
+                    {
+                      "id": "ops_health_network_topology",
+                      "label": "Topology",
+                      "icon": "ic_p_c3_health"
+                    },
+                    {
+                      "id": "ops_health_network_paths",
+                      "label": "Paths",
+                      "icon": "ic_p_c3_stack"
+                    },
+                    {
+                      "id": "ops_health_network_layers",
+                      "label": "Layers",
+                      "icon": "ic_p_c3_stack"
+                    },
+                    {
+                      "id": "ops_health_network_profiler",
+                      "label": "Profiler",
+                      "icon": "ic_robot"
+                    }
                   ]
                 },
                 {
