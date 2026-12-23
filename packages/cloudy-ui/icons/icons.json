@@ -490,15 +490,7 @@
     "attach_file": "attach_file",
     "dataset": "dataset"
   },
-  "filled": [
-    "account_circle",
-    "add",
-    "arrow_drop_down",
-    "auto_awesome",
-    "menu",
-    "more_vert",
-    "settings"
-  ],
+  "filled": [],
   "brand": [
     "assistant"
   ],
