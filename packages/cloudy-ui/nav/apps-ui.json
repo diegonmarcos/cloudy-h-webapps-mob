@@ -6167,15 +6167,21 @@
           "cat-unix_all": "containers_project",
           "cat-unix_all_topology": "containers_project",
           "cat-unix_all_table": "containers_project",
+          "pj-unix-webapps": "containers_project",
+          "pj-unix-webapps_topology": "containers_project",
+          "pj-unix-webapps_table": "containers_project",
           "pj-unix-superapp": "containers_project",
           "pj-unix-superapp_topology": "containers_project",
           "pj-unix-superapp_table": "containers_project",
-          "pj-unix-cloudme": "containers_project",
-          "pj-unix-cloudme_topology": "containers_project",
-          "pj-unix-cloudme_table": "containers_project",
+          "pj-unix-linux": "containers_project",
+          "pj-unix-linux_topology": "containers_project",
+          "pj-unix-linux_table": "containers_project",
           "pj-unix-cloudy": "containers_project",
           "pj-unix-cloudy_topology": "containers_project",
           "pj-unix-cloudy_table": "containers_project",
+          "pj-unix-cloudme": "containers_project",
+          "pj-unix-cloudme_topology": "containers_project",
+          "pj-unix-cloudme_table": "containers_project",
           "cat-cg": "containers_project",
           "cat-cg_all": "containers_project",
           "cat-cg_all_topology": "containers_project",
@@ -6500,6 +6506,58 @@
           "group": "projects",
           "page_files": "data/ui/lnktree"
         },
+        "area_overrides": {
+          "pj-unix": [
+            {
+              "id": "pj-unix-webapps",
+              "label": "🌐 Cloudy-WebApps",
+              "icon": "ic_world",
+              "emoji_only": true,
+              "tile_icon": "ic_pj_unix_webapps",
+              "readme": {
+                "url": "https://github.com/diegonmarcos/cloudy-h-webapps-mob",
+                "repo": "https://github.com/diegonmarcos/cloudy-h-webapps-mob",
+                "views": [
+                  "html",
+                  "gh",
+                  "canvas",
+                  "md"
+                ],
+                "link": "https://github.com/diegonmarcos/cloudy-h-webapps-mob"
+              }
+            },
+            {
+              "id": "pj-unix-superapp",
+              "label": "📱 Cloudy-Android"
+            },
+            {
+              "id": "pj-unix-linux",
+              "label": "🐧 Cloudy-Linux",
+              "icon": "ic_world",
+              "emoji_only": true,
+              "tile_icon": "ic_pj_unix_linux",
+              "readme": {
+                "url": "https://github.com/diegonmarcos/cloudy-u-linux",
+                "repo": "https://github.com/diegonmarcos/cloudy-u-linux",
+                "views": [
+                  "html",
+                  "gh",
+                  "canvas",
+                  "md"
+                ],
+                "link": "https://github.com/diegonmarcos/cloudy-u-linux"
+              }
+            },
+            {
+              "id": "pj-unix-cloudy",
+              "label": "☁️ Cloudy-C3"
+            },
+            {
+              "id": "pj-unix-cloudme",
+              "label": "🙋 Cloud Me"
+            }
+          ]
+        },
         "id_prefix": {
           "from": "pj-",
           "to": "prj-"
@@ -6571,7 +6629,9 @@
         "row_services": {
           "pj-unix-cloudy": [
             "svc_network",
-            "svc_agi"
+            "svc_agi",
+            "svc_stores",
+            "svc_obsv"
           ]
         },
         "service_pages": [
@@ -6669,8 +6729,47 @@
               "select": {
                 "category": "AGI"
               }
+            },
+            {
+              "id": "svc_stores",
+              "label": "Stores",
+              "icon": "ic_p_c3_stack",
+              "group": "Infra",
+              "link": "page:stores",
+              "link_label": "Open the Stores tab"
+            },
+            {
+              "id": "svc_obsv",
+              "label": "Obsv",
+              "icon": "ic_robot",
+              "group": "Infra",
+              "link": "page:ops",
+              "link_label": "Open the Obsv tab"
             }
           ]
+        },
+        "extra_services": {
+          "pj-unix-superapp": [
+            {
+              "id": "prj-unix-superapp_apks",
+              "label": "APKs",
+              "icon": "ic_p_c3_stack",
+              "link": "page:stores/stores_releases",
+              "link_label": "Open Stores > Releases"
+            }
+          ],
+          "pj-unix-cloudme": [
+            {
+              "id": "prj-unix-cloudme_apks",
+              "label": "APKs",
+              "icon": "ic_p_c3_stack",
+              "link": "page:stores/stores_releases",
+              "link_label": "Open Stores > Releases"
+            }
+          ]
+        },
+        "service_labels": {
+          "prj-unix-superapp_svc_infra-api-cloud-superapp-mcp": "SuperApp MCP"
         },
         "attach": {
           "svc_mail": [

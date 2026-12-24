@@ -398,7 +398,7 @@
         },
         {
           "id": "configs-account",
-          "label": "Account",
+          "label": "Profile",
           "icon": "ic_p_accounts",
           "target": "page:config/profile",
           "aliases": [
@@ -470,7 +470,7 @@
           "id": "c3",
           "label": "Cloud C3",
           "icon": "ic_cloud_control",
-          "target": "extapp:cloud-c3"
+          "target": "extapp:cloud-c3#page:home"
         },
         {
           "id": "setup-c3-sep-1",
@@ -496,10 +496,10 @@
           "target": "extapp:cloud-c3#page:projects/prj-home"
         },
         {
-          "id": "setup-c3-topology",
-          "label": "Cloud - Topology",
-          "icon": "ic_p_c3_stack",
-          "target": "extapp:cloud-c3#page:topology/topo_net_all"
+          "id": "setup-c3-agi",
+          "label": "Cloud - AGI",
+          "icon": "ic_qm_obj_robot",
+          "target": "extapp:cloud-c3#page:agi/agi_ml_router"
         },
         {
           "id": "setup-c3-stores",
