@@ -6528,7 +6528,21 @@
             },
             {
               "id": "pj-unix-superapp",
-              "label": "📱 Cloudy-Android"
+              "label": "📱 Cloudy-Android",
+              "icon": "ic_world",
+              "emoji_only": true,
+              "tile_icon": "ic_pj_unix_superapp",
+              "readme": {
+                "url": "https://github.com/diegonmarcos/cloudy-u-android",
+                "repo": "https://github.com/diegonmarcos/cloudy-u-android",
+                "views": [
+                  "html",
+                  "gh",
+                  "canvas",
+                  "md"
+                ],
+                "link": "https://github.com/diegonmarcos/cloudy-u-android"
+              }
             },
             {
               "id": "pj-unix-linux",
@@ -6550,11 +6564,39 @@
             },
             {
               "id": "pj-unix-cloudy",
-              "label": "☁️ Cloudy-C3"
+              "label": "☁️ Cloudy-C3",
+              "icon": "ic_world",
+              "emoji_only": true,
+              "tile_icon": "ic_pj_unix_cloudy",
+              "readme": {
+                "url": "https://github.com/diegonmarcos/cloudy-___",
+                "repo": "https://github.com/diegonmarcos/cloudy-___",
+                "views": [
+                  "html",
+                  "gh",
+                  "canvas",
+                  "md"
+                ],
+                "link": "https://github.com/diegonmarcos/cloudy-___"
+              }
             },
             {
               "id": "pj-unix-cloudme",
-              "label": "🙋 Cloud Me"
+              "label": "🙋 Cloud Me",
+              "icon": "ic_world",
+              "emoji_only": true,
+              "tile_icon": "ic_pj_unix_cloudme",
+              "readme": {
+                "url": "https://github.com/diegonmarcos/cloud-me-___",
+                "repo": "https://github.com/diegonmarcos/cloud-me-___",
+                "views": [
+                  "html",
+                  "gh",
+                  "canvas",
+                  "md"
+                ],
+                "link": "https://github.com/diegonmarcos/cloud-me-___"
+              }
             }
           ]
         },
@@ -10473,6 +10515,13 @@
           "kind": "fleet_general"
         },
         {
+          "id": "configs_notifications",
+          "label": "Notifications",
+          "icon": "notifications",
+          "tab": "configs",
+          "kind": "fleet_notifications"
+        },
+        {
           "id": "configs_agents",
           "label": "Agents",
           "icon": "psychology",
@@ -10506,6 +10555,13 @@
           "icon": "sensors",
           "tab": "configs",
           "kind": "fleet_xray"
+        },
+        {
+          "id": "configs_remote",
+          "label": "Remote Control",
+          "icon": "devices",
+          "tab": "configs",
+          "kind": "fleet_remote"
         },
         {
           "id": "configs_about",

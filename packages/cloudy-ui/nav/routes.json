@@ -1545,6 +1545,15 @@
       "depth": 1
     },
     {
+      "path": "config/remote-control/",
+      "kind": "page",
+      "section": "config",
+      "page": [
+        "remote-control"
+      ],
+      "depth": 1
+    },
+    {
       "path": "config/app-about/",
       "kind": "page",
       "section": "config",
@@ -5783,6 +5792,17 @@
       "depth": 1
     },
     {
+      "path": "cloud-me/lnktree/pj-unix/pj-unix-webapps/",
+      "kind": "app-page",
+      "app": "cloud-me",
+      "section": "lnktree",
+      "page": [
+        "pj-unix",
+        "pj-unix-webapps"
+      ],
+      "depth": 2
+    },
+    {
       "path": "cloud-me/lnktree/pj-unix/pj-unix-superapp/",
       "kind": "app-page",
       "app": "cloud-me",
@@ -5794,13 +5814,13 @@
       "depth": 2
     },
     {
-      "path": "cloud-me/lnktree/pj-unix/pj-unix-cloudme/",
+      "path": "cloud-me/lnktree/pj-unix/pj-unix-linux/",
       "kind": "app-page",
       "app": "cloud-me",
       "section": "lnktree",
       "page": [
         "pj-unix",
-        "pj-unix-cloudme"
+        "pj-unix-linux"
       ],
       "depth": 2
     },
@@ -5812,6 +5832,17 @@
       "page": [
         "pj-unix",
         "pj-unix-cloudy"
+      ],
+      "depth": 2
+    },
+    {
+      "path": "cloud-me/lnktree/pj-unix/pj-unix-cloudme/",
+      "kind": "app-page",
+      "app": "cloud-me",
+      "section": "lnktree",
+      "page": [
+        "pj-unix",
+        "pj-unix-cloudme"
       ],
       "depth": 2
     },
@@ -17483,42 +17514,22 @@
       "section": "settings"
     },
     {
-      "path": "cloud-store/settings/sources/",
+      "path": "cloud-store/settings/data/",
       "kind": "app-page",
       "app": "cloud-store",
       "section": "settings",
       "page": [
-        "sources"
+        "data"
       ],
       "depth": 1
     },
     {
-      "path": "cloud-store/settings/adb/",
+      "path": "cloud-store/settings/phone/",
       "kind": "app-page",
       "app": "cloud-store",
       "section": "settings",
       "page": [
-        "adb"
-      ],
-      "depth": 1
-    },
-    {
-      "path": "cloud-store/settings/ai/",
-      "kind": "app-page",
-      "app": "cloud-store",
-      "section": "settings",
-      "page": [
-        "ai"
-      ],
-      "depth": 1
-    },
-    {
-      "path": "cloud-store/settings/notifications/",
-      "kind": "app-page",
-      "app": "cloud-store",
-      "section": "settings",
-      "page": [
-        "notifications"
+        "phone"
       ],
       "depth": 1
     },
@@ -17529,16 +17540,6 @@
       "section": "settings",
       "page": [
         "torrent"
-      ],
-      "depth": 1
-    },
-    {
-      "path": "cloud-store/settings/data/",
-      "kind": "app-page",
-      "app": "cloud-store",
-      "section": "settings",
-      "page": [
-        "data"
       ],
       "depth": 1
     },

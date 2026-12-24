@@ -5347,6 +5347,7 @@
               "agents-watchdog",
               "logcat",
               "xray-app",
+              "remote-control",
               "app-about",
               "battery",
               "data-usage",
@@ -5920,6 +5921,16 @@
             "id": "xray-app",
             "label": "X-Ray App",
             "icon": "ic_p_c3_health",
+            "hidden_on": [
+              "setup"
+            ],
+            "group": "Configs",
+            "subgroup": ""
+          },
+          {
+            "id": "remote-control",
+            "label": "Remote Control",
+            "icon": "ic_qs_cast",
             "hidden_on": [
               "setup"
             ],
@@ -11887,27 +11898,42 @@
               "icon": "ic_link_tile",
               "emoji_only": true,
               "separator_before": true,
+              "pages_generated_by": "data/regen-proj-row.py",
               "pages": [
                 {
+                  "id": "pj-unix-webapps",
+                  "label": "🌐 Cloudy-WebApps",
+                  "icon": "ic_world",
+                  "emoji_only": true,
+                  "tile_icon": "ic_pj_unix_webapps"
+                },
+                {
                   "id": "pj-unix-superapp",
-                  "label": "📱 SuperApp",
+                  "label": "📱 Cloudy-Android",
                   "icon": "ic_world",
                   "emoji_only": true,
                   "tile_icon": "ic_pj_unix_superapp"
                 },
                 {
-                  "id": "pj-unix-cloudme",
-                  "label": "🙋 Cloud-me",
+                  "id": "pj-unix-linux",
+                  "label": "🐧 Cloudy-Linux",
                   "icon": "ic_world",
                   "emoji_only": true,
-                  "tile_icon": "ic_pj_unix_cloudme"
+                  "tile_icon": "ic_pj_unix_linux"
                 },
                 {
                   "id": "pj-unix-cloudy",
-                  "label": "☁️ Cloudy",
+                  "label": "☁️ Cloudy-C3",
                   "icon": "ic_world",
                   "emoji_only": true,
                   "tile_icon": "ic_pj_unix_cloudy"
+                },
+                {
+                  "id": "pj-unix-cloudme",
+                  "label": "🙋 Cloud Me",
+                  "icon": "ic_world",
+                  "emoji_only": true,
+                  "tile_icon": "ic_pj_unix_cloudme"
                 }
               ]
             },
@@ -22101,34 +22127,19 @@
           "icon": "settings",
           "pages": [
             {
-              "id": "sources",
-              "label": "Sources",
-              "icon": "storage"
+              "id": "data",
+              "label": "Cloud",
+              "icon": "cloud"
             },
             {
-              "id": "adb",
-              "label": "ADB Shell",
-              "icon": "terminal"
-            },
-            {
-              "id": "ai",
-              "label": "AI",
-              "icon": "auto_awesome"
-            },
-            {
-              "id": "notifications",
-              "label": "Notifications",
-              "icon": "notifications"
+              "id": "phone",
+              "label": "Phone",
+              "icon": "phone"
             },
             {
               "id": "torrent",
               "label": "Torrent",
               "icon": "torrent"
-            },
-            {
-              "id": "data",
-              "label": "Data",
-              "icon": "storage"
             },
             {
               "id": "about",
