@@ -55,9 +55,9 @@ export function need(rel) {
 /** Directory listing (names) of <rel> in cloudy-u-android. */
 export function listDir(rel) {
   if (LOCAL) return execFileSync('ls', [join(LOCAL, rel)]).toString().split('\n').filter(Boolean);
-  const j = JSON.parse(execFileSync('gh', ['api', '--paginate', `repos/${REPO}/contents${rel ? `/${rel}` : ''}?ref=${REF}`, '--jq', '[.[].name]'],
-    { maxBuffer: 64 * 1024 * 1024 }).toString().replace(/\]\s*\[/g, ','));
-  return j;
+  const out = execFileSync('python3', [FETCH, `https://api.github.com/repos/${REPO}/contents${rel ? `/${rel}` : ''}?ref=${REF}`],
+    { maxBuffer: 64 * 1024 * 1024 });
+  return JSON.parse(out.toString()).map((e) => e.name);
 }
 
 /** Write (or, with --check, compare) a set of generated files. Returns the list of stale paths. */

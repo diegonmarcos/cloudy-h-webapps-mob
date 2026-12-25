@@ -3,7 +3,7 @@
 // regenerate resolves main's sha once, renders from it (CLOUD_U_ANDROID_REF) and passes it to test.yml (-f android_ref), whose drift
 // check reads the same sha. Checked against moving main, every Android push in between turned test.yml red, so the dists and the live
 // WebApps tiles stayed unpublished (12-22 17:40 to 12-23: the staleness job saw 12 h). Holds:
-//   1. scripts/lib/android-src.mjs reads the pinned ref in both gh calls (file read and dir listing), main when unset (stub gh on PATH);
+//   1. scripts/lib/android-src.mjs reads the pinned ref in both gh calls (file read and dir listing), main when unset (stub python3, i.e. cloud_ci_fetch, on PATH);
 //   2. regenerate.yml exports the resolved sha before Regenerate and passes it to test.yml;
 //   3. regenerate records the sha beside the data (packages/cloudy-ui/nav/android-ref.txt) only with a data change;
 //   4. test.yml's drift step reads the input, else the recorded sha, else main (a push run checks the same snapshot too).
@@ -18,9 +18,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const bad = [];
 const T = mkdtempSync(join(tmpdir(), 'refpin-'));
 mkdirSync(join(T, 'bin'));
-// the stub records every gh argument list and answers a file read with text, a listing with a JSON name array
-writeFileSync(join(T, 'bin', 'gh'), `#!/bin/sh\necho "$*" >> "${T}/calls"\ncase "$*" in *--jq*) echo '["a"]';; *) echo x;; esac\n`);
-chmodSync(join(T, 'bin', 'gh'), 0o755);
+// the stub stands for cloud_ci_fetch: it records every argument list and answers a file read with text, a listing with the contents API's JSON
+writeFileSync(join(T, 'bin', 'python3'), `#!/bin/sh\necho "$*" >> "${T}/calls"\ncase "$*" in *vnd.github.raw*) echo x;; *) echo '[{"name":"a"}]';; esac\n`);
+chmodSync(join(T, 'bin', 'python3'), 0o755);
 
 function refsSeen(lib, ref) {
   writeFileSync(join(T, 'calls'), '');
