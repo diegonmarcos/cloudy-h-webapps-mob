@@ -11,6 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { need, readRaw, emit, CHECK } from './lib/android-src.mjs';
 import { cssColor, cssAngle } from './lib/color.mjs';
+import { usedVars, prune } from './lib/used-vars.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SA = 'aa_cloud-superapp';
@@ -365,7 +366,7 @@ const cssValue = ({ type, value }) => {
 };
 const lines = keys.filter((k) => T[k].type !== 'string' || k.startsWith('type.family')).map((k) => `  ${cssName(k)}: ${cssValue(T[k])};`);
 const themeBlocks = themeIds.map((id) => `[data-theme='${id}'] {\n${ROLES.map((r) => `  --role-${r.replace(/_/g, '-')}: var(${cssName(`color.theme.${id}.${r}`)});`).join('\n')}\n}`);
-const css = `/* ${HEADER} */\n:root {\n${lines.join('\n')}\n}\n/* the palette ROLES of the active launcher theme (html[data-theme]) */\n${themeBlocks.join('\n')}\n`;
+const css = `/* ${HEADER} */\n:root {\n${prune(lines, usedVars(root), themeBlocks.join('\n')).join('\n')}\n}\n/* the palette ROLES of the active launcher theme (html[data-theme]) */\n${themeBlocks.join('\n')}\n`;
 
 const nested = {};
 for (const k of keys) {

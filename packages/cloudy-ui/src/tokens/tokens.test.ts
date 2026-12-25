@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import data from '../../tokens/tokens.json';
+// @ts-expect-error plain .mjs helper of the generator
+import { usedVars, prune } from '../../../../scripts/lib/used-vars.mjs';
 import { tokens, THEME_IDS, PALETTE_ROLES, TOKEN_COUNT } from '../../tokens/tokens';
 
 // The numbers below are the Android literals the plan cites (#1320 C.1), restated ON PURPOSE: the generator reads them
@@ -49,11 +51,26 @@ describe('tokens.json', () => {
   it('shell geometry = dimens.xml', () => {
     expect(tokens.shell).toEqual({ shell_top_row_margin: 26, shell_top_inset: 90, action_bar_size: 64 });
   });
-  it('tokens.css declares a custom property per non-string token', async () => {
+  it('tokens.css declares the custom properties the web reads', async () => {
     const { readFileSync } = await import('node:fs');
     const css = readFileSync(new URL('../../tokens/tokens.css', import.meta.url), 'utf8');
     expect(css).toContain('--nav-pill-inset: 6px;');
     expect(css).toContain("[data-theme='cloud'] {");
     expect(css).toContain('--role-accent: var(--color-theme-cloud-accent);');
+  });
+  it('tokens.css declares no property nobody reads, and every token the sources name (#2438)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { fileURLToPath } = await import('node:url');
+    const css = readFileSync(new URL('../../tokens/tokens.css', import.meta.url), 'utf8');
+    const used: Set<string> = usedVars(fileURLToPath(new URL('../../../../', import.meta.url)));
+    const declared = new Set([...css.matchAll(/^ {2}(--(?!role-)[\w-]+):/gm)].map((m) => m[1]));
+    expect([...declared].filter((v) => !used.has(v) && !css.includes(`var(${v})`))).toEqual([]);
+    const name = (k: string) => '--' + k.replace(/[._]/g, '-').replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+    const tokenVars = Object.entries(T).filter(([k, e]) => e.type !== 'string' || k.startsWith('type.family')).map(([k]) => name(k));
+    expect(tokenVars.filter((v) => used.has(v) && !declared.has(v))).toEqual([]);
+  });
+  it('the generator drops an unread property and keeps a read one (mutation.yml token-prune)', () => {
+    const lines = ['  --a: 1px;', '  --a-b: 2px;', '  --c: 3px;'];
+    expect(prune(lines, new Set(['--a']), '--role-x: var(--c);')).toEqual(['  --a: 1px;', '  --c: 3px;']);
   });
 });
