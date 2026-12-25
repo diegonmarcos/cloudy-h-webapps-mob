@@ -12,6 +12,8 @@ describe('section deep links', () => {
     expect(sections.length).toBeGreaterThan(0);
     const links = (routes.routes as { path: string; of?: string; label?: string }[]).filter((r) => r.of === of);
     for (const d of sections) expect(links.find((r) => r.path.endsWith(`/${d.id}/`))?.label, d.id).toBe(d.label);
-    expect(links.map((r) => r.path)).toContain(`${of}plan/culinary/`);
+    // the new paths and the ones the page had under the removed Trackers container
+    for (const p of [of, 'cloud-me/pers/trackers-top/trk-health/']) expect(links.map((r) => r.path)).toContain(`${p}plan/culinary/`);
+    for (const d of sections) expect(links.filter((r) => r.path.endsWith(`/${d.id}/`)).length, d.id).toBe(2);
   });
 });

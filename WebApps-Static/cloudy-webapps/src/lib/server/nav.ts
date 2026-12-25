@@ -354,9 +354,10 @@ function pagePaths(prefix: string, pages: APage[] | undefined, out = new Map<str
   return out;
 }
 export function appView(base: string, path: string): AppView | null {
-  // #2439 a section deep link renders its page, titled with the section
-  const link = ROUTES.find((r) => r.path === path);
-  if (link?.of) { const v = appView(base, link.of); return v && { ...v, path, title: `${link.label} · ${v.title}` }; }
+  // #2439 a section deep link renders its page, titled with the section. The catch-all's rest param keeps the URL's trailing slash,
+  // so the prerender asks for `<route>//`: compare the normalised path.
+  const link = ROUTES.find((r) => r.path === path.replace(/\/+$/, '/'));
+  if (link?.of) { const v = appView(base, link.of); return v && { ...v, path: link.path, title: `${link.label} · ${v.title}` }; }
   const parts = path.split('/').filter(Boolean);
   const app = APPS.find((a) => a.id === parts[0]);
   if (!app) return null;
