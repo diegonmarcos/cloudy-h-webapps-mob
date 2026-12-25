@@ -108,8 +108,9 @@ type A = { id: string; sections: unknown[]; nav_ui?: { mode?: string } | null; c
 const apps = (nav as unknown as { apps: A[] }).apps;
 describe('every app offers Configs > UI', () => {
   // Android's nav-shape.json::nav_ui.pending: the apps whose chrome is not the shared scaffold yet. The web FleetShell draws the entry for all of them.
-  const PENDING = ['cloud-camera', 'cloud-code', 'cloud-superapp', 'cloud-vault', 'cloud-wallet'];
-  it('every fleet app with sections lists nav_ui in configs_ui (the pending ones are the named five)', () => {
+  // #2275 the three single-screen C3 apps declare their page(s) for the web build's parity gate and draw no nav (nav-shape.json::exempt).
+  const PENDING = ['c3-morpheus', 'c3-watchdog', 'c3-watchtower', 'cloud-camera', 'cloud-code', 'cloud-superapp', 'cloud-vault', 'cloud-wallet'];
+  it('every fleet app with sections lists nav_ui in configs_ui (the pending ones are the named ones)', () => {
     const withNav = apps.filter((a) => a.sections.length);
     expect(withNav.length).toBeGreaterThan(20);
     const missing = withNav.filter((a) => !(a.configs_ui ?? []).includes('nav_ui')).map((a) => a.id).sort();
