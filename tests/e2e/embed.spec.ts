@@ -111,7 +111,7 @@ test('?embed=1 cloud/webapps: every group and tile of the page before be29f1cab 
     else { grey++; await expect(tile, `${t.label} grey`).toHaveAttribute('aria-disabled', 'true'); await expect(tile, `${t.label} inert`).not.toHaveAttribute('href', /.+/); }
   }
   expect(live).toBeGreaterThan(10);
-  expect(grey).toBeGreaterThan(5);
+  expect(grey).toBe(0);   // #2275 every app tile of Cloud > Apps has a published web build now; an unbuilt one must be declared here
   const hrefs = await page.locator('[data-tile]').evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).getAttribute('href')));
   for (const a of WASM) expect(hrefs).toContain(`https://diegonmarcos.github.io/cloud-web/apps/${a.wasm}/`);
   expect(hrefs.some((h) => h?.includes('cloud-account'))).toBe(false);

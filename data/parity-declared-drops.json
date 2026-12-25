@@ -346,6 +346,10 @@
   {
    "prefix": "actions/quick-actions/",
    "reason": "#2148 Cloud SuperApp > Actions page is now two rows of sub pages (actions/act-all, act-modes, act-modes-all, act-sandboxes, act-themes, act-battery, act-security, act-ui, act-network, act-others; SuperApp declaration); the single quick-actions page left"
-  }
+  },
+  {"prefix": "cloud-store/settings/adb/", "reason": "#2271 (cloudy-u-android 1f420ecaa5): the Cloud Store declaration removed its Sources, ADB Shell and AI sections; the site mirrors that declaration"},
+  {"prefix": "cloud-store/settings/ai/", "reason": "#2271 (cloudy-u-android 1f420ecaa5): the Cloud Store declaration removed its Sources, ADB Shell and AI sections; the site mirrors that declaration"},
+  {"prefix": "cloud-store/settings/notifications/", "reason": "#2271 (cloudy-u-android 1f420ecaa5): the Store's Notifications page became the Notifications tab of the default Configs row; the site mirrors the Store's own pages"},
+  {"prefix": "cloud-store/settings/sources/", "reason": "#2271 (cloudy-u-android 1f420ecaa5): the Cloud Store declaration removed its Sources, ADB Shell and AI sections; the site mirrors that declaration"}
  ]
 }
