@@ -7,7 +7,7 @@ jobs:
   bump:
     runs-on: ubuntu-latest
     env:
-      TOKEN: ${{ secrets.PAGES_BUMP_TOKEN }}
+      TOKEN: ${{ secrets.GH_TOKEN_REPO }}
     steps:
       - name: Dispatch bump to diegonmarcos.github.io
         if: env.TOKEN != ''
@@ -15,6 +15,6 @@ jobs:
           curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/diegonmarcos/diegonmarcos.github.io/dispatches \
             -d '{"event_type":"cloud-webapps-bump","client_payload":{"sha":"${{ github.sha }}"}}'
-      - name: Skipped (no PAGES_BUMP_TOKEN)
+      - name: Skipped (no GH_TOKEN_REPO)
         if: env.TOKEN == ''
-        run: echo "PAGES_BUMP_TOKEN not set; Pages pin not bumped"
+        run: echo "GH_TOKEN_REPO not set; Pages pin not bumped"
