@@ -6935,7 +6935,18 @@
               "icon": "ic_robot",
               "group": "Infra",
               "link": "page:ops",
-              "link_label": "Open the Obsv tab"
+              "link_label": "Open the Obsv tab",
+              "services": [
+                {
+                  "id": "prj-capital-finterm_svc_infra-obs-ntfy",
+                  "label": "Notify",
+                  "stack": "infra-obs_ntfy",
+                  "group": "Infra",
+                  "select": {
+                    "dir": "infra-obs_ntfy"
+                  }
+                }
+              ]
             }
           ]
         },

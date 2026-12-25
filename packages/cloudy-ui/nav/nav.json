@@ -15242,6 +15242,79 @@
                       "icon": "ic_robot",
                       "kind": "link",
                       "link": "page:ops"
+                    },
+                    {
+                      "id": "prj-capital-finterm_svc_infra-obs-ntfy",
+                      "label": "Notify",
+                      "icon": "ic_p_c3_workflows",
+                      "project": "pj-unix-cloudy",
+                      "names": [
+                        "github-rss",
+                        "ntfy",
+                        "rss-gateway",
+                        "syslog-bridge"
+                      ],
+                      "stack": "infra-obs_ntfy",
+                      "group": "Infra",
+                      "select": {
+                        "dir": "infra-obs_ntfy"
+                      },
+                      "tile_icon": "ic_row_notifications",
+                      "pages": [
+                        {
+                          "id": "prj-capital-finterm_svc_infra-obs-ntfy_docs",
+                          "label": "Docs",
+                          "icon": "info",
+                          "kind": "svc_docs",
+                          "names": [
+                            "github-rss",
+                            "ntfy",
+                            "rss-gateway",
+                            "syslog-bridge"
+                          ],
+                          "project": "pj-unix-cloudy"
+                        },
+                        {
+                          "id": "prj-capital-finterm_svc_infra-obs-ntfy_containers",
+                          "label": "Containers",
+                          "icon": "ic_p_c3_stack",
+                          "names": [
+                            "github-rss",
+                            "ntfy",
+                            "rss-gateway",
+                            "syslog-bridge"
+                          ],
+                          "project": "pj-unix-cloudy",
+                          "pages": [
+                            {
+                              "id": "prj-capital-finterm_svc_infra-obs-ntfy_containers_table",
+                              "label": "Table",
+                              "icon": "ic_link_tile",
+                              "kind": "svc_table",
+                              "names": [
+                                "github-rss",
+                                "ntfy",
+                                "rss-gateway",
+                                "syslog-bridge"
+                              ],
+                              "project": "pj-unix-cloudy"
+                            },
+                            {
+                              "id": "prj-capital-finterm_svc_infra-obs-ntfy_containers_graphic",
+                              "label": "Graphic",
+                              "icon": "ic_p_c3_stack",
+                              "kind": "svc_graphic",
+                              "names": [
+                                "github-rss",
+                                "ntfy",
+                                "rss-gateway",
+                                "syslog-bridge"
+                              ],
+                              "project": "pj-unix-cloudy"
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
@@ -15739,17 +15812,6 @@
                       "project": "pj-capital-finterm",
                       "pages": [
                         {
-                          "id": "prj-capital-finterm_svc_infra-obs-ntfy_docs",
-                          "label": "ntfy",
-                          "icon": "ic_p_c3_workflows",
-                          "kind": "svc_docs",
-                          "names": [
-                            "github-rss",
-                            "rss-gateway"
-                          ],
-                          "project": "pj-capital-finterm"
-                        },
-                        {
                           "id": "prj-capital-finterm_svc_user-fin-fin-api_docs",
                           "label": "fin-api",
                           "icon": "ic_p_c3_workflows",
@@ -15766,54 +15828,6 @@
                           "kind": "svc_docs",
                           "names": [
                             "news-gdelt"
-                          ],
-                          "project": "pj-capital-finterm"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "id": "prj-capital-finterm_svc_infra-obs-ntfy",
-                  "label": "ntfy",
-                  "icon": "ic_p_c3_workflows",
-                  "project": "pj-capital-finterm",
-                  "names": [
-                    "github-rss",
-                    "rss-gateway"
-                  ],
-                  "stack": "infra-obs_ntfy",
-                  "tile_icon": "ic_row_notifications",
-                  "pages": [
-                    {
-                      "id": "prj-capital-finterm_svc_infra-obs-ntfy_containers",
-                      "label": "Containers",
-                      "icon": "ic_p_c3_stack",
-                      "names": [
-                        "github-rss",
-                        "rss-gateway"
-                      ],
-                      "project": "pj-capital-finterm",
-                      "pages": [
-                        {
-                          "id": "prj-capital-finterm_svc_infra-obs-ntfy_containers_table",
-                          "label": "Table",
-                          "icon": "ic_link_tile",
-                          "kind": "svc_table",
-                          "names": [
-                            "github-rss",
-                            "rss-gateway"
-                          ],
-                          "project": "pj-capital-finterm"
-                        },
-                        {
-                          "id": "prj-capital-finterm_svc_infra-obs-ntfy_containers_graphic",
-                          "label": "Graphic",
-                          "icon": "ic_p_c3_stack",
-                          "kind": "svc_graphic",
-                          "names": [
-                            "github-rss",
-                            "rss-gateway"
                           ],
                           "project": "pj-capital-finterm"
                         }
@@ -18192,8 +18206,8 @@
               "pages": [
                 "topo_psvc_all",
                 "topo_psvc_prj-unix-superapp_svc_infra-api-cloud-superapp-mcp_containers_graphic",
-                "topo_psvc_prj-unix-cloudme_svc_infra-api-cloud-me-api_containers_graphic",
                 "topo_psvc_prj-capital-finterm_svc_infra-obs-ntfy_containers_graphic",
+                "topo_psvc_prj-unix-cloudme_svc_infra-api-cloud-me-api_containers_graphic",
                 "topo_psvc_prj-capital-finterm_svc_user-fin-fin-api_containers_graphic",
                 "topo_psvc_prj-capital-finterm_svc_user-news-news-gdelt_containers_graphic"
               ]
@@ -18442,17 +18456,17 @@
             },
             {
               "id": "topo_psvc_prj-unix-superapp_svc_infra-api-cloud-superapp-mcp_containers_graphic",
-              "label": "Unix_SuperApp cloud-superapp-mcp",
-              "icon": "ic_p_c3_stack"
-            },
-            {
-              "id": "topo_psvc_prj-unix-cloudme_svc_infra-api-cloud-me-api_containers_graphic",
-              "label": "Unix_Cloud-me cloud-me-api",
+              "label": "Unix_Cloudy-Android cloud-superapp-mcp",
               "icon": "ic_p_c3_stack"
             },
             {
               "id": "topo_psvc_prj-capital-finterm_svc_infra-obs-ntfy_containers_graphic",
-              "label": "Capital_FinTerm ntfy",
+              "label": "Unix_Cloudy-C3 Notify",
+              "icon": "ic_p_c3_stack"
+            },
+            {
+              "id": "topo_psvc_prj-unix-cloudme_svc_infra-api-cloud-me-api_containers_graphic",
+              "label": "Unix_Cloud Me cloud-me-api",
               "icon": "ic_p_c3_stack"
             },
             {
