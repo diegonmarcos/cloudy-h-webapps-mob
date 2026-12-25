@@ -63,16 +63,24 @@ jobs:
           gh workflow run test.yml -f android_ref="$CLOUD_U_ANDROID_REF"
           gh workflow run bump-desk.yml   # #2439: the data lives in packages/cloudy-ui
   # #2212 P5 staleness guard: the LIVE Cloud > WebApps tiles (build sha/date) vs the latest published wasm builds; red past one cycle (+ deploy allowance)
+  # #2441 the run that finds them stale publishes them first (scripts/publish-live.sh), then checks
   staleness:
     if: always()
     needs: regenerate
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 55   # two test.yml runs at worst
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Publish a stale live page (dists, then the Pages mirror)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN_REPO: ${{ secrets.GH_TOKEN_REPO }}
+        run: bash scripts/publish-live.sh
       - name: Live WebApps tiles vs published wasm builds
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/test-wasm-staleness.mjs

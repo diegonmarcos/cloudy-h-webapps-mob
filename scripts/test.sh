@@ -34,4 +34,5 @@ node scripts/test-android-ref-pin.mjs
 node scripts/test-cloud-search.mjs
 node scripts/gen-wasm-builds.mjs --check
 bash scripts/test-commit-dists.sh
+bash scripts/test-publish-live.sh
 echo "cloud-webapps tests green"
