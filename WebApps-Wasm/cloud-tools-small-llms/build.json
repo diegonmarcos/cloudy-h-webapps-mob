@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-tools-small-llms.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "f25a830f",
-  "date": "2026-12-25T11:38:20Z",
+  "sha": "6854159d",
+  "date": "2026-12-25T12:28:32Z",
   "page": "/cloud-web/apps/cloud-tools-small-llms/"
 }

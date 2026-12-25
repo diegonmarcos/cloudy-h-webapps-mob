@@ -3509,22 +3509,45 @@
         "favourites_bar": [
           {
             "title": "Cloud Search",
-            "url": "https://search.diegonmarcos.com",
-            "icon": "page"
+            "url": "https://search.diegonmarcos.com"
           },
           {
-            "title": "DuckDuckGo",
-            "url": "https://duckduckgo.com",
-            "icon": "https://duckduckgo.com/favicon.ico"
+            "title": "Cloud WebApps",
+            "url": "https://diegonmarcos.github.io/cloud-webapps/"
           },
           {
-            "title": "Qwant",
-            "url": "https://www.qwant.com"
+            "title": "Linktree",
+            "url": "https://linktree.diegonmarcos.com"
           },
           {
-            "title": "Google",
-            "url": "https://www.google.com",
-            "icon": "https://www.google.com/favicon.ico"
+            "title": "Search",
+            "glyph": "search",
+            "items": [
+              {
+                "title": "DuckDuckGo",
+                "url": "https://duckduckgo.com",
+                "icon": "https://duckduckgo.com/favicon.ico"
+              },
+              {
+                "title": "Qwant",
+                "url": "https://www.qwant.com"
+              },
+              {
+                "title": "Google",
+                "url": "https://www.google.com",
+                "icon": "https://www.google.com/favicon.ico"
+              }
+            ]
+          },
+          {
+            "title": "Weby",
+            "glyph": "grid",
+            "menu": "weby"
+          },
+          {
+            "title": "Cloudy",
+            "glyph": "cloud",
+            "menu": "cloudy"
           }
         ],
         "default_pinned_tabs": [
@@ -3598,7 +3621,7 @@
           {
             "key": "restore_tabs_on_start",
             "type": "bool",
-            "default": false,
+            "default": true,
             "label": "Reopen last tab on launch",
             "section": "browsing",
             "class": "config",

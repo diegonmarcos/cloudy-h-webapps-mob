@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-wiki.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "c5db8378",
-  "date": "2026-12-25T11:41:04Z",
+  "sha": "4ec792a7",
+  "date": "2026-12-25T12:22:01Z",
   "page": "/cloud-web/apps/cloud-wiki/"
 }

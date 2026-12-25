@@ -152,6 +152,11 @@
   --fleet-bottom-dot-bottom: 3px;
   --fleet-bottom-dot-gap: 5px;
   --fleet-bottom-dot-on-scale: 1.15;
+  --fleet-bottom-emphasis-bubble: 56px;
+  --fleet-bottom-emphasis-bubble-collapsed: 44px;
+  --fleet-bottom-emphasis-icon: 28px;
+  --fleet-bottom-emphasis-raise: 22px;
+  --fleet-bottom-emphasis-ring: 3px;
   --fleet-bottom-expanded-name: 11px;
   --fleet-bottom-expanded-name-room: 16px;
   --fleet-bottom-expanded-pad: 8px;

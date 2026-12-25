@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-dialer.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "234d924f",
-  "date": "2026-12-25T11:30:39Z",
+  "sha": "0a92a603",
+  "date": "2026-12-25T12:25:54Z",
   "page": "/cloud-web/apps/cloud-dialer/"
 }

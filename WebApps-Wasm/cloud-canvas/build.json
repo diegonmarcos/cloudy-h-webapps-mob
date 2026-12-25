@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-canvas.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "01bf3d3d",
-  "date": "2026-12-25T11:43:49Z",
+  "sha": "8506a181",
+  "date": "2026-12-25T12:21:56Z",
   "page": "/cloud-web/apps/cloud-canvas/"
 }

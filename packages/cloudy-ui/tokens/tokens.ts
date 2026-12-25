@@ -220,6 +220,11 @@ export const tokens = {
       "DOT_BOTTOM": 3,
       "DOT_GAP": 5,
       "DOT_ON_SCALE": 1.15,
+      "EMPHASIS_BUBBLE": 56,
+      "EMPHASIS_BUBBLE_COLLAPSED": 44,
+      "EMPHASIS_ICON": 28,
+      "EMPHASIS_RAISE": 22,
+      "EMPHASIS_RING": 3,
       "EXPANDED_NAME": 11,
       "EXPANDED_NAME_ROOM": 16,
       "EXPANDED_PAD": 8,
@@ -591,4 +596,4 @@ export type Tokens = typeof tokens;
 export const THEME_IDS = ["cloud","cloud_minimalist_black"] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 export const PALETTE_ROLES = ["window","surface","surface_selected","text_primary","text_secondary","accent","hairline","tile_ink"] as const;
-export const TOKEN_COUNT = 427;
+export const TOKEN_COUNT = 432;

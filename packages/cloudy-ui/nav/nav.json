@@ -21146,6 +21146,7 @@
         "scrapers",
         "research",
         "cgc",
+        "websearch",
         "image",
         "video",
         "models3d"
@@ -21277,6 +21278,13 @@
               "icon": "hub"
             }
           ]
+        },
+        {
+          "id": "websearch",
+          "label": "Search",
+          "icon": "search",
+          "background": "theme",
+          "center_emphasis": true
         },
         {
           "id": "image",
