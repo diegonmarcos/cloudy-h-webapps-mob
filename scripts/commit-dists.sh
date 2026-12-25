@@ -4,7 +4,7 @@
 # conflicts: then the newer run publishes.
 set -euo pipefail
 sha="${GITHUB_SHA:?}"
-dists=(sites/cloudy-webapps/dist sites/cloudy-c3/dist)
+dists=(WebApps-Static/cloudy-webapps/dist WebApps-Static/cloudy-c3/dist)
 msg="auto: rebuild dists from ${sha::9} [skip ci]"
 git add "${dists[@]}" package-lock.json tests/visual/__screenshots__
 if git diff --cached --quiet; then echo "dists current"; exit 0; fi

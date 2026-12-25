@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // CI-only static server that lays the committed dists out exactly as GitHub Pages publishes them:
 //   /cloud-webapps/<slug>/  -> services/<slug>/dist   (service fallback pages win, as on Pages)
-//   /cloud-webapps/...      -> sites/cloudy-webapps/dist
-//   /cloudy-c3/...          -> sites/cloudy-c3/dist
+//   /cloud-webapps/...      -> WebApps-Static/cloudy-webapps/dist
+//   /cloudy-c3/...          -> WebApps-Static/cloudy-c3/dist
 // Unknown paths get the matching site's 404.html with status 404. Never run locally (owner rule: CI builds only).
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
@@ -14,8 +14,8 @@ const port = Number(process.env.PORT || 4173);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 const MOUNTS = [
   ['/cloud-webapps/', (rest) => { const slug = rest.split('/')[0]; const d = join(root, 'services', slug, 'dist'); return slug && existsSync(d) ? [d, rest.slice(slug.length + 1)] : null; }],
-  ['/cloud-webapps/', (rest) => [join(root, 'sites/cloudy-webapps/dist'), rest]],
-  ['/cloudy-c3/', (rest) => [join(root, 'sites/cloudy-c3/dist'), rest]],
+  ['/cloud-webapps/', (rest) => [join(root, 'WebApps-Static/cloudy-webapps/dist'), rest]],
+  ['/cloudy-c3/', (rest) => [join(root, 'WebApps-Static/cloudy-c3/dist'), rest]],
 ];
 function resolveFile(dir, rest) {
   const p = normalize(join(dir, decodeURIComponent(rest)));

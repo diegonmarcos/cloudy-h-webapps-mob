@@ -27,7 +27,7 @@ describe('embed layout', () => {
     }
   });
   it('Cloud > WebApps is the WHOLE Cloud > Apps page with the former Kotlin/Wasm pages row merged into the tiles (#2212), never narrowed (field parity against be29f1cab^)', () => {
-    const src = readFileSync(join(root, 'sites/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
+    const src = readFileSync(join(root, 'WebApps-Static/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
     expect(src).toContain("page.id === 'webapps') return { groups: webappsGroups(base) }");
     expect(src).toContain('${WASM_BASE}/${w}/');
     // #2212 the separate Kotlin/Wasm pages row is gone: its tiles live in their own groups with a wasm badge, every wasm page stays one tap away
@@ -71,9 +71,9 @@ describe('embed layout', () => {
   it('#2212 P5 every published wasm build has a sha and a date, the tile carries them and the merge dropped no field', () => {
     const wb = overlay.web_builds as { published_extra: string[]; retired: string[] };
     const slugs = [...new Set(nav.apps.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => a.id).concat(wb.published_extra))];
-    const builds = (JSON.parse(readFileSync(join(root, 'data/wasm-builds.json'), 'utf8')) as { builds: Record<string, { sha: string | null; date: string | null }> }).builds;
+    const builds = (JSON.parse(readFileSync(join(root, 'WebApps-Wasm/wasm-builds.json'), 'utf8')) as { builds: Record<string, { sha: string | null; date: string | null }> }).builds;
     for (const s of slugs) { expect(builds[s]?.sha, `${s} sha`).toMatch(/^[0-9a-f]{8}$/); expect(builds[s]?.date, `${s} date`).toBeTruthy(); }
-    const src = readFileSync(join(root, 'sites/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
+    const src = readFileSync(join(root, 'WebApps-Static/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
     // field parity: the wasm tile is the Cloud > Apps tile itself (every field spread), plus href/external/badge/build only
     expect(src).toContain("{ ...t, href: `${WASM_BASE}/${w}/`, external: true, grey: false, badge: 'wasm', build:");
     const tiles = readFileSync(join(root, 'packages/cloudy-ui/src/shell/Tiles.svelte'), 'utf8');

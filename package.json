@@ -5,10 +5,10 @@
   "description": "cloudy-webapps (SuperApp mobile/tablet mimic, base /cloud-webapps) + cloudy-c3 (control centre, base /cloudy-c3) on one @cloudy/ui package (#1320).",
   "workspaces": [
     "packages/*",
-    "sites/*"
+    "WebApps-Static/*"
   ],
   "scripts": {
-    "build": "npm run build -w sites/cloudy-webapps && npm run build -w sites/cloudy-c3",
+    "build": "npm run build -w WebApps-Static/cloudy-webapps && npm run build -w WebApps-Static/cloudy-c3",
     "test:unit": "vitest run",
     "test:e2e": "playwright test -c tests/playwright.config.ts",
     "budget": "node scripts/budget.mjs"

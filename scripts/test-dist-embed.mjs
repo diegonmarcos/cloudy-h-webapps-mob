@@ -5,7 +5,7 @@
 // Includes a mutation: the same check on the CSS with the rule removed must fail.
 import { execSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
-const dir = 'sites/cloudy-webapps/dist/_app/immutable/assets';
+const dir = 'WebApps-Static/cloudy-webapps/dist/_app/immutable/assets';
 const committed = process.argv.includes('--committed');
 const css = committed
   ? execSync(`git ls-tree -r --name-only HEAD ${dir}`, { encoding: 'utf8' }).split('\n').filter((f) => f.endsWith('.css')).map((f) => execSync(`git show HEAD:${f}`, { encoding: 'utf8' })).join('\n')

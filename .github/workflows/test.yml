@@ -1,7 +1,7 @@
 # cloudy-h-webapps-mob CI (#1320). Builds run here only (owner rule: no local npm/Gradle).
 #  legacy : scripts/test.sh (service fallback pages, shared nav, redirects) + vendored-data drift
 #  unit   : Vitest (packages/*, scripts/*)
-#  build  : both SvelteKit sites (adapter-static) -> sites/<site>/dist, budgets
+#  build  : both SvelteKit sites (adapter-static) -> WebApps-Static/<site>/dist, budgets
 #  e2e    : Playwright phone 412x915 + tablet 1280x800 / 800x1280 against the dists laid out as Pages serves them
 #  dist   : dist is committed code (rule 12). On a push to main the fresh dists (and the lockfile) are committed
 #           back when they differ, then the Pages mirror is bumped.
@@ -46,9 +46,9 @@ jobs:
           npm run sync --workspaces --if-present
           : > "$RUNNER_TEMP/tsc.txt"
           for site in cloudy-webapps cloudy-c3; do
-            ( npx --no-install tsc --noEmit -p "sites/$site/tsconfig.json" --pretty false ) > "$RUNNER_TEMP/tsc-$site.txt" 2>&1 || true
+            ( npx --no-install tsc --noEmit -p "WebApps-Static/$site/tsconfig.json" --pretty false ) > "$RUNNER_TEMP/tsc-$site.txt" 2>&1 || true
             # a crashed tool is red, never a silent pass: tsc prints TS diagnostics or nothing; any other output is a failure to run
-            if grep -v -E "^(sites|packages)/.*error TS[0-9]+|^ " "$RUNNER_TEMP/tsc-$site.txt" | grep -q .; then
+            if grep -v -E "^(WebApps-Static|packages)/.*error TS[0-9]+|^ " "$RUNNER_TEMP/tsc-$site.txt" | grep -q .; then
               echo "::error::tsc did not run cleanly for $site"; tail -20 "$RUNNER_TEMP/tsc-$site.txt"; exit 1
             fi
             sed "s#^#$site #" "$RUNNER_TEMP/tsc-$site.txt" >> "$RUNNER_TEMP/tsc.txt"
@@ -59,7 +59,7 @@ jobs:
           for l in open(sys.argv[1]):
               m = re.match(r"^(\S+) \S+: error (TS\d+):", l)
               if m:
-                  out.append({"file": "sites/" + m.group(1), "code": m.group(2)})
+                  out.append({"file": "WebApps-Static/" + m.group(1), "code": m.group(2)})
           json.dump(out, open(sys.argv[2], "w"))
           print("tsc findings:", len(out))
           PY
@@ -109,6 +109,8 @@ jobs:
         run: node scripts/test-routes.mjs
       - name: Every old URL lands on a served page (redirect map + stubs)
         run: node scripts/test-old-urls.mjs
+      - name: URL parity - every published URL is still served by the WebApps-Static layout, mutants red (#2371)
+        run: node scripts/test-url-parity.mjs
       - name: Dist freshness - the built dist carries the embed rule that hides the page tab row (+ mutation)
         run: node scripts/test-dist-embed.mjs
       - name: No credential shapes in the published dists
@@ -126,6 +128,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BASELINE_BLOCKING: '1'
         run: node scripts/compare-baseline.mjs
+      - name: Live - every published URL and https://search.diegonmarcos.com answer (daily run only, #2371)
+        if: github.event_name == 'schedule'
+        run: node scripts/test-url-parity.mjs --live && node scripts/test-cloud-search.mjs --live
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4

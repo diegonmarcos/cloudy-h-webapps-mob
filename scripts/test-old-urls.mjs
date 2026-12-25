@@ -14,10 +14,10 @@ const urls = readFileSync(join(root, 'scripts/old-urls.txt'), 'utf8').split('\n'
 /** a new absolute path -> the dist file Pages would serve for it */
 const served = (p) => {
   let m;
-  if ((m = /^\/cloudy-c3\/(.*)$/.exec(p))) return join(root, 'sites/cloudy-c3/dist', m[1], 'index.html');
+  if ((m = /^\/cloudy-c3\/(.*)$/.exec(p))) return join(root, 'WebApps-Static/cloudy-c3/dist', m[1], 'index.html');
   if ((m = /^\/cloud-webapps\/(.*)$/.exec(p))) {
     const svc = join(root, 'services', m[1].split('/')[0], 'dist/index.html');
-    return m[1] && existsSync(svc) ? svc : join(root, 'sites/cloudy-webapps/dist', m[1], 'index.html');
+    return m[1] && existsSync(svc) ? svc : join(root, 'WebApps-Static/cloudy-webapps/dist', m[1], 'index.html');
   }
   return null;
 };

@@ -1,13 +1,13 @@
 {
- "_doc": "#2208 P1c: shrink-only tsc --noEmit baseline per site ({sites/<site>|TScode: count}); learned from the first CI run (50469388450), then only lowered.",
- "sites/cloudy-c3|TS18048": 4,
- "sites/cloudy-c3|TS2322": 2,
- "sites/cloudy-c3|TS2677": 1,
- "sites/cloudy-c3|TS5097": 3,
- "sites/cloudy-c3|TS7031": 1,
- "sites/cloudy-webapps|TS18048": 4,
- "sites/cloudy-webapps|TS2322": 2,
- "sites/cloudy-webapps|TS2677": 1,
- "sites/cloudy-webapps|TS5097": 3,
- "sites/cloudy-webapps|TS7031": 4
+ "_doc": "#2208 P1c: shrink-only tsc --noEmit baseline per site ({WebApps-Static/<site>|TScode: count}); learned from the first CI run (50469388450), then only lowered.",
+ "WebApps-Static/cloudy-c3|TS18048": 4,
+ "WebApps-Static/cloudy-c3|TS2322": 2,
+ "WebApps-Static/cloudy-c3|TS2677": 1,
+ "WebApps-Static/cloudy-c3|TS5097": 3,
+ "WebApps-Static/cloudy-c3|TS7031": 1,
+ "WebApps-Static/cloudy-webapps|TS18048": 4,
+ "WebApps-Static/cloudy-webapps|TS2322": 2,
+ "WebApps-Static/cloudy-webapps|TS2677": 1,
+ "WebApps-Static/cloudy-webapps|TS5097": 3,
+ "WebApps-Static/cloudy-webapps|TS7031": 4
 }

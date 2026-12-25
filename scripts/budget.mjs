@@ -25,7 +25,7 @@ const kb = (n) => (n / 1024).toFixed(2) + ' kB';
 let bad = 0;
 for (const site of ['cloudy-webapps', 'cloudy-c3']) {
   Object.assign(LIMIT, LIMITS[site]);
-  const dist = join(root, 'sites', site, 'dist');
+  const dist = join(root, 'WebApps-Static', site, 'dist');
   if (!existsSync(join(dist, 'index.html'))) { console.error(`FAIL ${site}: no dist/index.html (build first)`); bad++; continue; }
   const html = readFileSync(join(dist, 'index.html'), 'utf8');
   const base = /href="([^"]*?)\/_app\//.exec(html)?.[1] ?? '';

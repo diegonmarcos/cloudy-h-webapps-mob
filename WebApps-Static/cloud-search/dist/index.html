@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patchbay search engine</title>
+<meta name="claude:search" content="Clickable design for a personal metasearch engine with three modes: Search, News and AGI. In each one you patch cables from your query into search engines, scrapers or AI models, then read merged pages, images, video, spinnable 3D models, a source icon grid, a clustered news feed, or a routed chat. Bold yellow, coral and cobalt boards; similar to a router dashboard or search homepage mockup.">
+<link rel="canonical" href="https://search.diegonmarcos.com/">
+<style>
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131313);--ink:light-dark(#111,#f4f4f4);--dim:light-dark(#5c5c5c,#a9a9a9);--line:light-dark(#dcdcdc,#333);--soft:light-dark(#f2f2f2,#1f1f1f);--f:#ffc61a;--fi:#111;--c1:#111;--c2:#fff;--c3:#e8301c;--c4:#1c49e8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-m=news]{--f:#ff6847;--c3:#ffd23c;--c4:#17309c}
+body[data-m=agi]{--f:#2546e0;--fi:#fff;--c1:#fff;--c2:#ffd23c;--c3:#ff7a5c;--c4:#7fe0ff}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}h2{font-size:clamp(24px,3vw,34px);font-weight:900;line-height:1.08;letter-spacing:-.02em}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;min-height:44px}
+:focus-visible{outline:3px solid var(--c4);outline-offset:2px}a{color:inherit}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}.dim{color:var(--dim)}.sm{font-size:14px}
+.scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.scroll>*{flex:none}
+.pill{padding:0 16px;border-radius:99px;border:1.5px solid var(--line);font-weight:500}.pill[aria-pressed=true],.pill[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body data-m="search">
+<style>
+.field{background:var(--f);color:var(--fi);transition:background .35s}
+.top{display:flex;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
+.top h1{font-size:22px;font-weight:900;letter-spacing:-.03em;margin-right:auto}
+.modes{display:flex;border:2px solid var(--fi);border-radius:99px;padding:3px}
+.modes button{padding:0 18px;border-radius:99px;font-weight:700}.modes [aria-selected=true]{background:var(--fi);color:var(--f)}
+.ask{display:flex;align-items:center;background:#fff;color:#111;border-radius:20px;padding:6px 6px 6px 20px;margin-top:6px}
+.ask input{flex:1;border:0;background:none;outline:0;font-size:clamp(22px,4.4vw,40px);font-weight:700;letter-spacing:-.02em;height:clamp(56px,8vw,76px)}
+.ask:focus-within{box-shadow:0 0 0 4px var(--fi)}
+.ask button{background:#111;color:#fff;border-radius:15px;align-self:stretch;padding:0 clamp(18px,3vw,34px);font-weight:700;font-size:18px}
+.board{position:relative;display:grid;grid-template-columns:minmax(104px,34%) 1fr;padding-block:22px 30px}
+.board .src{grid-column:1;grid-row:1/3}.board .jacks{grid-column:2}
+.board>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.src{display:flex;flex-direction:column;justify-content:center;gap:12px;z-index:1}
+.knob{width:clamp(96px,17vw,176px);aspect-ratio:1;min-height:0;border-radius:50%;background:#111;position:relative;box-shadow:inset 0 0 0 7px #2c2c2c,0 9px 0 rgb(0 0 0/.22)}
+.knob i{position:absolute;inset:0;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.knob i::before{content:"";position:absolute;left:50%;top:11%;width:7px;height:30%;margin-left:-3.5px;border-radius:9px;background:var(--f)}
+body[data-m=agi] .knob i::before{background:var(--c2)}
+.src b{font-size:clamp(17px,2.4vw,24px);line-height:1.1;font-weight:900}.src span{font-size:14px;max-width:88px;line-height:1.35}
+.jacks{display:grid;gap:0 28px;align-content:center;z-index:1}
+.jack{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;text-align:left;min-height:46px;width:100%}
+.jack u{width:28px;height:28px;border-radius:50%;background:#111;box-shadow:inset 0 0 0 5px #b9b9b9,inset 0 0 0 7px #6d6d6d;display:block}
+.jack b{font-weight:700;font-size:17px;line-height:1.15}.jack small{display:block;font-size:13px;font-weight:400;line-height:1.2}
+.jack em{font-style:normal;font-variant-numeric:tabular-nums;font-size:14px;font-weight:500}
+.jack[aria-pressed=false] b,.jack[aria-pressed=false] small,.jack[aria-pressed=false] em{opacity:.78}
+.grp{font-weight:900;font-size:15px;padding-top:12px}
+.strat{padding-bottom:20px}.strat button{border:2px solid var(--fi);border-radius:99px;padding:0 16px;font-weight:700}.strat [aria-pressed=true]{background:var(--fi);color:var(--f)}
+.cable{fill:none;stroke-width:7;stroke-linecap:round}.shade{fill:none;stroke:rgb(0 0 0/.2);stroke-width:7;stroke-linecap:round}
+.pulse{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:16 400;animation:run 1.1s linear 2}@keyframes run{from{stroke-dashoffset:416}to{stroke-dashoffset:0}}
+@media(min-width:900px){.board{grid-template-columns:minmax(0,1fr) 34% minmax(0,1fr)}.board .src{grid-column:2;grid-row:1;align-items:center;text-align:center}.src span{max-width:24ch}.board .jacks{grid-column:3;grid-row:1}.board .jacks.l{grid-column:1}.jack{min-height:54px}
+.l .jack{grid-template-columns:auto 1fr 30px;text-align:right}.l .jack u{order:3}.l .jack b{order:2}.l .grp{text-align:right;padding-right:42px}.jacks:not(.l) .grp{padding-left:42px}}
+</style>
+<header class="field"><div class="w">
+ <div class="top"><h1>Patchbay</h1><div class="modes" role="tablist" aria-label="Mode"><button role="tab" data-go="search">Search</button><button role="tab" data-go="news">News</button><button role="tab" data-go="agi">AGI</button></div></div>
+ <form class="ask" id="ask"><input id="q" aria-label="Ask or search" autocomplete="off" value="lighthouses"><button id="go">Search</button></form>
+ <div class="board" id="board"><svg aria-hidden="true"></svg><div class="jacks l" id="jl"></div><div class="src"><button class="knob" id="knob" aria-label="Change routing rule"><i></i></button><b id="rule"></b><span id="ruleNote"></span></div><div class="jacks" id="jr"></div></div>
+ <div class="scroll strat" id="presets" aria-label="Patch presets"></div>
+</div></header>
+
+<style>
+.bar{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:22px 14px}
+.res{padding-block:18px;border-top:1px solid var(--line);display:grid;gap:4px}.res h3{font-size:21px;line-height:1.2;font-weight:700}.res p{max-width:68ch}
+.agree{display:flex;align-items:center;gap:5px;font-size:14px;flex-wrap:wrap}.agree i{width:11px;height:11px;border-radius:50%;background:var(--line)}.agree i.y{background:var(--ink)}
+.cols{display:grid;gap:36px}@media(min-width:940px){.cols{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+.side{align-self:start;background:var(--soft);border-radius:22px;overflow:hidden}.side div{padding:18px 20px 22px}.side h3{font-size:24px;font-weight:900}
+.pics{columns:2;column-gap:10px}@media(min-width:760px){.pics{columns:4}}.pics figure{margin:0 0 14px;break-inside:avoid}.pics svg,.side svg,.vid svg{display:block;width:100%;border-radius:14px}.side svg{border-radius:0}
+.pics figcaption{font-size:14px;padding-top:5px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.vid{position:relative}.vid .t{position:absolute;right:10px;top:10px;background:#111;color:#fff;font-size:13px;padding:2px 8px;border-radius:7px}.vid h3,.m3 h3{font-size:18px;line-height:1.25;padding-top:10px}
+.heat{display:flex;align-items:end;gap:2px;height:24px;margin-top:8px}.heat i{flex:1;background:var(--line);border-radius:2px}.heat i.h{background:var(--c3)}
+body[data-m=search] .heat i.h{background:#e8301c}
+.m3 canvas{width:100%;aspect-ratio:1;background:var(--soft);border-radius:18px;touch-action:pan-y;cursor:grab;display:block}
+main{padding-bottom:64px}
+</style>
+<main class="w">
+<section id="v-search">
+ <div class="bar"><div class="scroll" role="tablist" id="kinds" aria-label="Result type"></div><p class="dim sm" id="count"></p></div>
+ <div id="out"></div>
+</section>
+
+<style>
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:16px 6px;padding-block:16px 34px}
+.icons button{display:grid;justify-items:center;gap:6px;font-size:13px;line-height:1.2;align-content:start}
+.ic{position:relative;width:60px;height:60px;border-radius:17px;display:grid;place-items:center}.ic svg{width:34px;height:34px}
+.ic s{position:absolute;top:-6px;right:-8px;text-decoration:none;background:#d3260f;color:#fff;font-weight:700;border-radius:99px;padding:0 7px;font-size:13px;line-height:21px;border:2px solid var(--bg)}
+.icons [aria-pressed=true] .ic{outline:3px solid var(--ink);outline-offset:3px}
+.story{border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px;display:grid;gap:6px 18px}
+.lead{display:grid;grid-template-columns:1fr minmax(96px,32%);gap:16px}.lead svg{width:100%;border-radius:14px;display:block}
+.story h3{font-size:20px;line-height:1.25;font-weight:700}.story li{list-style:none;border-top:1px solid var(--line);padding-block:10px;font-weight:500;line-height:1.35}
+.by{display:flex;align-items:center;gap:8px;font-size:14px}.by i{width:18px;height:18px;border-radius:5px;flex:none}
+.story .more{justify-self:start;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.brief{border-radius:20px;background:var(--soft);padding:18px 20px;align-self:start}.brief h3{font-size:20px;font-weight:900;padding-bottom:6px}.brief p{padding-block:11px;border-top:1px solid var(--line);line-height:1.35}
+</style>
+<section id="v-news" hidden>
+ <div class="bar"><h2>Wrapped sources</h2><button class="pill" id="allsrc">Show all</button></div>
+ <div class="icons" id="icons"></div>
+ <div class="bar" style="padding-top:0"><h2 id="feedT">Top stories</h2><div class="scroll" id="topics" role="tablist" aria-label="Topic"></div></div>
+ <div class="cols"><div id="feed"></div><aside class="brief" id="brief"></aside></div>
+</section>
+
+<style>
+.chat{display:grid;gap:22px;padding-block:8px 20px;max-width:820px;margin:auto}
+.me{justify-self:end;background:var(--ink);color:var(--bg);border-radius:22px 22px 5px 22px;padding:12px 18px;max-width:85%;font-weight:500;overflow-wrap:anywhere}
+.ai{display:grid;gap:10px;max-width:66ch}.ai p{font-size:17px;overflow-wrap:anywhere}
+.hop{display:flex;align-items:center;gap:0;flex-wrap:wrap;font-size:14px;row-gap:6px}.hop span{border:1.5px solid var(--line);border-radius:99px;padding:3px 12px}.hop span.x{text-decoration:line-through;color:var(--dim)}.hop span.ok{background:#2546e0;color:#fff;border-color:#2546e0;font-weight:700}.hop::before{content:none}.hop span+span{margin-left:22px;position:relative}.hop span+span::before{content:"";position:absolute;right:100%;top:50%;width:22px;border-top:1.5px solid var(--dim)}
+.comp{position:sticky;bottom:0;background:var(--bg);padding-block:12px;max-width:820px;margin:auto}
+.comp form{display:flex;gap:8px;border:2px solid var(--ink);border-radius:20px;padding:5px 5px 5px 18px}.comp input{flex:1;border:0;background:none;outline:0;height:46px;font-size:17px}.comp #say button{background:#2546e0;color:#fff;border-radius:14px;padding:0 20px;font-weight:700}
+</style>
+<section id="v-agi" hidden>
+ <div class="bar"><h2>Chat</h2><p class="dim sm" id="pick"></p></div>
+ <div class="chat" id="log" aria-live="polite"></div>
+ <div class="comp"><div class="scroll" id="tips" style="padding-bottom:10px"></div><form id="say"><input id="msg" aria-label="Message" placeholder="Ask anything" autocomplete="off"><button>Send</button></form></div>
+</section>
+<p class="dim sm" style="padding-top:26px">Design prototype. Results, timings, outlets and answers are sample content; nothing leaves this page.</p>
+</main>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ───── the three boards: one component, three declarations
+const B={
+ search:{verb:'Search',cut:5,rules:[['Merge','Ask every plugged engine and fuse the rankings'],['Race','Show whichever engine answers first'],['Fallback','Try the next engine only when one fails']],
+  jacks:[['google','Google','Broadest index',310,96],['bing','Bing','Strong on images',280,88],['brave','Brave','Own index, private',190,74],['ddg','DuckDuckGo','No tracking',240,71],['startpage','Startpage','Google, anonymised',360,69],['mojeek','Mojeek','Own crawler',220,43],['qwant','Qwant','EU hosted',260,52],['wiki','Wikipedia','Facts first',120,18],['marginalia','Marginalia','Small, odd web',170,27],['searx','SearXNG','Self hosted',90,64]],
+  on:['google','brave','ddg','wiki','searx'],presets:{Balanced:['google','brave','ddg','wiki','searx'],Private:['brave','ddg','startpage','mojeek','searx'],'Weird web':['marginalia','mojeek','wiki'],Everything:'*'}},
+ news:{verb:'Find news',cut:2,rules:[['Escalate','Start light, step up only when a site blocks'],['Cheapest','Never leave the free scrapers'],['Freshest','Run all of them, keep the newest copy']],
+  jacks:[['cf','Cloudflare','Browser rendering at the edge',420,61],['crawlee','Crawlee','Fast crawler, self hosted',180,112],['pw','Playwright','Full browser for hard pages',1350,24],['apify','Apify','Ready-made actors',900,38]],
+  on:['cf','crawlee','pw'],presets:{'Self hosted':['crawlee','pw'],Light:['crawlee','cf'],'Hard sites':['pw','apify'],Everything:'*'}},
+ agi:{verb:'Ask',cut:8,rules:[['Smartest','Best model that is free right now'],['Fastest','First token wins'],['Private','Stay on your own machines']],
+  jacks:[['#','Public, no token needed'],['pub1','Open chat relay','Shared, rate limited',900,''],['pub2','Browser model','Runs in this tab',400,''],['#','OpenRouter API'],['or1','Auto free','Any free model',620,''],['or2','DeepSeek','Reasoning',1100,''],['or3','Qwen','Code and languages',700,''],['or4','Llama','General',540,''],['#','Self-hosted router'],['own1','Small 3B','Always on',160,''],['own2','Medium 7B','Default at home',380,''],['own3','Large 32B','Wakes on demand',1900,'']],
+  on:['pub1','or1','or3','own1','own2'],presets:{'Free only':['pub1','pub2','or1'],'My machines':['own1','own2','own3'],Coding:['or2','or3','own2'],Everything:'*'}}};
+let S={m:'search',q:'lighthouses',on:Object.fromEntries(Object.keys(B).map(k=>[k,B[k].on])),rule:{search:0,news:0,agi:0},kind:'Pages',src:'',topic:'Top stories',log:null};
+const real=m=>B[m].jacks.filter(j=>j[0]!='#'),live=m=>real(m).filter(j=>S.on[m].includes(j[0]));
+
+function board(){const b=B[S.m],r=b.rules[S.rule[S.m]];
+ $('rule').textContent=r[0];$('ruleNote').textContent=r[1];$('knob').firstChild.style.transform=`rotate(${(S.rule[S.m]-1)*62}deg)`;
+ const J=j=>j[0]=='#'?`<div class="grp">${j[1]}</div>`:`<button class="jack" data-j="${j[0]}" aria-pressed="${S.on[S.m].includes(j[0])}"><u></u><b>${j[1]}<small>${j[2]}</small></b><em>${S.on[S.m].includes(j[0])?j[3]+' ms':'unplugged'}</em></button>`;$('jl').innerHTML=b.jacks.slice(0,b.cut).map(J).join('');$('jr').innerHTML=b.jacks.slice(b.cut).map(J).join('');
+ $('presets').innerHTML=Object.entries(b.presets).map(([n,v])=>{const s=v=='*'?real(S.m).map(j=>j[0]):v;return `<button data-p="${n}" aria-pressed="${s.length==S.on[S.m].length&&s.every(x=>S.on[S.m].includes(x))}">${n}</button>`}).join('');
+ cables()}
+function cables(run){const bd=$('board'),o=bd.getBoundingClientRect(),k=$('knob').getBoundingClientRect(),svg=bd.firstElementChild;let sh='',ca='',pu='';
+ const cols=['var(--c1)','var(--c3)','var(--c2)','var(--c4)'];
+ const all=[...bd.querySelectorAll('.jack[aria-pressed=true]')].map(j=>j.firstElementChild.getBoundingClientRect()),mid=k.left+k.width/2,sideOf=u=>u.left<mid?-1:1;
+ all.forEach((u,i)=>{const s=sideOf(u),same=all.filter(v=>sideOf(v)==s),n=same.indexOf(u),x2=u.left-o.left+14,y2=u.top-o.top+14,t=same.length>1?n/(same.length-1)-.5:0,x1=(s>0?k.right-8:k.left+8)-o.left-s*Math.abs(t)*k.width*.12,y1=k.top-o.top+k.height*(.5+t*.62),d=x2-x1,sag=16+Math.abs(d)*.14;
+  const p=`M${x1} ${y1}C${x1+d*.45} ${y1+sag} ${x2-d*.5} ${y2+sag} ${x2} ${y2}`,c=cols[i%4];
+  sh+=`<path class="shade" d="${p}" transform="translate(3 7)"/>`;ca+=`<path class="cable" d="${p}" stroke="${c}"/><circle cx="${x2}" cy="${y2}" r="8" fill="${c}"/><circle cx="${x2}" cy="${y2}" r="3" fill="#111"/>`;
+  if(run&&!still)pu+=`<path class="pulse" d="${p}" stroke="${c=='var(--c2)'||c=='var(--c1)'&&S.m=='agi'?'#111':'#fff'}" style="animation-delay:${i*70}ms"/>`});
+ svg.innerHTML=sh+ca+pu}
+
+// ───── pictures: one lighthouse, many moods
+const sky=[['#ffd9a0','#ff7d5c','#9c2f3c'],['#bfe6ff','#5fb1e8','#1d5f94'],['#ffe9b8','#f6b25b','#30646b'],['#26305e','#4b4f94','#0f1636'],['#d9f0ea','#8fcdc4','#1f6f74'],['#ffc7cf','#e2738f','#542a5c'],['#e8e8e8','#a9b3bb','#3c4a55'],['#fff0c2','#ffd05a','#c2512c']];
+let uid=0;function scene(n,h=200,big){const[a,b,s]=sky[n%8],id='g'+uid++,x=[150,90,205,150,110,190,140,170][n%8],t=n%3,w=big?26:22,top=h*.26,base=h*.76,red=n%2?'#f6f1ea':'#d8371f',alt=n%2?'#23303c':'#fff';let st='';
+ for(let i=0;i<5;i++){const y=top+(base-top)*i/5,y2=top+(base-top)*(i+1)/5,q=v=>w*.55+(w-w*.55)*(v-top)/(base-top);st+=`<path fill="${i%2?alt:red}" d="M${x-q(y)} ${y}H${x+q(y)}L${x+q(y2)} ${y2}H${x-q(y2)}Z"/>`}
+ return `<svg viewBox="0 0 300 ${h}" role="img" aria-label="Illustration of a lighthouse"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><path fill="url(#${id})" d="M0 0H300V${h}H0Z"/><circle cx="${300-x}" cy="${h*.32}" r="${18+t*8}" fill="${a}"/><path fill="#fff" opacity=".45" d="M${x} ${top-10}L${x>150?-10:310} ${top-44}V${top+26}Z"/><path fill="${s}" opacity=".45" d="M0 ${h*.66}Q80 ${h*.57} 150 ${h*.65}T300 ${h*.62}V${h}H0Z"/><path fill="${s}" d="M${x-75} ${h}Q${x-52} ${base-6} ${x-24} ${base-3}H${x+28}Q${x+58} ${base+4} ${x+86} ${h}Z"/>${st}<path fill="#000" opacity=".16" d="M${x+3} ${top}H${x+w*.55}L${x+w} ${base}H${x+7}Z"/><path fill="#1b242c" d="M${x-w*.8} ${top}h${w*1.6}v-5h-${w*1.6}zM${x-9} ${top-20}q9 -13 18 0z"/><path fill="#fff3b0" d="M${x-8} ${top-20}h16v15h-16z"/><path fill="${s}" opacity=".8" d="M0 ${h*.86}q25 -7 50 0t50 0 50 0 50 0 50 0 50 0V${h}H0Z"/></svg>`}
+
+// ───── news pictures, one per story
+const art=(bg,x)=>`<svg viewBox="0 0 300 200" role="img" aria-label="Story illustration"><path fill="${bg}" d="M0 0H300V200H0Z"/>${x}</svg>`;
+const pic={1:art('#8fd0ea','<circle cx="235" cy="45" r="24" fill="#fff3c4"/><path fill="#1d6d8f" d="M0 120q38-16 75 0t75 0 75 0 75 0v80H0Z"/><path fill="#ffc61a" d="M118 128h64l-14-34h-36z"/><path fill="#d3260f" d="M108 126h84l-14 26h-56z"/><path stroke="#111" stroke-width="5" d="M150 94V52"/><path fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" d="M136 44q14-14 28 0M124 32q26-25 52 0"/><path fill="#17506b" d="M0 152q38-14 75 0t75 0 75 0 75 0v48H0Z"/>'),
+3:art('#ffcf4a','<rect x="98" y="18" width="104" height="164" rx="18" fill="#111"/><rect x="106" y="28" width="88" height="144" rx="10" fill="#fff"/><rect x="126" y="62" width="48" height="84" rx="8" fill="none" stroke="#111" stroke-width="6"/><path fill="#111" d="M140 50h20v10h-20z"/><path fill="#1c49e8" d="M133 92h34v47h-34z"/><path fill="#ffcf4a" d="M153 74l-16 34h12l-4 26 18-36h-13z"/>'),
+4:art('#0f7b8c','<path fill="#0b5a68" d="M0 150q70-30 150-6t150-10v66H0Z"/><g fill="none" stroke="#ff7a5c" stroke-width="13" stroke-linecap="round"><path d="M80 172V100M80 135l-26-24M80 122l24-28M104 94V72"/></g><g fill="none" stroke="#ffc61a" stroke-width="11" stroke-linecap="round"><path d="M205 176v-60M205 146l24-24M205 134l-22-24"/></g><path fill="#fff" d="M128 60q24-20 48 0q-24 20-48 0l-15-12v24z"/><path fill="#ffd9a0" d="M214 48q16-13 32 0q-16 13-32 0l-10-8v16z"/><path fill="#d9b48a" d="M42 172h84v14H42zM166 176h80v12h-80z"/>'),
+6:art('#f3b27a','<circle cx="70" cy="70" r="30" fill="#fff0d0"/><path fill="#d3260f" d="M92 92h34v22H92zM166 92h34v22h-34z"/><path fill="#fff" d="M129 92h34v22h-34zM92 68h34v22H92z"/><path fill="#1c49e8" d="M129 68h34v22h-34z"/><path fill="#111" d="M212 62h30v52h-30zM40 116h224l-26 42H66z"/><path fill="#30646b" d="M0 146q38-14 75 0t75 0 75 0 75 0v54H0Z"/>'),
+5:art('#2c2148','<path fill="#ffd05a" opacity=".35" d="M150 96L20 200h260z"/><path fill="#f6f1ea" d="M84 88h132v84H84z"/><path fill="#d3260f" d="M66 92l84-58 84 58z"/><path fill="#ffd05a" d="M122 108h56v36h-56z"/><path fill="#2c2148" d="M142 116l20 10-20 10z"/><path fill="#150e26" d="M0 172h300v28H0z"/><path fill="#f6f1ea" d="M190 40h14v26h-14z"/>'),
+7:art('#1b2a52','<circle cx="240" cy="42" r="18" fill="#fff3c4"/><path fill="#0f1836" d="M0 118q80-34 160-8t140-14v104H0Z"/><path fill="#ff6847" d="M66 74h150q16 0 18 16l4 58H66z"/><path fill="#fff3c4" d="M78 86h30v26H78zM114 86h30v26h-30zM150 86h30v26h-30zM186 86h30l5 26h-35z"/><circle cx="100" cy="150" r="15" fill="#111"/><circle cx="202" cy="150" r="15" fill="#111"/><path fill="#fff3c4" opacity=".4" d="M238 130l62-14v44z"/><path fill="#0a1026" d="M0 164h300v36H0z"/>')};
+// ───── 3D: a tiny lathe renderer, drag to spin
+const M3=[['Striped lighthouse','GLB, 18k faces',[[0,-1.05],[.62,-1.05],[.58,-.9],[.4,-.86],[.24,.55],[.38,.58],[.38,.64],[.19,.66],[.19,.9],[.25,.92],[0,1.14]],[216,55,31]],['Fresnel lens','STL, printable',[[0,-.8],[.5,-.8],[.52,-.6],[.72,-.5],[.6,-.4],[.86,-.22],[.7,-.12],[.95,0],[.7,.12],[.86,.22],[.6,.4],[.72,.5],[.52,.6],[.5,.8],[0,.8]],[74,168,190]],['Harbour buoy','OBJ, textured',[[0,-1],[.18,-.95],[.75,-.4],[.8,-.15],[.5,0],[.3,.1],[.14,.75],[.26,.8],[.2,1],[0,1.02]],[240,168,32]],['Ship bell','STEP, editable',[[0,-.72],[.88,-.72],[.8,-.55],[.62,-.3],[.54,.2],[.4,.5],[.12,.58],[.12,.72],[.2,.8],[.12,.92],[0,.94]],[176,124,60]]];
+let spin=[];function mount3(){spin=[...document.querySelectorAll('.m3 canvas')].map((c,i)=>{const o={c,m:M3[i],a:i,t:.32,drag:0};c.onpointerdown=e=>{o.drag=1;o.x=e.clientX;o.y=e.clientY;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!o.drag)return;o.a+=(e.clientX-o.x)*.012;o.t=Math.max(-1,Math.min(1.2,o.t+(e.clientY-o.y)*.008));o.x=e.clientX;o.y=e.clientY;draw3(o)};c.onpointerup=c.onpointercancel=()=>o.drag=0;draw3(o);return o});if(spin.length&&!still)requestAnimationFrame(tick)}
+function tick(){if(!spin.length||!spin[0].c.isConnected){spin=[];return}for(const o of spin){const r=o.c.getBoundingClientRect();if(!o.drag&&r.bottom>0&&r.top<innerHeight){o.a+=.009;draw3(o)}}requestAnimationFrame(tick)}
+function draw3(o){const c=o.c,w=c.clientWidth,d=Math.min(devicePixelRatio||1,2);if(!w)return;if(c.width!=w*d|0)c.width=c.height=w*d|0;const g=c.getContext('2d'),N=26,P=o.m[2],k=w*d*.36,ca=Math.cos(o.a),sa=Math.sin(o.a),ct=Math.cos(o.t),st=Math.sin(o.t),V=[];
+ for(const[r,y]of P)for(let j=0;j<N;j++){const f=j/N*6.2832,x0=r*Math.cos(f),z0=r*Math.sin(f),x=x0*ca-z0*sa,z=x0*sa+z0*ca;V.push([x,y*ct-z*st,y*st+z*ct])}
+ const F=[];for(let i=0;i<P.length-1;i++)for(let j=0;j<N;j++){const q=[i*N+j,i*N+(j+1)%N,(i+1)*N+(j+1)%N,(i+1)*N+j].map(n=>V[n]),u=q[2].map((v,n)=>v-q[0][n]),v=q[3].map((e,n)=>e-q[1][n]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)||1;let s=(n[0]*-.45+n[1]*.55+n[2]*.7)/l;if(n[2]<0)s=-s;F.push([q[0][2]+q[1][2]+q[2][2]+q[3][2],q,Math.max(.22,s),i,j])}
+ F.sort((a,b)=>a[0]-b[0]);g.clearRect(0,0,c.width,c.height);for(const[,q,s,i,j]of F){const col=o.m[3].map(v=>{const b=o.m[0][0]=='S'&&o.m[0][1]=='t'&&i==3&&(j>>1)%3==0?240:v;return Math.min(255,b*(.38+s*.78))|0});g.fillStyle=g.strokeStyle=`rgb(${col})`;g.beginPath();q.forEach((p,n)=>g[n?'lineTo':'moveTo'](c.width/2+p[0]*k,c.height/2-p[1]*k));g.closePath();g.fill();g.stroke()}}
+
+// ───── Search results
+const pages=[['How a lighthouse lens throws light past the horizon','optics-notes.example / fresnel','A Fresnel lens bends light from one lamp into a flat beam using rings of prisms instead of one thick piece of glass, so a small flame could be seen from far out at sea.',['google','brave','ddg','wiki','searx','bing']],['The keepers who stayed: life on rock stations','tidehistory.example / keepers','Weeks of isolation, one lamp, and a log entry every few hours. Letters and logbooks from stations that could only be reached by boat.',['google','ddg','searx','marginalia']],['Every lighthouse by its flash pattern','lightlist.example / map','Each light has its own rhythm of flashes, so sailors can tell where they are at night. Browse them by colour, period and range.',['brave','google','mojeek','searx','qwant']],['Pharos of Alexandria','encyclopedia.example / pharos','The tall tower built at Alexandria in the third century BC, counted among the wonders of the ancient world.',['wiki','google','brave','bing','startpage']],['I bought a decommissioned light and it leaks','saltblog.example / 2026','Year one: paint, pigeons, permits. A small personal site about restoring a tower by hand.',['marginalia','mojeek','searx']]];
+const kinds=['Pages','Images','Video','3D models','Audio','Files'];
+function results(){const L=live('search'),n=L.length,b=S.rule.search;$('kinds').innerHTML=kinds.map(k=>`<button role="tab" class="pill" data-k="${k}" aria-selected="${k==S.kind}">${k}</button>`).join('');
+ $('count').textContent=n?`${L.reduce((s,j)=>s+j[4],0)} results from ${n} engine${n>1?'s':''} in ${b==1?Math.min(...L.map(j=>j[3])):Math.max(...L.map(j=>j[3]))} ms`:'';
+ let h='';if(!n)h='<div class="res"><h3>Nothing is plugged in</h3><p>Tap an engine on the board, or choose a preset.</p></div>';
+ else if(S.kind=='Pages'){const R=pages.map(p=>[...p,p[3].filter(e=>S.on.search.includes(e)).length]).filter(p=>p[4]).sort((x,y)=>y[4]-x[4]);
+  h=`<div class="cols"><div>${R.map(p=>`<article class="res"><span class="dim sm">${p[1]}</span><h3>${p[0]}</h3><p>${p[2]}</p><div class="agree">${L.map(j=>`<i class="${p[3].includes(j[0])?'y':''}" title="${j[1]}"></i>`).join('')}<span class="dim">${p[4]==n&&n>1?'every engine agrees':'found by '+L.filter(j=>p[3].includes(j[0])).map(j=>j[1]).join(', ')}</span></div></article>`).join('')||'<div class="res"><h3>No engine on the board found this</h3></div>'}</div><aside class="side">${scene(0,190,1)}<div><h3 id="card"></h3><p>Towers with a lamp and lens that mark coasts, reefs and harbour mouths. Filled from whichever plugged engine answers with facts.</p></div></aside></div>`}
+ else if(S.kind=='Images')h=`<div class="pics">${['Sunset, red bands','Midday swell','Low tide','Night beam','Mist at dawn','Dusk over the point','Overcast','Golden hour','Calm bay','Clear night','North shore','Storm clearing'].map((t,i)=>`<figure>${scene(i,[260,180,220,300,190,240][i%6])}<figcaption>${t} <span class="dim">${L[i%n][1]}</span></figcaption></figure>`).join('')}</div>`;
+ else if(S.kind=='Video')h=`<div class="grid">${[['Changing a lamp in a gale','12:04',5],['Inside a first-order lens','08:31',2],['Drone lap around the point','03:47',7],['Restoring the gallery rail','21:10',4],['Why each light blinks differently','06:22',3],['One night on the rock','44:56',6]].map((v,i)=>`<article class="vid">${scene(v[2],168)}<span class="t">${v[1]}</span><div class="heat" aria-label="Where your words are spoken">${Array.from({length:30},(_,j)=>{const z=Math.abs(Math.sin(j*1.7+i*2.1)*Math.cos(j*.6+i));return `<i class="${z>.62?'h':''}" style="height:${18+z*82}%"></i>`}).join('')}</div><h3>${v[0]}</h3><p class="dim sm">Red marks where your words are spoken. Via ${L[i%n][1]}</p></article>`).join('')}</div>`;
+ else if(S.kind=='3D models')h=`<p class="dim" style="padding-bottom:14px">Drag any model to turn it.</p><div class="grid">${M3.map(m=>`<article class="m3"><canvas aria-label="3D model: ${m[0]}"></canvas><h3>${m[0]}</h3><p class="dim sm">${m[1]}</p></article>`).join('')}</div>`;
+ else h=(S.kind=='Audio'?[['Foghorn, two-tone, recorded at 400 m','0:38, WAV'],['Waves inside a lantern room','4:12, FLAC'],['Keeper interview, reel 3','27:50, MP3']]:[['List of lights, all regions','PDF, 412 pages'],['Tower survey drawings','DWG, 9 sheets'],['Flash patterns by station','CSV, 3 columns']]).map(r=>`<article class="res"><h3>${r[0]}</h3><p class="dim">${r[1]}</p></article>`).join('');
+ $('out').innerHTML=h;const c=$('card');if(c)c.textContent=S.q||'Lighthouses';spin=[];if(S.kind=='3D models'&&n)mount3()}
+
+// ───── News
+const G=['M4 5h24v22H4zM8 10h16M8 15h9M8 20h9M21 15h3v5h-3z','M16 4a12 12 0 1 0 .01 0M4 16h24M16 4q-9 12 0 24q9-12 0-24','M6 26V12l10-7 10 7v14zM13 26v-8h6v8','M5 21l7-9 6 6 9-12M20 6h7v7','M16 5l3 8h8l-6 5 2 9-7-5-7 5 2-9-6-5h8z','M7 7h18v18H7zM12 2v5M20 2v5M12 25v5M20 25v5M2 12h5M2 20h5M25 12h5M25 20h5','M16 28C2 18 6 6 16 12c10-6 14 6 0 16z','M5 9q11-8 22 0M9 15q7-5 14 0M13 21q3-3 6 0'];
+const src=[['Harbour Post','#17309c',0,12,'World'],['Meridian','#0f7b6c',1,8,'World'],['Town Square','#b5341c',2,5,'Local'],['Ledger Line','#111',3,9,'Business'],['Nightly Star','#8a2a6b',4,3,'Culture'],['Circuit Weekly','#1c49e8',5,14,'Technology'],['Pulse Desk','#d3260f',6,4,'Science'],['Signal','#a86400',7,7,'Technology'],['Coastline','#1d6d8f',1,2,'Local'],['Open Lab','#3a5a1e',4,6,'Science'],['Market Bell','#5a3a1e',3,11,'Business'],['Backstage','#333',0,1,'Culture']];
+const stories=[['World','Harbour Post','Coastal cities agree to share live tide and storm sensors','22 min ago',1,[['Meridian','What the sensor pact means for small ports','1 h ago'],['Coastline','Local pilots have asked for this since the last flood','2 h ago'],['Open Lab','How the shared network fills gaps in the forecast','3 h ago']]],['Technology','Circuit Weekly','A 7B model now runs all day on a phone battery, its makers say','41 min ago',3,[['Signal','We ran it for a week: where it shines and where it stalls','1 h ago'],['Ledger Line','Chip suppliers brace for a very different kind of demand','4 h ago']]],['Science','Open Lab','Reef restored with printed clay tiles shows its first new growth','2 h ago',4,[['Pulse Desk','Photos: the tiles, before and after','3 h ago'],['Harbour Post','Divers describe the return of small fish','5 h ago']]],['Business','Market Bell','Shipping firms switch to slower routes to save fuel','3 h ago',6,[['Ledger Line','The quiet economics of arriving late','4 h ago']]],['Culture','Backstage','Old keeper’s cottage becomes a one-room cinema','5 h ago',5,[['Nightly Star','Opening night sold out in minutes','6 h ago']]],['Local','Town Square','Night buses return on the coast road from Monday','6 h ago',7,[['Coastline','The new timetable, stop by stop','7 h ago']]]];
+const topics=['Top stories','World','Local','Business','Technology','Science','Culture'],col=n=>(src.find(s=>s[0]==n)||[])[1];
+const by=(n,t)=>`<span class="by"><i style="background:${col(n)}"></i><b>${n}</b><span class="dim">${t}</span></span>`;
+function news(){$('icons').innerHTML=src.map(s=>`<button data-s="${s[0]}" aria-pressed="${S.src==s[0]}"><span class="ic" style="background:${s[1]}"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${G[s[2]]}"/></svg><s>${s[3]}</s></span>${s[0]}</button>`).join('');
+ $('allsrc').hidden=!S.src;$('feedT').textContent=S.src||S.topic;$('topics').innerHTML=topics.map(t=>`<button role="tab" class="pill" data-t="${t}" aria-selected="${!S.src&&t==S.topic}">${t}</button>`).join('');
+ const L=live('news'),A=stories.filter(s=>S.src?s[1]==S.src||s[5].some(r=>r[0]==S.src):S.topic=='Top stories'||s[0]==S.topic);
+ $('feed').innerHTML=!L.length?'<div class="story"><h3>No scraper is plugged in</h3><p>Plug one in on the board to refresh the feed.</p></div>':A.map((s,i)=>`<article class="story"><div class="lead"><div style="display:grid;gap:8px;align-content:start">${by(s[1],s[3])}<h3>${s[2]}</h3><span class="dim sm">Fetched with ${L[i%L.length][1]}</span></div>${pic[s[4]]}</div><ul>${s[5].map(r=>`<li>${r[1]}${by(r[0],r[2])}</li>`).join('')}</ul><button class="more" data-s="${s[1]}">More from ${s[1]}</button></article>`).join('')||`<div class="story"><h3>Nothing new from ${S.src||S.topic} yet</h3><p>Its last page was read without changes.</p></div>`;
+ $('brief').innerHTML=`<h3>Scraper run</h3>${real('news').map(j=>{const on=S.on.news.includes(j[0]);return `<p><b>${j[1]}</b><br><span class="dim">${on?j[4]+' pages, about '+j[3]+' ms each':'unplugged'}</span></p>`}).join('')}<p><b>${L.reduce((s,j)=>s+j[4],0)} pages</b> wrapped into ${src.length} sources</p>`}
+
+// ───── AGI
+const canned=['Short answer: yes, and you can do most of it at home. A small always-on model handles quick questions, and the router only wakes the large one when the small one is unsure.','Here is how I would split it. Keep search and page reading on your own machines, send only the final question out, and never include the pages you marked private.','I checked the plugged engines first. They agree on the main point, so I kept the answer brief. Ask for sources and I will list them.'];let ci=0;
+function choose(){const L=live('agi'),r=S.rule.agi,rank=['or2','own3','or3','or4','own2','or1','pub1','own1','pub2'];if(!L.length)return[];
+ if(r==1)return[...L].sort((a,b)=>a[3]-b[3]);if(r==2)return L.filter(j=>/^(own|pub2)/.test(j[0])).sort((a,b)=>b[3]-a[3]);return[...L].sort((a,b)=>rank.indexOf(a[0])-rank.indexOf(b[0]))}
+function chat(){const L=choose();$('pick').textContent=L.length?`Next message goes to ${L[0][1]}`:S.rule.agi==2?'Plug in one of your own machines to stay private':'Plug in a model to chat';
+ $('log').innerHTML=S.log.map(m=>m.me?`<div class="me">${esc(m.me)}</div>`:`<div class="ai"><div class="hop">${m.hop.map((h,i)=>`<span class="${i==m.hop.length-1?'ok':'x'}">${esc(h)}</span>`).join('')}</div><p>${esc(m.ai)}</p></div>`).join('')}
+function send(t){if(!t.trim())return;S.log.push({me:t});const L=choose();chat();cables(1);if(!L.length){S.log.push({hop:['No route'],ai:$('pick').textContent+'.'});chat();return}
+ const m={hop:[L[0][1]],ai:''},full=canned[ci++%3];S.log.push(m);let i=0;const w=full.split(' '),step=()=>{if(still)i=w.length;m.ai=w.slice(0,++i).join(' ');chat();if(i<w.length)setTimeout(step,45);else $('msg').focus({preventScroll:true})};setTimeout(step,still?0:500)}
+
+// ───── wiring
+function show(m,run){S.m=B[m]?m:'search';document.body.dataset.m=S.m;for(const b of document.querySelectorAll('[data-go]'))b.setAttribute('aria-selected',b.dataset.go==S.m);for(const k in B)$('v-'+k).hidden=k!=S.m;$('go').textContent=B[S.m].verb;board();view();if(run)cables(1)}
+const view=()=>S.m=='search'?results():S.m=='news'?news():chat();
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset,on=S.on[S.m];
+ if(d.go){history.replaceState(null,'','#'+d.go);show(d.go,1)}
+ else if(d.j){S.on[S.m]=on.includes(d.j)?on.filter(x=>x!=d.j):[...on,d.j];board();view();document.querySelector(`[data-j="${d.j}"]`).focus({preventScroll:true})}
+ else if(d.p){const v=B[S.m].presets[d.p];S.on[S.m]=v=='*'?real(S.m).map(j=>j[0]):[...v];board();view();cables(1)}
+ else if(t.id=='knob'){S.rule[S.m]=(S.rule[S.m]+1)%3;board();view();cables(1)}
+ else if(d.k){S.kind=d.k;results()}else if(d.t){S.topic=d.t;S.src='';news()}
+ else if(d.s){S.src=S.src==d.s?'':d.s;news();if(t.className=='more')$('icons').scrollIntoView({block:'start'})}
+ else if(t.id=='allsrc'){S.src='';news()}else if(d.tip)send(d.tip)});
+$('ask').addEventListener('submit',e=>{e.preventDefault();S.q=$('q').value;if(S.m=='agi'){send(S.q);$('v-agi').scrollIntoView({block:'start'})}else{view();cables(1)}});
+$('say').addEventListener('submit',e=>{e.preventDefault();const v=$('msg').value;$('msg').value='';send(v)});
+$('tips').innerHTML=['Summarise today’s top story','Find a 3D model I can print','Plan a self-hosted setup'].map(t=>`<button type="button" class="pill" data-tip="${t}">${t}</button>`).join('');
+const ro=new ResizeObserver(()=>cables());ro.observe($('board'));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+function start(d){if(d&&d.on){S=d;$('q').value=d.q}S.log=S.log||[{me:'Which of my models should answer while I am offline?'},{hop:['Open chat relay','Auto free','Medium 7B'],ai:'Your own Medium 7B. The two online routes did not answer, so the router fell through to the machine at home. That is the rule to keep: public first when you are online, yours when you are not.'}];show(location.hash.slice(1)||S.m,1);document.fonts?.ready.then(()=>cables(1))}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S,q:$('q').value}));hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>

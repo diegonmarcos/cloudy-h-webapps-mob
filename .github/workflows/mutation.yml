@@ -21,20 +21,20 @@ jobs:
       - name: Apply mutation ${{ inputs.name }}
         run: |
           case "${{ inputs.name }}" in
-            trailing-slash) sed -i "/export const trailingSlash/d" sites/cloudy-webapps/src/routes/+layout.ts ;;
+            trailing-slash) sed -i "/export const trailingSlash/d" WebApps-Static/cloudy-webapps/src/routes/+layout.ts ;;
             plan-island)    sed -i 's/const roomy = Math.max(classic, maxWidth - t.fitSideMargin \* 2);/const roomy = classic;/' packages/cloudy-ui/src/shell/planIsland.ts ;;
-            page-route)     sed -i "s/if (parts\[2\] \&\& !page) return null;/if (parts[2] \&\& (!page || parts[2] === 'graph')) return null;/" sites/cloudy-webapps/src/lib/server/nav.ts ;;
-            calc-keypad)    sed -i 's/case .\*.: return a \* b;/case "*": return a + b;/' sites/cloudy-webapps/src/apps/cloudy-apps/cloud-calc/engine.ts ;;
+            page-route)     sed -i "s/if (parts\[2\] \&\& !page) return null;/if (parts[2] \&\& (!page || parts[2] === 'graph')) return null;/" WebApps-Static/cloudy-webapps/src/lib/server/nav.ts ;;
+            calc-keypad)    sed -i 's/case .\*.: return a \* b;/case "*": return a + b;/' WebApps-Static/cloudy-webapps/src/apps/cloudy-apps/cloud-calc/engine.ts ;;
             portal-flag)    node -e 'const f="packages/cloudy-ui/nav/nav-overlay.json",fs=require("fs"),j=JSON.parse(fs.readFileSync(f));j.portals["cloud-chat"].embeddable=true;fs.writeFileSync(f,JSON.stringify(j,null,2)+"\n")'; node scripts/probe-portals.mjs; exit $? ;;
             client-order)   sed -i 's/get(fetcher, MESH_BASE + path)/get(fetcher, PUBLIC_BASE + path)/' packages/c3-data/client.ts ;;
-            c3-route)       sed -i "s/const page = PORTAL.find((p) => p.id === id);/const page = PORTAL.find((p) => p.id === id \&\& p.id !== 'gallery');/" sites/cloudy-c3/src/lib/server/c3.ts ;;
+            c3-route)       sed -i "s/const page = PORTAL.find((p) => p.id === id);/const page = PORTAL.find((p) => p.id === id \&\& p.id !== 'gallery');/" WebApps-Static/cloudy-c3/src/lib/server/c3.ts ;;
             old-url)        sed -i "/'cloud-media': /d" scripts/lib/old-paths.mjs ;;
             baseline-bar)   sed -i 's/background: linear-gradient(180deg, var(--f-top), var(--f-bottom));/background: #d00;/' packages/cloudy-ui/src/fleet/FleetShell.svelte ;;
             finterm-drift)  sed -i "s/readFileSync(p, 'utf8') !== text) stale.push(rel)/readFileSync(p, 'utf8') !== text \&\& false) stale.push(rel)/" scripts/lib/android-src.mjs ;;
             finterm-order)  sed -i "s/^  if (route) {$/  if (false) {/;s/    if (route) {/    if (false) {/" packages/cloudy-ui/src/finterm/engine.ts ;;
             finterm-csv)    sed -i "s/\['observation_date', 'date'\].includes(head\[0\].toLowerCase())/true/" packages/cloudy-ui/src/finterm/engine.ts ;;
             finterm-url)    sed -i "2i const FRED_URL = 'https://fred.stlouisfed.org/graph/fredgraph.csv';" packages/cloudy-ui/src/finterm/engine.ts ;;
-            finterm-tab)    sed -i 's#href: `${own.href}${dash.tab}/${dash.slug}/`#href: own.href#' sites/cloudy-webapps/src/lib/server/nav.ts ;;
+            finterm-tab)    sed -i 's#href: `${own.href}${dash.tab}/${dash.slug}/`#href: own.href#' WebApps-Static/cloudy-webapps/src/lib/server/nav.ts ;;
             finterm-placeholder) sed -i 's#data-testid="finterm-note">{note}</span>#data-testid="finterm-note"></span>#' packages/cloudy-ui/src/finterm/components/FinKeyRow.svelte ;;
             finterm-beat)        sed -i "s/return (a > f) === (better === 'higher') ? 'up' : 'down';/return (a > f) ? 'up' : 'down';/" packages/cloudy-ui/src/finterm/fin.ts ;;
             finterm-sign)        sed -i "s/  if (Number(t) === 0) return t + suffix;//" packages/cloudy-ui/src/finterm/fin.ts ;;

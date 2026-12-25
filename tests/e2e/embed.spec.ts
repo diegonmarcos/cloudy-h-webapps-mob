@@ -69,7 +69,7 @@ const NAVJ = JSON.parse(readFileSync('packages/cloudy-ui/nav/nav.json', 'utf8'))
 const WB = JSON.parse(readFileSync('packages/cloudy-ui/nav/nav-overlay.json', 'utf8')).web_builds as { published_extra: string[]; retired: string[] };
 // the PUBLISHED builds: nav.json wasm minus retired apps (no page), plus the retired-kind builds still live (nav-overlay.json web_builds)
 const WASM = [...NAVJ.apps.filter((a: { id: string; wasm?: string }) => a.wasm && !WB.retired.includes(a.id)).map((a: { wasm: string }) => ({ wasm: a.wasm })), ...WB.published_extra.map((id) => ({ wasm: id }))] as { wasm: string }[];
-const PHONE = JSON.parse(readFileSync('sites/cloudy-webapps/src/apps/phone-apps/phone-apps.json', 'utf8')).groups.flatMap((g: { tiles: { id: string }[] }) => g.tiles) as { id: string; url: string | null }[];
+const PHONE = JSON.parse(readFileSync('WebApps-Static/cloudy-webapps/src/apps/phone-apps/phone-apps.json', 'utf8')).groups.flatMap((g: { tiles: { id: string }[] }) => g.tiles) as { id: string; url: string | null }[];
 for (const route of ['/cloud/webapps/', '/phone/webapps/']) {
   test(`?embed=1 ${route}: no tab row, no sub tab row, no placeholder, only the icon page`, async ({ page }) => {
     await page.goto(`${BASE}${route}?embed=1`);

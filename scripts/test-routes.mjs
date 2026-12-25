@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Every route of the GENERATED routes.json is prerendered: sites/cloudy-webapps/dist/<path>/index.html exists (B.5), and the
+// Every route of the GENERATED routes.json is prerendered: WebApps-Static/cloudy-webapps/dist/<path>/index.html exists (B.5), and the
 // trailing-slash form is the canonical one (trailingSlash 'always' writes <path>/index.html, never <path>.html).
 import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const dist = join(root, 'sites/cloudy-webapps/dist');
+const dist = join(root, 'WebApps-Static/cloudy-webapps/dist');
 const { routes } = JSON.parse(readFileSync(join(root, 'packages/cloudy-ui/nav/routes.json'), 'utf8'));
 const missing = routes.filter((r) => !existsSync(join(dist, r.path, 'index.html'))).map((r) => r.path || '/');
 const flat = routes.filter((r) => r.path && existsSync(join(dist, r.path.replace(/\/$/, '') + '.html'))).map((r) => r.path);

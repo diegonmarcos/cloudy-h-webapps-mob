@@ -15,7 +15,7 @@ const SPEC = new Set(['packages/cloudy-ui/src/shell/navDropdown.ts', 'packages/c
 
 export function deadCode() {
   const pkgFiles = walk(join(root, 'packages')).filter((f) => /\.(ts|svelte)$/.test(f) && !isTest(f));
-  const siteFiles = ['cloudy-webapps', 'cloudy-c3'].flatMap((s) => walk(join(root, 'sites', s, 'src'))).filter((f) => /\.(ts|svelte|js)$/.test(f) && !isTest(f));
+  const siteFiles = ['cloudy-webapps', 'cloudy-c3'].flatMap((s) => walk(join(root, 'WebApps-Static', s, 'src'))).filter((f) => /\.(ts|svelte|js)$/.test(f) && !isTest(f));
   const prod = [...pkgFiles, ...siteFiles];
   const text = new Map(prod.map((f) => [f, readFileSync(f, 'utf8')]));
   const findings = [];

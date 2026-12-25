@@ -1,0 +1,10 @@
+{
+  "name": "Cloud Search",
+  "framework": "static",
+  "src": "src",
+  "dist": "dist",
+  "build": [
+    { "_doc": "Plain static page (the owner's Patchbay design, #2371): dist/ is a committed byte copy of src/ (scripts/test-cloud-search.mjs). Pages publishes dist/ at /cloud-search/; https://search.diegonmarcos.com is the fleet edge proxy to that path (cloudy-u-containers user-web_front-end proxy.github_pages_proxies).", "mod": "copy" }
+  ],
+  "deploy": {}
+}
