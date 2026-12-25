@@ -9,8 +9,10 @@
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 export const REPO = 'diegonmarcos/cloudy-u-android';
+const FETCH = fileURLToPath(new URL('../lint/cloud_ci_fetch.py', import.meta.url));
 const args = process.argv.slice(2);
 export const CHECK = args.includes('--check');
 const li = args.indexOf('--android');
@@ -35,10 +37,10 @@ function readRawExact(rel) {
   if (LOCAL) out = existsSync(join(LOCAL, rel)) ? readFileSync(join(LOCAL, rel), 'utf8') : null;
   else {
     try {
-      out = execFileSync('gh', ['api', '-H', 'Accept: application/vnd.github.raw', `repos/${REPO}/contents/${rel}?ref=${REF}`],
+      out = execFileSync('python3', [FETCH, '-H', 'Accept: application/vnd.github.raw', `https://api.github.com/repos/${REPO}/contents/${rel}?ref=${REF}`],
         { maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }).toString('utf8');
     } catch (e) {
-      if (!/404|Not Found/.test(String(e.stderr ?? e.message))) throw e;
+      if (e.status !== 44) throw e; // 44 = the file does not exist; anything else is a failed fetch
     }
   }
   cache.set(rel, out);

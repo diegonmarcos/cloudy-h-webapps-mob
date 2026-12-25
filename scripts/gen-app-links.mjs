@@ -75,7 +75,7 @@ function appIds() {
 function services() {
   const f = opt('--services-file') || (opt('--containers') && join(opt('--containers'), '_shared/fallback-services.json'));
   if (f) return JSON.parse(readFileSync(f, 'utf8'));
-  const raw = execFileSync('gh', ['api', '-H', 'Accept: application/vnd.github.raw', 'repos/diegonmarcos/cloudy-u-containers/contents/_shared/fallback-services.json?ref=main'],
+  const raw = execFileSync('python3', [join(root, 'scripts/lint/cloud_ci_fetch.py'), '-H', 'Accept: application/vnd.github.raw', 'https://api.github.com/repos/diegonmarcos/cloudy-u-containers/contents/_shared/fallback-services.json?ref=main'],
     { maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }).toString('utf8');
   return JSON.parse(raw);
 }

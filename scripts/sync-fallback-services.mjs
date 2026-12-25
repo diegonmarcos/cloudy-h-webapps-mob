@@ -10,9 +10,7 @@ import { execFileSync } from 'node:child_process';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const local = join(root, 'scripts/fallback-services.json');
 const url = process.env.FALLBACK_SERVICES_URL || 'https://raw.githubusercontent.com/diegonmarcos/cloudy-u-containers/main/_shared/fallback-services.json';
-const res = await fetch(url);
-if (!res.ok) { console.error('FAIL fetch', url, res.status); process.exit(1); }
-const remote = await res.text();
+const remote = execFileSync('python3', [join(root, 'scripts/lint/cloud_ci_fetch.py'), url], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 JSON.parse(remote);
 if (remote === readFileSync(local, 'utf8')) { console.log('ok: fallback-services.json matches cloud-u-containers'); process.exit(0); }
 if (process.argv.includes('--check')) { console.error('FAIL drift: scripts/fallback-services.json differs from cloud-u-containers; run node scripts/sync-fallback-services.mjs'); process.exit(1); }
