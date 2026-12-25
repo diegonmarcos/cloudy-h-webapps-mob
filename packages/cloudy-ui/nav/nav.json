@@ -1683,7 +1683,7 @@
             "id": "c3",
             "label": "C3",
             "icon": "ic_p_c3_stack",
-            "target": "extapp:cloud-c3"
+            "target": "extapp:cloud-c3#page:home"
           },
           {
             "id": "data-ml",
@@ -2298,7 +2298,7 @@
                     "tiles": [
                       {
                         "id": "setup-c3-agi-app-router",
-                        "label": "C3 ML Router",
+                        "label": "C3 ML Router App",
                         "icon": "ic_qm_obj_robot",
                         "target": "extapp:cloud-c3#page:agi/agi_app_router"
                       },
@@ -18613,7 +18613,7 @@
             },
             {
               "id": "agi_app_router",
-              "label": "C3 ML Router",
+              "label": "C3 ML Router App",
               "icon": "hub",
               "kind": "agi_model",
               "containers": [

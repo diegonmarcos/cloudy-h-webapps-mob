@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-wallet.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "a4abc894",
-  "date": "2026-12-25T08:07:32Z",
+  "sha": "140b8813",
+  "date": "2026-12-25T11:41:00Z",
   "page": "/cloud-web/apps/cloud-wallet/"
 }

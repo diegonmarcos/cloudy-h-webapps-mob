@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-vault.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "44596708",
-  "date": "2026-12-25T08:07:04Z",
+  "sha": "34ed087e",
+  "date": "2026-12-25T11:46:32Z",
   "page": "/cloud-web/apps/cloud-vault/"
 }

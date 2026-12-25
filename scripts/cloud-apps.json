@@ -550,7 +550,7 @@
               "tiles": [
                 {
                   "id": "setup-c3-agi-app-router",
-                  "label": "C3 ML Router",
+                  "label": "C3 ML Router App",
                   "icon": "ic_qm_obj_robot",
                   "target": "extapp:cloud-c3#page:agi/agi_app_router"
                 },

@@ -3505,6 +3505,28 @@
     },
     "cloud-browser": {
       "browser": {
+        "default_tab_url": "https://search.diegonmarcos.com",
+        "favourites_bar": [
+          {
+            "title": "Cloud Search",
+            "url": "https://search.diegonmarcos.com",
+            "icon": "page"
+          },
+          {
+            "title": "DuckDuckGo",
+            "url": "https://duckduckgo.com",
+            "icon": "https://duckduckgo.com/favicon.ico"
+          },
+          {
+            "title": "Qwant",
+            "url": "https://www.qwant.com"
+          },
+          {
+            "title": "Google",
+            "url": "https://www.google.com",
+            "icon": "https://www.google.com/favicon.ico"
+          }
+        ],
         "default_pinned_tabs": [
           "https://diegonmarcos.github.io/cloud-mobile",
           "https://diegonmarcos.github.io/linktree_icon-view",
@@ -3570,7 +3592,7 @@
             "label": "Homepage",
             "section": "browsing",
             "class": "config",
-            "doc": "What an empty New tab opens. Empty = nothing (the dialog just closes).",
+            "doc": "What an empty New tab opens. Empty = the app's default tab (default_tab_url).",
             "group": "general"
           },
           {
@@ -4242,6 +4264,14 @@
               "id": "light_refresh",
               "section": "actions",
               "label": "Light refresh (cache)",
+              "requires": [
+                "page"
+              ]
+            },
+            {
+              "id": "favbar_add",
+              "section": "actions",
+              "label": "Add to favourites bar",
               "requires": [
                 "page"
               ]
