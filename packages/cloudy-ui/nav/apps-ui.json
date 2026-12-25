@@ -5720,6 +5720,9 @@
         ]
       },
       "weby": {
+        "icon_per_path_hosts": [
+          "diegonmarcos.github.io"
+        ],
         "texts": {
           "add_bookmark": "Add bookmark",
           "add_folder": "New folder",
@@ -5737,6 +5740,7 @@
           "view_quickmarks": "Quickmarks",
           "view_bookmarks": "Bookmarks (all)",
           "menu_open": "Open",
+          "menu_copy": "Copy URL",
           "menu_launch": "Open app",
           "menu_refresh_icon": "Refresh icon",
           "menu_remove": "Remove"
@@ -5748,10 +5752,60 @@
         "gh_site": {
           "repo": "diegonmarcos.github.io",
           "base": "https://diegonmarcos.github.io/",
-          "topology_url": "https://raw.githubusercontent.com/diegonmarcos/diegonmarcos.github.io/main/front-topology.json"
+          "repos_pages_url": "https://raw.githubusercontent.com/diegonmarcos/_front-html___/main/repos-pages.json",
+          "extra": [
+            {
+              "folder": "",
+              "name": "diegonmarcos.github.io"
+            },
+            {
+              "folder": "cloud-webapps",
+              "name": "Cloud WebApps"
+            },
+            {
+              "folder": "cloudy-c3",
+              "name": "Cloudy C3"
+            },
+            {
+              "folder": "cloud-desktop",
+              "name": "Cloud Desktop"
+            }
+          ],
+          "folder_repo": {
+            "": "diegonmarcos.github.io",
+            "lib-chronos": "lib-chronos",
+            "cloud-webapps": "cloudy-h-webapps-mob",
+            "cloudy-c3": "cloudy-h-webapps-mob",
+            "cloud-desktop": "cloudy-h-webapps-desk",
+            "leafy": "cloud-me-pub-profiles-leaf.y",
+            "nexus": "cloud-me-pub-profiles-nexus.z",
+            "stark": "cloud-me-pub-profiles-stark.x"
+          },
+          "topology_labels": {
+            "Lnktree": "Cloud-Me Profiles",
+            "a_Companies": "Cloud-Me Companies",
+            "a_Portals": "Cloudy Portals",
+            "b_MyData": "Cloud-Me Data",
+            "b_Profiles": "Cloud-Me Profiles",
+            "b_Projects": "Projects",
+            "c_Circus": "Zirkus",
+            "c_Suite": "Cloudy Suite",
+            "Music-Production": "Zirkus Music",
+            "-": "Pages Deployer"
+          },
+          "topology_url": "https://raw.githubusercontent.com/diegonmarcos/diegonmarcos.github.io/main/1_front-configs/dist/front-topology.json"
         },
         "webapps": {
           "links_url": "https://raw.githubusercontent.com/diegonmarcos/cloudy-h-webapps-mob/main/packages/cloudy-ui/nav/app-links.json"
+        },
+        "lnktree": {
+          "sections": [
+            "lnktree",
+            "prof",
+            "pers"
+          ],
+          "cloud_me_activity": ".MainActivity",
+          "cloud_me_extra": "shortcut_action"
         },
         "webserver_base_role": "drive",
         "timeout_ms": 1500,
@@ -5768,6 +5822,8 @@
           "c3_private": "Private (mesh)",
           "c3_public": "Public",
           "c3_copied": "URL copied",
+          "sites_total": "sites",
+          "me_missing": "Cloud Me is not installed on this phone. Install it from the constellation store first.",
           "cancel": "Cancel",
           "c3_hint": "Tap a URL to open it, long-press to copy it."
         }

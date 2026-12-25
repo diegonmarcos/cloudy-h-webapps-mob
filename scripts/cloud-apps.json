@@ -6,6 +6,12 @@
       "glyph": "□",
       "tiles": [
         {
+          "id": "browser",
+          "label": "Browser",
+          "icon": "ic_world",
+          "target": "extapp:cloud-browser"
+        },
+        {
           "id": "maps",
           "label": "Navigation",
           "icon": "ic_nav",
@@ -88,12 +94,6 @@
           "label": "Drive",
           "icon": "ic_drive",
           "target": "extapp:cloud-drive"
-        },
-        {
-          "id": "browser",
-          "label": "Browser",
-          "icon": "ic_world",
-          "target": "extapp:cloud-browser"
         },
         {
           "id": "gallery",

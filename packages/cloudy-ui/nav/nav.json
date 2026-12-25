@@ -1754,6 +1754,12 @@
             "glyph": "□",
             "tiles": [
               {
+                "id": "browser",
+                "label": "Browser",
+                "icon": "ic_world",
+                "target": "extapp:cloud-browser"
+              },
+              {
                 "id": "maps",
                 "label": "Navigation",
                 "icon": "ic_nav",
@@ -1836,12 +1842,6 @@
                 "label": "Drive",
                 "icon": "ic_drive",
                 "target": "extapp:cloud-drive"
-              },
-              {
-                "id": "browser",
-                "label": "Browser",
-                "icon": "ic_world",
-                "target": "extapp:cloud-browser"
               },
               {
                 "id": "gallery",
@@ -13469,7 +13469,7 @@
       "name": "Cloud Browser",
       "label": "Browser",
       "icon": "ic_world",
-      "group": "Data",
+      "group": "Primary",
       "category": "android",
       "description": "Diego's Cloud Browser — standalone WebView-based browser Android app. Lifted from Cloud SuperApp's libs:browser into its own focused APK. Multi-tab session persistence (BrowserTabPrefs), in-app URL bar, dark-chrome WebView host. Build via Nix devShell, one APK out.",
       "kind": "app",
@@ -13524,6 +13524,11 @@
           "icon": "cloud",
           "pages": [
             {
+              "id": "lnktree",
+              "label": "Lnktree",
+              "icon": "account_tree"
+            },
+            {
               "id": "webapps",
               "label": "WebApps",
               "icon": "apps"
@@ -13534,14 +13539,14 @@
               "icon": "public"
             },
             {
-              "id": "local",
-              "label": "Local",
-              "icon": "folder_open"
-            },
-            {
               "id": "c3_urls",
               "label": "C3",
               "icon": "link"
+            },
+            {
+              "id": "local",
+              "label": "Local",
+              "icon": "folder_open"
             }
           ]
         },
