@@ -11036,6 +11036,14 @@
           "mounts": "page:me-profile/connect-rclone"
         }
       },
+      "repo_ipc": {
+        "served": {
+          "cloud-me-pvt-tasks": [
+            "1___BACKLOG___/",
+            "4___ASSETS___/"
+          ]
+        }
+      },
       "repo_door": {
         "verbs": [
           "status",
