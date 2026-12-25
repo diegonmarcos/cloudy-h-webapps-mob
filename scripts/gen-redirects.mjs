@@ -28,7 +28,8 @@ const put = (url, to, force = false) => {
   if (!force && existsSync(file)) { kept++; return; }
   if (to === url) { kept++; return; }
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, stub(to)); written++;
+  // a moved SvelteKit page's data file answers with SvelteKit's own redirect record, so client-side navigation follows too
+  writeFileSync(file, url.endsWith('__data.json') ? JSON.stringify({ type: 'redirect', location: to }) : stub(to)); written++;
 };
 
 for (const url of readFileSync(join(root, 'scripts/old-urls.txt'), 'utf8').split('\n').filter((l) => l.startsWith('/'))) {

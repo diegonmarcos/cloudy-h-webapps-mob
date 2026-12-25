@@ -1,13 +1,1 @@
 # Pages removed on purpose after the list was recorded, one URL per line with a reason after a # comment line.
-# #2436 (cloudy-u-android c264a1c94f): Notify (infra-obs-ntfy) moved from Capital > FinTerm to Unix > Cloudy > Obsv:
-# projects/prj-capital-finterm/... is now under projects/prj-unix-cloudy/svc_obsv/ with the same page ids.
-/cloudy-c3/projects/prj-capital-finterm/prj-capital-finterm_docs/prj-capital-finterm_docs_services/prj-capital-finterm_svc_infra-obs-ntfy_docs/
-/cloudy-c3/projects/prj-capital-finterm/prj-capital-finterm_docs/prj-capital-finterm_docs_services/prj-capital-finterm_svc_infra-obs-ntfy_docs/__data.json
-/cloudy-c3/projects/prj-capital-finterm/prj-capital-finterm_svc_infra-obs-ntfy/
-/cloudy-c3/projects/prj-capital-finterm/prj-capital-finterm_svc_infra-obs-ntfy/__data.json
-/cloudy-c3/projects/prj-capital-finterm/prj-capital-finterm_svc_infra-obs-ntfy/prj-capital-finterm_svc_infra-obs-ntfy_containers/
-/cloudy-c3/projects/prj-capital-finterm/prj-capital-finterm_svc_infra-obs-ntfy/prj-capital-finterm_svc_infra-obs-ntfy_containers/__data.json
-/cloudy-c3/projects/prj-capital-finterm/prj-capital-finterm_svc_infra-obs-ntfy/prj-capital-finterm_svc_infra-obs-ntfy_containers/prj-capital-finterm_svc_infra-obs-ntfy_containers_graphic/
-/cloudy-c3/projects/prj-capital-finterm/prj-capital-finterm_svc_infra-obs-ntfy/prj-capital-finterm_svc_infra-obs-ntfy_containers/prj-capital-finterm_svc_infra-obs-ntfy_containers_graphic/__data.json
-/cloudy-c3/projects/prj-capital-finterm/prj-capital-finterm_svc_infra-obs-ntfy/prj-capital-finterm_svc_infra-obs-ntfy_containers/prj-capital-finterm_svc_infra-obs-ntfy_containers_table/
-/cloudy-c3/projects/prj-capital-finterm/prj-capital-finterm_svc_infra-obs-ntfy/prj-capital-finterm_svc_infra-obs-ntfy_containers/prj-capital-finterm_svc_infra-obs-ntfy_containers_table/__data.json

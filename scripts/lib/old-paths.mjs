@@ -66,10 +66,21 @@ export const STUB_RENAMES = {
   'cloud-writer': '/cloud-webapps/cloud-keyboard/writer/',
 };
 
+/** #2436 moved Notify from Capital > FinTerm to Unix > Cloudy > Obsv: [old, new] under <site>/projects/, page ids unchanged. */
+const NTFY = 'prj-capital-finterm_svc_infra-obs-ntfy';
+const MOVED = [
+  [`prj-capital-finterm/prj-capital-finterm_docs/prj-capital-finterm_docs_services/${NTFY}_docs/`, `prj-unix-cloudy/svc_obsv/${NTFY}/${NTFY}_docs/`],
+  [`prj-capital-finterm/${NTFY}/`, `prj-unix-cloudy/svc_obsv/${NTFY}/`],
+];
+
 /** Any old absolute URL path -> its new absolute path, or null when this map does not know the URL.
  *  routeSet: the cloudy-webapps routes (relative, trailing slash); a path that still exists maps to itself. */
 export function oldUrlTarget(url, routeSet) {
   let m;
+  if ((m = /^(\/cloudy-c3\/projects\/|\/cloud-webapps\/cloud-c3\/projects\/)(.*?)(?:__data\.json)?$/.exec(url))) {
+    const moved = MOVED.find(([old]) => m[2].startsWith(old));
+    return moved ? m[1] + moved[1] + m[2].slice(moved[0].length) : null;
+  }
   if ((m = /^\/cloud-superapp\/(.*)$/.exec(url))) return `/cloud-webapps/${oldSuperAppTarget(m[1], routeSet)}`;
   if (/^\/cloud-mobile(\/|$)/.test(url)) return `/cloud-webapps/${oldSuperAppTarget(url.replace(/^\/cloud-mobile\/?/, ''), routeSet)}`;
   if ((m = /^\/cloud\/(.*)$/.exec(url))) { const k = m[1].replace(/\/$/, ''); return `/cloudy-c3/${C3_OLD[k] ?? ''}`; }
