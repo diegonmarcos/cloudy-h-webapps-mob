@@ -51,7 +51,9 @@ describe('embed layout', () => {
     for (const g of base.groups) for (const t of g.tiles) {
       if (t in base.retired) { expect(Object.keys(base.retired[t]).length, `${t} retired reason`).toBeGreaterThan(0); continue; }
       if (g.title === 'Setup' && t in DROPPED_2209) { expect(declared.tiles.find((d) => d.id === DROPPED_2209[t])?.reason ?? '', `${t} declared drop`).toMatch(/#2209/); continue; }
-      const titles = NOW_GROUPS[g.title] ?? [g.title];
+      // #2369 owner order: Browser moved from Data to be the first tile of Primary (a declared move: it must be there)
+      const MOVED_2369: Record<string, string[]> = { 'Data > Browser': ['Primary'] };
+      const titles = MOVED_2369[`${g.title} > ${t}`] ?? NOW_GROUPS[g.title] ?? [g.title];
       expect(titles.flatMap((x) => now.get(x) ?? []), `${g.title} > ${t} (on the page at be29f1cab^)`).toContain(g.title === 'Setup' ? (NOW_LABEL[t] ?? t) : t);
     }
   });
