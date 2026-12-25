@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-search.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "4834c6eb",
-  "date": "2026-12-25T12:24:01Z",
+  "sha": "47188b4f",
+  "date": "2026-12-25T15:13:10Z",
   "page": "/cloud-web/apps/cloud-search/"
 }

@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "hardtech-cad.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "9098019b",
-  "date": "2026-12-25T12:24:01Z",
+  "sha": "7fc84501",
+  "date": "2026-12-25T15:17:21Z",
   "page": "/cloud-web/apps/hardtech-cad/"
 }

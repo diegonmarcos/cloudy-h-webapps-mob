@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "c3-watchdog.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "cffe8449",
-  "date": "2026-12-25T12:36:08Z",
+  "sha": "ffa02af4",
+  "date": "2026-12-25T15:28:04Z",
   "page": "/cloud-web/apps/c3-watchdog/"
 }

@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "c3-morpheus.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "dcf95cfa",
-  "date": "2026-12-25T12:44:03Z",
+  "sha": "9642c4e8",
+  "date": "2026-12-25T15:27:31Z",
   "page": "/cloud-web/apps/c3-morpheus/"
 }

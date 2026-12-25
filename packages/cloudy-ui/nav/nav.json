@@ -11348,7 +11348,10 @@
               "label": "Trackers",
               "icon": "monitor_heart",
               "pages": [
-                "trackers-top"
+                "trk-nav",
+                "trk-health",
+                "trk-money",
+                "trk-media"
               ]
             },
             {
@@ -11661,159 +11664,24 @@
               "icon": "ic_p_pursuits"
             },
             {
-              "id": "trackers-top",
-              "label": "Trackers",
-              "icon": "monitor_heart",
-              "pages": [
-                {
-                  "id": "trk-nav",
-                  "label": "Nav",
-                  "icon": "timeline"
-                },
-                {
-                  "id": "trk-health",
-                  "label": "Health",
-                  "icon": "ic_nav_health",
-                  "pages": [
-                    {
-                      "id": "trackers",
-                      "label": "Trackers",
-                      "icon": "monitor_heart",
-                      "pages": [
-                        {
-                          "id": "tracked",
-                          "label": "Tracked",
-                          "icon": "monitor_heart"
-                        },
-                        {
-                          "id": "activities",
-                          "label": "Activities",
-                          "icon": "ic_p_health_activity"
-                        },
-                        {
-                          "id": "bodycomp",
-                          "label": "Body comp",
-                          "icon": "ic_p_health_body"
-                        },
-                        {
-                          "id": "hr",
-                          "label": "HR & HRV",
-                          "icon": "ic_p_health_vitals"
-                        },
-                        {
-                          "id": "sleep",
-                          "label": "Sleep",
-                          "icon": "ic_p_health_sleep"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "plan",
-                      "label": "Plan",
-                      "icon": "health_timeline",
-                      "pages": [
-                        {
-                          "id": "home",
-                          "label": "Index",
-                          "icon": "home"
-                        },
-                        {
-                          "id": "bio",
-                          "label": "Anthropometrics",
-                          "icon": "health_bio"
-                        },
-                        {
-                          "id": "circadian",
-                          "label": "Circadian",
-                          "icon": "health_circadian"
-                        },
-                        {
-                          "id": "biomarkers",
-                          "label": "Biomarkers",
-                          "icon": "health_biomarkers"
-                        },
-                        {
-                          "id": "timeline",
-                          "label": "Timeline",
-                          "icon": "timeline"
-                        },
-                        {
-                          "id": "objectives",
-                          "label": "Objectives",
-                          "icon": "health_objectives"
-                        },
-                        {
-                          "id": "matrix",
-                          "label": "Matrix",
-                          "icon": "health_matrix"
-                        },
-                        {
-                          "id": "culinary",
-                          "label": "Culinary",
-                          "icon": "health_culinary"
-                        },
-                        {
-                          "id": "clash",
-                          "label": "Absorption clash",
-                          "icon": "health_clash"
-                        },
-                        {
-                          "id": "thermal",
-                          "label": "Thermal",
-                          "icon": "health_thermal"
-                        },
-                        {
-                          "id": "hemo",
-                          "label": "Hemodynamics",
-                          "icon": "health_hemo"
-                        },
-                        {
-                          "id": "shop",
-                          "label": "Supermarket",
-                          "icon": "health_shop"
-                        },
-                        {
-                          "id": "dossier",
-                          "label": "Dossier",
-                          "icon": "health_dossier"
-                        },
-                        {
-                          "id": "workout",
-                          "label": "Workout plan",
-                          "icon": "ic_gym"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "health-profile",
-                      "label": "Record",
-                      "icon": "ic_nav_health"
-                    }
-                  ]
-                },
-                {
-                  "id": "trk-money",
-                  "label": "Money",
-                  "icon": "payments",
-                  "pages": [
-                    {
-                      "id": "trk-money-analytics",
-                      "label": "Analytics",
-                      "icon": "bar_chart"
-                    },
-                    {
-                      "id": "trk-money-statements",
-                      "label": "Statements",
-                      "icon": "description"
-                    }
-                  ]
-                },
-                {
-                  "id": "trk-media",
-                  "label": "Media",
-                  "icon": "ic_p_pursuits"
-                }
-              ]
+              "id": "trk-nav",
+              "label": "Nav",
+              "icon": "timeline"
+            },
+            {
+              "id": "trk-health",
+              "label": "Health",
+              "icon": "ic_nav_health"
+            },
+            {
+              "id": "trk-money",
+              "label": "Money",
+              "icon": "payments"
+            },
+            {
+              "id": "trk-media",
+              "label": "Media",
+              "icon": "ic_p_pursuits"
             },
             {
               "id": "shelf",
@@ -11859,6 +11727,192 @@
               "id": "pers-qrcode",
               "label": "QR Codes",
               "icon": "ic_link_tile"
+            }
+          ],
+          "details": [
+            {
+              "id": "tracked",
+              "label": "Tracked",
+              "icon": "monitor_heart",
+              "tab": "trk-health",
+              "group": "Trackers",
+              "file": "trackers-top/trk-health/trackers/tracked"
+            },
+            {
+              "id": "activities",
+              "label": "Activities",
+              "icon": "ic_p_health_activity",
+              "tab": "trk-health",
+              "group": "Trackers",
+              "file": "trackers-top/trk-health/trackers/activities"
+            },
+            {
+              "id": "bodycomp",
+              "label": "Body comp",
+              "icon": "ic_p_health_body",
+              "tab": "trk-health",
+              "group": "Trackers",
+              "file": "trackers-top/trk-health/trackers/bodycomp"
+            },
+            {
+              "id": "hr",
+              "label": "HR & HRV",
+              "icon": "ic_p_health_vitals",
+              "tab": "trk-health",
+              "group": "Trackers",
+              "file": "trackers-top/trk-health/trackers/hr"
+            },
+            {
+              "id": "sleep",
+              "label": "Sleep",
+              "icon": "ic_p_health_sleep",
+              "tab": "trk-health",
+              "group": "Trackers",
+              "file": "trackers-top/trk-health/trackers/sleep"
+            },
+            {
+              "id": "home",
+              "label": "Index",
+              "icon": "home",
+              "tab": "trk-health",
+              "group": "Plan",
+              "file": "trackers-top/trk-health/plan/home"
+            },
+            {
+              "id": "bio",
+              "label": "Anthropometrics",
+              "icon": "health_bio",
+              "tab": "trk-health",
+              "group": "Plan",
+              "file": "trackers-top/trk-health/plan/bio"
+            },
+            {
+              "id": "circadian",
+              "label": "Circadian",
+              "icon": "health_circadian",
+              "tab": "trk-health",
+              "group": "Plan",
+              "file": "trackers-top/trk-health/plan/circadian"
+            },
+            {
+              "id": "biomarkers",
+              "label": "Biomarkers",
+              "icon": "health_biomarkers",
+              "tab": "trk-health",
+              "group": "Plan",
+              "file": "trackers-top/trk-health/plan/biomarkers"
+            },
+            {
+              "id": "timeline",
+              "label": "Timeline",
+              "icon": "timeline",
+              "tab": "trk-health",
+              "group": "Plan",
+              "file": "trackers-top/trk-health/plan/timeline"
+            },
+            {
+              "id": "objectives",
+              "label": "Objectives",
+              "icon": "health_objectives",
+              "tab": "trk-health",
+              "group": "Plan",
+              "file": "trackers-top/trk-health/plan/objectives"
+            },
+            {
+              "id": "matrix",
+              "label": "Matrix",
+              "icon": "health_matrix",
+              "tab": "trk-health",
+              "group": "Plan",
+              "file": "trackers-top/trk-health/plan/matrix"
+            },
+            {
+              "id": "culinary",
+              "label": "Culinary",
+              "icon": "health_culinary",
+              "tab": "trk-health",
+              "group": "Plan",
+              "file": "trackers-top/trk-health/plan/culinary"
+            },
+            {
+              "id": "clash",
+              "label": "Absorption clash",
+              "icon": "health_clash",
+              "tab": "trk-health",
+              "group": "Plan",
+              "file": "trackers-top/trk-health/plan/clash"
+            },
+            {
+              "id": "thermal",
+              "label": "Thermal",
+              "icon": "health_thermal",
+              "tab": "trk-health",
+              "group": "Plan",
+              "file": "trackers-top/trk-health/plan/thermal"
+            },
+            {
+              "id": "hemo",
+              "label": "Hemodynamics",
+              "icon": "health_hemo",
+              "tab": "trk-health",
+              "group": "Plan",
+              "file": "trackers-top/trk-health/plan/hemo"
+            },
+            {
+              "id": "shop",
+              "label": "Supermarket",
+              "icon": "health_shop",
+              "tab": "trk-health",
+              "group": "Plan",
+              "file": "trackers-top/trk-health/plan/shop"
+            },
+            {
+              "id": "dossier",
+              "label": "Dossier",
+              "icon": "health_dossier",
+              "tab": "trk-health",
+              "group": "Plan",
+              "file": "trackers-top/trk-health/plan/dossier"
+            },
+            {
+              "id": "workout",
+              "label": "Workout plan",
+              "icon": "ic_gym",
+              "tab": "trk-health",
+              "group": "Plan",
+              "file": "trackers-top/trk-health/plan/workout"
+            },
+            {
+              "id": "health-profile",
+              "label": "Record",
+              "icon": "ic_nav_health",
+              "tab": "trk-health",
+              "group": "Record",
+              "file": "trackers-top/trk-health/health-profile"
+            },
+            {
+              "id": "trk-money-analytics",
+              "label": "Analytics",
+              "icon": "bar_chart",
+              "tab": "trk-money",
+              "group": "",
+              "file": "trackers-top/trk-money/trk-money-analytics"
+            },
+            {
+              "id": "trk-money-statements",
+              "label": "Statements",
+              "icon": "description",
+              "tab": "trk-money",
+              "group": "",
+              "file": "trackers-top/trk-money/trk-money-statements"
+            },
+            {
+              "id": "trk-money-portfolio",
+              "label": "Portfolio",
+              "icon": "payments",
+              "tab": "trk-money",
+              "group": "",
+              "file": "trackers-top/trk-money/trk-money-portfolio"
             }
           ]
         },

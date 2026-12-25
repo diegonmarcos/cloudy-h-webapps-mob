@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-keyboard.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "7c5ad4ba",
-  "date": "2026-12-25T12:21:58Z",
+  "sha": "5cddc1e1",
+  "date": "2026-12-25T15:13:14Z",
   "page": "/cloud-web/apps/cloud-keyboard/"
 }

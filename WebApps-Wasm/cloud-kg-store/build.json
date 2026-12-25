@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-kg-store.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "ce5969c4",
-  "date": "2026-12-25T12:30:19Z",
+  "sha": "80eb2038",
+  "date": "2026-12-25T15:17:30Z",
   "page": "/cloud-web/apps/cloud-kg-store/"
 }
