@@ -362,6 +362,12 @@
           "target": "extapp:cloud-terminal-nix"
         },
         {
+          "id": "ai-termux",
+          "label": "Termux",
+          "icon": "ic_tile_cloud_termux",
+          "target": "extapp:cloud-terminal-termux"
+        },
+        {
           "id": "agi-sep-3",
           "label": "|",
           "separator": true
@@ -499,7 +505,132 @@
           "id": "setup-c3-agi",
           "label": "Cloud - AGI",
           "icon": "ic_qm_obj_robot",
-          "target": "extapp:cloud-c3#page:agi/agi_ml_router"
+          "tiles": [
+            {
+              "id": "setup-c3-agi-models",
+              "label": "Models",
+              "icon": "ic_ai_sparkle",
+              "tiles": [
+                {
+                  "id": "setup-c3-agi-ml-router",
+                  "label": "C3 ML Router",
+                  "icon": "ic_qm_obj_robot",
+                  "target": "extapp:cloud-c3#page:agi/agi_ml_router"
+                },
+                {
+                  "id": "setup-c3-agi-claude",
+                  "label": "Claude",
+                  "icon": "ic_chat",
+                  "target": "extapp:cloud-c3#page:agi/agi_claude"
+                },
+                {
+                  "id": "setup-c3-agi-gemini",
+                  "label": "Gemini",
+                  "icon": "ic_sparkles",
+                  "target": "extapp:cloud-c3#page:agi/agi_gemini"
+                },
+                {
+                  "id": "setup-c3-agi-lite",
+                  "label": "Lite",
+                  "icon": "ic_p_sol_tools",
+                  "target": "extapp:cloud-c3#page:agi/agi_lite"
+                },
+                {
+                  "id": "setup-c3-agi-tiny",
+                  "label": "Tiny",
+                  "icon": "ic_p_sol_other",
+                  "target": "extapp:cloud-c3#page:agi/agi_tiny"
+                }
+              ]
+            },
+            {
+              "id": "setup-c3-agi-apps",
+              "label": "Apps",
+              "icon": "ic_robot",
+              "tiles": [
+                {
+                  "id": "setup-c3-agi-app-router",
+                  "label": "C3 ML Router",
+                  "icon": "ic_qm_obj_robot",
+                  "target": "extapp:cloud-c3#page:agi/agi_app_router"
+                },
+                {
+                  "id": "setup-c3-agi-self-healing",
+                  "label": "Self Healing System",
+                  "icon": "ic_p_c3_health",
+                  "target": "extapp:cloud-c3#page:agi/agi_self_healing"
+                }
+              ]
+            },
+            {
+              "id": "setup-c3-agi-context",
+              "label": "Context",
+              "icon": "ic_p_c3_stack",
+              "tiles": [
+                {
+                  "id": "setup-c3-agi-plugins",
+                  "label": "Plugins",
+                  "icon": "ic_code",
+                  "target": "extapp:cloud-c3#page:agi/agi_plugins"
+                },
+                {
+                  "id": "setup-c3-agi-ctx-agents",
+                  "label": "Agents",
+                  "icon": "ic_robot",
+                  "target": "extapp:cloud-c3#page:agi/agi_ctx_agents"
+                },
+                {
+                  "id": "setup-c3-agi-skills",
+                  "label": "Skills",
+                  "icon": "ic_ai_sparkle",
+                  "target": "extapp:cloud-c3#page:agi/agi_skills"
+                },
+                {
+                  "id": "setup-c3-agi-rules",
+                  "label": "Rules",
+                  "icon": "ic_p_sol_personal",
+                  "target": "extapp:cloud-c3#page:agi/agi_rules"
+                },
+                {
+                  "id": "setup-c3-agi-mcps",
+                  "label": "MCPs",
+                  "icon": "ic_p_sol_cloud",
+                  "target": "extapp:cloud-c3#page:agi/agi_mcps"
+                },
+                {
+                  "id": "setup-c3-agi-hooks",
+                  "label": "Hooks",
+                  "icon": "ic_p_sol_tools",
+                  "target": "extapp:cloud-c3#page:agi/agi_hooks"
+                }
+              ]
+            },
+            {
+              "id": "setup-c3-agi-agents",
+              "label": "Agents",
+              "icon": "ic_p_sol_personal",
+              "tiles": [
+                {
+                  "id": "setup-c3-agi-agents-active",
+                  "label": "Active",
+                  "icon": "ic_robot",
+                  "target": "extapp:cloud-c3#page:agi/agi_agents_active"
+                },
+                {
+                  "id": "setup-c3-agi-agents-idle",
+                  "label": "Idle",
+                  "icon": "ic_p_sol_other",
+                  "target": "extapp:cloud-c3#page:agi/agi_agents_idle"
+                },
+                {
+                  "id": "setup-c3-agi-agents-history",
+                  "label": "History",
+                  "icon": "ic_p_c3_stack",
+                  "target": "extapp:cloud-c3#page:agi/agi_agents_history"
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "setup-c3-stores",
@@ -512,6 +643,29 @@
           "label": "Cloud - Obsv",
           "icon": "ic_p_c3_health",
           "target": "extapp:cloud-c3#page:ops/alerts"
+        },
+        {
+          "id": "setup-c3-sep-apps",
+          "label": "|",
+          "separator": true
+        },
+        {
+          "id": "setup-c3-app-morpheus",
+          "label": "Morpheus",
+          "icon": "ic_tile_c3_morpheus",
+          "target": "extapp:c3-morpheus"
+        },
+        {
+          "id": "setup-c3-app-watchtower",
+          "label": "Watchtower",
+          "icon": "ic_tile_c3_watchtower",
+          "target": "extapp:c3-watchtower"
+        },
+        {
+          "id": "setup-c3-app-watchdog",
+          "label": "Watchdog",
+          "icon": "ic_tile_c3_watchdog",
+          "target": "extapp:c3-watchdog"
         }
       ]
     },

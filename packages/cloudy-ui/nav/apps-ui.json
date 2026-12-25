@@ -6328,6 +6328,19 @@
           "services": "projects"
         },
         "pages": {
+          "agi/context/plugins": "agi/agi_plugins",
+          "agi/context/agents": "agi/agi_ctx_agents",
+          "agi/context/skills": "agi/agi_skills",
+          "agi/context/rules": "agi/agi_rules",
+          "agi/context/mcps": "agi/agi_mcps",
+          "agi/context/hooks": "agi/agi_hooks",
+          "agi/apps/agents": "agi/agi_ctx_agents",
+          "agi/agi_agents": "agi/agi_ctx_agents",
+          "agi_agents": "agi/agi_ctx_agents",
+          "agi/agents": "agi/agi_agents_active",
+          "agi/agents/active": "agi/agi_agents_active",
+          "agi/agents/idle": "agi/agi_agents_idle",
+          "agi/agents/history": "agi/agi_agents_history",
           "stores_factory": "stores/stores_deployments",
           "stores_registry": "stores/stores_releases",
           "stores_matrix": "stores/stores_deployments",
@@ -6667,6 +6680,20 @@
               "kind": "services"
             }
           ]
+        },
+        "row_icons": {
+          "default": "ic_row_api",
+          "svc_network": "ic_row_network",
+          "svc_agi": "ic_row_agi",
+          "svc_stores": "ic_row_store",
+          "svc_obsv": "ic_row_monitoring",
+          "prj-unix-superapp_apks": "ic_row_android",
+          "prj-unix-cloudme_apks": "ic_row_android",
+          "prj-unix-superapp_svc_infra-api-cloud-superapp-mcp": "ic_row_mcp",
+          "prj-unix-cloudme_svc_infra-api-cloud-me-api": "ic_row_api",
+          "prj-capital-finterm_svc_infra-obs-ntfy": "ic_row_notifications",
+          "prj-capital-finterm_svc_user-fin-fin-api": "ic_row_api",
+          "prj-capital-finterm_svc_user-news-news-gdelt": "ic_row_news"
         },
         "row_services": {
           "pj-unix-cloudy": [

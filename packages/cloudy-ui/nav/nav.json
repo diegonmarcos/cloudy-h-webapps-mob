@@ -2110,6 +2110,12 @@
                 "target": "extapp:cloud-terminal-nix"
               },
               {
+                "id": "ai-termux",
+                "label": "Termux",
+                "icon": "ic_tile_cloud_termux",
+                "target": "extapp:cloud-terminal-termux"
+              },
+              {
                 "id": "agi-sep-3",
                 "label": "|",
                 "separator": true
@@ -2247,7 +2253,132 @@
                 "id": "setup-c3-agi",
                 "label": "Cloud - AGI",
                 "icon": "ic_qm_obj_robot",
-                "target": "extapp:cloud-c3#page:agi/agi_ml_router"
+                "tiles": [
+                  {
+                    "id": "setup-c3-agi-models",
+                    "label": "Models",
+                    "icon": "ic_ai_sparkle",
+                    "tiles": [
+                      {
+                        "id": "setup-c3-agi-ml-router",
+                        "label": "C3 ML Router",
+                        "icon": "ic_qm_obj_robot",
+                        "target": "extapp:cloud-c3#page:agi/agi_ml_router"
+                      },
+                      {
+                        "id": "setup-c3-agi-claude",
+                        "label": "Claude",
+                        "icon": "ic_chat",
+                        "target": "extapp:cloud-c3#page:agi/agi_claude"
+                      },
+                      {
+                        "id": "setup-c3-agi-gemini",
+                        "label": "Gemini",
+                        "icon": "ic_sparkles",
+                        "target": "extapp:cloud-c3#page:agi/agi_gemini"
+                      },
+                      {
+                        "id": "setup-c3-agi-lite",
+                        "label": "Lite",
+                        "icon": "ic_p_sol_tools",
+                        "target": "extapp:cloud-c3#page:agi/agi_lite"
+                      },
+                      {
+                        "id": "setup-c3-agi-tiny",
+                        "label": "Tiny",
+                        "icon": "ic_p_sol_other",
+                        "target": "extapp:cloud-c3#page:agi/agi_tiny"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "setup-c3-agi-apps",
+                    "label": "Apps",
+                    "icon": "ic_robot",
+                    "tiles": [
+                      {
+                        "id": "setup-c3-agi-app-router",
+                        "label": "C3 ML Router",
+                        "icon": "ic_qm_obj_robot",
+                        "target": "extapp:cloud-c3#page:agi/agi_app_router"
+                      },
+                      {
+                        "id": "setup-c3-agi-self-healing",
+                        "label": "Self Healing System",
+                        "icon": "ic_p_c3_health",
+                        "target": "extapp:cloud-c3#page:agi/agi_self_healing"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "setup-c3-agi-context",
+                    "label": "Context",
+                    "icon": "ic_p_c3_stack",
+                    "tiles": [
+                      {
+                        "id": "setup-c3-agi-plugins",
+                        "label": "Plugins",
+                        "icon": "ic_code",
+                        "target": "extapp:cloud-c3#page:agi/agi_plugins"
+                      },
+                      {
+                        "id": "setup-c3-agi-ctx-agents",
+                        "label": "Agents",
+                        "icon": "ic_robot",
+                        "target": "extapp:cloud-c3#page:agi/agi_ctx_agents"
+                      },
+                      {
+                        "id": "setup-c3-agi-skills",
+                        "label": "Skills",
+                        "icon": "ic_ai_sparkle",
+                        "target": "extapp:cloud-c3#page:agi/agi_skills"
+                      },
+                      {
+                        "id": "setup-c3-agi-rules",
+                        "label": "Rules",
+                        "icon": "ic_p_sol_personal",
+                        "target": "extapp:cloud-c3#page:agi/agi_rules"
+                      },
+                      {
+                        "id": "setup-c3-agi-mcps",
+                        "label": "MCPs",
+                        "icon": "ic_p_sol_cloud",
+                        "target": "extapp:cloud-c3#page:agi/agi_mcps"
+                      },
+                      {
+                        "id": "setup-c3-agi-hooks",
+                        "label": "Hooks",
+                        "icon": "ic_p_sol_tools",
+                        "target": "extapp:cloud-c3#page:agi/agi_hooks"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "setup-c3-agi-agents",
+                    "label": "Agents",
+                    "icon": "ic_p_sol_personal",
+                    "tiles": [
+                      {
+                        "id": "setup-c3-agi-agents-active",
+                        "label": "Active",
+                        "icon": "ic_robot",
+                        "target": "extapp:cloud-c3#page:agi/agi_agents_active"
+                      },
+                      {
+                        "id": "setup-c3-agi-agents-idle",
+                        "label": "Idle",
+                        "icon": "ic_p_sol_other",
+                        "target": "extapp:cloud-c3#page:agi/agi_agents_idle"
+                      },
+                      {
+                        "id": "setup-c3-agi-agents-history",
+                        "label": "History",
+                        "icon": "ic_p_c3_stack",
+                        "target": "extapp:cloud-c3#page:agi/agi_agents_history"
+                      }
+                    ]
+                  }
+                ]
               },
               {
                 "id": "setup-c3-stores",
@@ -2260,6 +2391,29 @@
                 "label": "Cloud - Obsv",
                 "icon": "ic_p_c3_health",
                 "target": "extapp:cloud-c3#page:ops/alerts"
+              },
+              {
+                "id": "setup-c3-sep-apps",
+                "label": "|",
+                "separator": true
+              },
+              {
+                "id": "setup-c3-app-morpheus",
+                "label": "Morpheus",
+                "icon": "ic_tile_c3_morpheus",
+                "target": "extapp:c3-morpheus"
+              },
+              {
+                "id": "setup-c3-app-watchtower",
+                "label": "Watchtower",
+                "icon": "ic_tile_c3_watchtower",
+                "target": "extapp:c3-watchtower"
+              },
+              {
+                "id": "setup-c3-app-watchdog",
+                "label": "Watchdog",
+                "icon": "ic_tile_c3_watchdog",
+                "target": "extapp:c3-watchdog"
               }
             ]
           },
@@ -5797,7 +5951,7 @@
             "parent": "Cloud",
             "label": "Cloudy C3",
             "icon": "ic_cloud_control",
-            "action": "extapp:cloud-c3",
+            "action": "extapp:cloud-c3#page:home",
             "group": "C3",
             "subgroup": ""
           },
@@ -9633,10 +9787,10 @@
       "id": "cloud-terminal-termux",
       "dir": null,
       "package": "cld.termux",
-      "name": "cloud-terminal-termux",
-      "label": "cloud-terminal-termux",
-      "icon": null,
-      "group": null,
+      "name": "Termux",
+      "label": "Termux",
+      "icon": "ic_tile_cloud_termux",
+      "group": "AGI",
       "category": null,
       "description": null,
       "kind": "card",
@@ -13536,57 +13690,93 @@
       "dir": "ac_c3-watchdog",
       "package": "com.diegonmarcos.watchdog",
       "name": "Cloud C3 Watchdog",
-      "label": "Cloud C3 Watchdog",
-      "icon": null,
-      "group": null,
+      "label": "Watchdog",
+      "icon": "ic_tile_c3_watchdog",
+      "group": "Setup C3",
       "category": "android",
       "description": "The c3-watchdog panel as an Android app: a WebView showing the REAL dashboard, drawn by c3-watchdog-tui inside nix-on-droid and transcribed to HTML.",
-      "kind": "card",
-      "wasm": null,
-      "default_section": null,
-      "bottom_nav": [],
+      "kind": "app",
+      "wasm": "c3-watchdog",
+      "default_section": "dashboard",
+      "bottom_nav": [
+        "dashboard"
+      ],
       "top_bar": null,
       "nav_ui": null,
       "configs_ui": [],
-      "sections": []
+      "sections": [
+        {
+          "id": "dashboard",
+          "label": "Dashboard"
+        }
+      ]
     },
     {
       "id": "c3-morpheus",
       "dir": "ac_c3-morpheus",
       "package": "com.diegonmarcos.morpheus",
       "name": "Cloud C3 Morpheus",
-      "label": "Cloud C3 Morpheus",
-      "icon": null,
-      "group": null,
+      "label": "Morpheus",
+      "icon": "ic_tile_c3_morpheus",
+      "group": "Setup C3",
       "category": "android",
       "description": "c3-morpheus on a phone: the cloud's workflow orchestrator. Four panels — the Dagu workflow list, the probe registry that declares what 'healthy' means, the fleet control panel, and the PM board (Paca). c3-watchdog keeps what is running alive; c3-morpheus decides what runs.",
-      "kind": "card",
-      "wasm": null,
-      "default_section": null,
-      "bottom_nav": [],
+      "kind": "app",
+      "wasm": "c3-morpheus",
+      "default_section": "workflows",
+      "bottom_nav": [
+        "workflows",
+        "health",
+        "fleet",
+        "boards"
+      ],
       "top_bar": null,
       "nav_ui": null,
       "configs_ui": [],
-      "sections": []
+      "sections": [
+        {
+          "id": "workflows",
+          "label": "Workflows"
+        },
+        {
+          "id": "health",
+          "label": "Health"
+        },
+        {
+          "id": "fleet",
+          "label": "Fleet"
+        },
+        {
+          "id": "boards",
+          "label": "Boards"
+        }
+      ]
     },
     {
       "id": "c3-watchtower",
       "dir": "ac_c3-watchtower",
       "package": "com.diegonmarcos.watchtower",
       "name": "Cloud C3 Watchtower",
-      "label": "Cloud C3 Watchtower",
-      "icon": null,
-      "group": null,
+      "label": "Watchtower",
+      "icon": "ic_tile_c3_watchtower",
+      "group": "Setup C3",
       "category": "android",
       "description": "c3-watchtower on a phone: ANALYTICS over the cloud's delivery pipeline. Watchdog watches what is running, Morpheus decides what runs, WatchTower counts what ran — per repo and per workflow, over a window: how many runs, what share of them succeeded, which workflow is failing, and how long ago the last green was.",
-      "kind": "card",
-      "wasm": null,
-      "default_section": null,
-      "bottom_nav": [],
+      "kind": "app",
+      "wasm": "c3-watchtower",
+      "default_section": "overview",
+      "bottom_nav": [
+        "overview"
+      ],
       "top_bar": null,
       "nav_ui": null,
       "configs_ui": [],
-      "sections": []
+      "sections": [
+        {
+          "id": "overview",
+          "label": "Overview"
+        }
+      ]
     },
     {
       "id": "cloud-c3",
@@ -14289,6 +14479,7 @@
                   "icon": "ic_p_c3_stack",
                   "project": "pj-unix-superapp",
                   "link": "page:stores/stores_releases",
+                  "tile_icon": "ic_row_android",
                   "pages": [
                     {
                       "id": "prj-unix-superapp_apks_link",
@@ -14309,6 +14500,7 @@
                   ],
                   "stack": "infra-api_cloud-superapp-mcp",
                   "short_label": "SuperApp MCP",
+                  "tile_icon": "ic_row_mcp",
                   "pages": [
                     {
                       "id": "prj-unix-superapp_svc_infra-api-cloud-superapp-mcp_containers",
@@ -14843,6 +15035,7 @@
                   "nav_view": "svc_network_containers",
                   "link": "page:network/vpn",
                   "group": "Infra",
+                  "tile_icon": "ic_row_network",
                   "pages": [
                     {
                       "id": "svc_network_containers",
@@ -14898,6 +15091,7 @@
                   "select": {
                     "category": "AGI"
                   },
+                  "tile_icon": "ic_row_agi",
                   "pages": [
                     {
                       "id": "svc_agi_containers",
@@ -14963,6 +15157,7 @@
                   "project": "pj-unix-cloudy",
                   "link": "page:stores",
                   "group": "Infra",
+                  "tile_icon": "ic_row_store",
                   "pages": [
                     {
                       "id": "svc_stores_link",
@@ -14980,6 +15175,7 @@
                   "project": "pj-unix-cloudy",
                   "link": "page:ops",
                   "group": "Infra",
+                  "tile_icon": "ic_row_monitoring",
                   "pages": [
                     {
                       "id": "svc_obsv_link",
@@ -15072,6 +15268,7 @@
                   "icon": "ic_p_c3_stack",
                   "project": "pj-unix-cloudme",
                   "link": "page:stores/stores_releases",
+                  "tile_icon": "ic_row_android",
                   "pages": [
                     {
                       "id": "prj-unix-cloudme_apks_link",
@@ -15091,6 +15288,7 @@
                     "cloud-me-api"
                   ],
                   "stack": "infra-api_cloud-me-api",
+                  "tile_icon": "ic_row_api",
                   "pages": [
                     {
                       "id": "prj-unix-cloudme_svc_infra-api-cloud-me-api_containers",
@@ -15526,6 +15724,7 @@
                     "rss-gateway"
                   ],
                   "stack": "infra-obs_ntfy",
+                  "tile_icon": "ic_row_notifications",
                   "pages": [
                     {
                       "id": "prj-capital-finterm_svc_infra-obs-ntfy_containers",
@@ -15572,6 +15771,7 @@
                     "fin-api"
                   ],
                   "stack": "user-fin_fin-api",
+                  "tile_icon": "ic_row_api",
                   "pages": [
                     {
                       "id": "prj-capital-finterm_svc_user-fin-fin-api_containers",
@@ -15615,6 +15815,7 @@
                     "news-gdelt"
                   ],
                   "stack": "user-news_news-gdelt",
+                  "tile_icon": "ic_row_news",
                   "pages": [
                     {
                       "id": "prj-capital-finterm_svc_user-news-news-gdelt_containers",
@@ -18236,8 +18437,7 @@
               "icon": "smart_toy",
               "pages": [
                 "agi_app_router",
-                "agi_self_healing",
-                "agi_agents"
+                "agi_self_healing"
               ]
             },
             {
@@ -18245,8 +18445,22 @@
               "label": "Context",
               "icon": "hub",
               "pages": [
+                "agi_plugins",
+                "agi_ctx_agents",
                 "agi_skills",
-                "agi_mcps"
+                "agi_rules",
+                "agi_mcps",
+                "agi_hooks"
+              ]
+            },
+            {
+              "id": "agents",
+              "label": "Agents",
+              "icon": "ic_p_c3_stack",
+              "pages": [
+                "agi_agents_active",
+                "agi_agents_idle",
+                "agi_agents_history"
               ]
             }
           ],
@@ -18315,84 +18529,6 @@
                 "task": "nlp/rerank",
                 "runtime": "proxy",
                 "bytes": 0
-              }
-            ],
-            "skills": [
-              {
-                "name": "c3-infra",
-                "description": "Owner rules for ANY fleet, Android app, CI, GitHub Actions, backlog/ticket, MCP, Caddy/addressing, secrets or agent-orchestration work in the c3 repos (cloud-*, _git-repos-master). Load before acting.",
-                "plugin": "c3-infra"
-              },
-              {
-                "name": "ponytail",
-                "description": ">",
-                "plugin": "ponytail"
-              },
-              {
-                "name": "ponytail-audit",
-                "description": ">",
-                "plugin": "ponytail"
-              },
-              {
-                "name": "ponytail-debt",
-                "description": ">",
-                "plugin": "ponytail"
-              },
-              {
-                "name": "ponytail-gain",
-                "description": ">",
-                "plugin": "ponytail"
-              },
-              {
-                "name": "ponytail-help",
-                "description": ">",
-                "plugin": "ponytail"
-              },
-              {
-                "name": "ponytail-review",
-                "description": ">",
-                "plugin": "ponytail"
-              },
-              {
-                "name": "claude-api",
-                "description": "\"Build, debug, and optimize Claude API / Anthropic SDK apps. Apps built with this skill should include prompt caching. Also handles migrating existing Claude API code between Claude model versions (4.",
-                "plugin": "skill-claude-api-plugin"
-              }
-            ],
-            "plugins": [
-              ".claude-plugin",
-              "c3-infra",
-              "compression-cloud-ai-plugin",
-              "hooks-stack-framework-principles-cloud-ai-plugin",
-              "memory-system-cloud-ai-plugin",
-              "ponytail",
-              "skill-claude-api-plugin",
-              "sub-agents-cloud-ai-plugin"
-            ],
-            "agents": [
-              {
-                "name": "build",
-                "description": "Implementation worker for a single scoped change — edit files, run the build, report the diff. Use when the change is well-defined and self-contained."
-              },
-              {
-                "name": "explore",
-                "description": "Fast read-only scout. Use to find files, symbols, configs, or answer \"where is X / which files do Y\" across any repo. Returns locations + minimal excerpts, never edits."
-              },
-              {
-                "name": "general-purpose",
-                "description": "General-purpose agent for multi-step research and tasks. Lean override of the built-in: shell, file and web tools plus only the fleet MCP router (cloudy-all-mcp, under 1k tokens)."
-              },
-              {
-                "name": "infra",
-                "description": "Worker for fleet tasks (VMs, Docker, CI, GCP/OCI/Cloudflare, mail, drive, phones, Workspace) through the fleet MCP router cloudy-all-mcp (search_tools / describe_tool / call_tool, under 1k tokens at s"
-              },
-              {
-                "name": "ops",
-                "description": "Infra/CI runner — check gh workflow runs, tail logs, inspect docker/systemd state, verify deploys. Use for pipeline and fleet status work."
-              },
-              {
-                "name": "review",
-                "description": "Adversarial verifier. Give it a claim, finding, or diff — it tries to REFUTE it with evidence and returns CONFIRMED or REFUTED with proof. Read-only."
               }
             ]
           },
@@ -18495,11 +18631,35 @@
               "kind": "self_healing"
             },
             {
-              "id": "agi_agents",
+              "id": "agi_plugins",
+              "label": "Plugins",
+              "icon": "ic_code",
+              "kind": "agi_ctx_plugins",
+              "links": [
+                {
+                  "label": "Configs > Plugins (the plugin MCP tools)",
+                  "target": "page:configs/plugins"
+                }
+              ]
+            },
+            {
+              "id": "agi_ctx_agents",
               "label": "Agents",
               "icon": "smart_toy",
-              "kind": "agi_agents",
+              "kind": "agi_ctx_agents",
               "links": [
+                {
+                  "label": "Agents > Active",
+                  "target": "page:agi/agi_agents_active"
+                },
+                {
+                  "label": "Agents > Idle",
+                  "target": "page:agi/agi_agents_idle"
+                },
+                {
+                  "label": "Agents > History",
+                  "target": "page:agi/agi_agents_history"
+                },
                 {
                   "label": "Stores > Agents: active",
                   "target": "page:stores/stores_agents_active"
@@ -18516,9 +18676,9 @@
             },
             {
               "id": "agi_skills",
-              "label": "Plugins and Skills",
+              "label": "Skills",
               "icon": "ic_code",
-              "kind": "agi_skills",
+              "kind": "agi_ctx_skills",
               "links": [
                 {
                   "label": "Configs > Plugins (the plugin MCP tools)",
@@ -18527,15 +18687,51 @@
               ]
             },
             {
+              "id": "agi_rules",
+              "label": "Rules",
+              "icon": "ic_code",
+              "kind": "agi_ctx_rules"
+            },
+            {
               "id": "agi_mcps",
               "label": "MCPs",
               "icon": "hub",
-              "kind": "agi_mcps",
+              "kind": "agi_ctx_mcps",
               "links": [
                 {
                   "label": "Infra > APIs > C3 MCP (every tool and route)",
                   "target": "page:infra/api_endpoints"
                 }
+              ]
+            },
+            {
+              "id": "agi_hooks",
+              "label": "Hooks",
+              "icon": "hub",
+              "kind": "agi_ctx_hooks"
+            },
+            {
+              "id": "agi_agents_active",
+              "label": "Active",
+              "icon": "ic_p_c3_stack",
+              "datasets": [
+                "agents_active"
+              ]
+            },
+            {
+              "id": "agi_agents_idle",
+              "label": "Idle",
+              "icon": "ic_p_c3_stack",
+              "datasets": [
+                "agents_idle"
+              ]
+            },
+            {
+              "id": "agi_agents_history",
+              "label": "History",
+              "icon": "ic_p_c3_stack",
+              "datasets": [
+                "agents_history"
               ]
             }
           ]
@@ -21982,6 +22178,11 @@
               "id": "releases",
               "label": "Releases",
               "icon": "download_done"
+            },
+            {
+              "id": "queue",
+              "label": "Queue",
+              "icon": "checklist"
             },
             {
               "id": "workflow",
