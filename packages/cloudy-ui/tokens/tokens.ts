@@ -181,9 +181,6 @@ export const tokens = {
       "purple_fg": "#6a1b9a",
       "teal_bg": "#e0f2f1",
       "teal_fg": "#00695c"
-    },
-    "web": {
-      "background": "#0b0d10"
     }
   },
   "density": {
@@ -596,4 +593,4 @@ export type Tokens = typeof tokens;
 export const THEME_IDS = ["cloud","cloud_minimalist_black"] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 export const PALETTE_ROLES = ["window","surface","surface_selected","text_primary","text_secondary","accent","hairline","tile_ink"] as const;
-export const TOKEN_COUNT = 432;
+export const TOKEN_COUNT = 431;

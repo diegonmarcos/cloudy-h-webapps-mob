@@ -19,7 +19,6 @@ const RES = `${SA}/app/src/main/res`;
 const NAV = 'ab_cloud-libs-shared/libs/bottomnav/src/commonMain/kotlin/com/diegonmarcos/superapp/bottomnav';
 const NAV_RES = 'ab_cloud-libs-shared/libs/bottomnav/src/main/res/values';
 const KIT = 'ab_cloud-libs-shared/libs/ui-kit/src/commonMain/kotlin/com/diegonmarcos/superapp/uikit';
-const WEB_THEME = 'ab_cloud-libs-shared/web/fleet-ui/src/wasmJsMain/kotlin/com/diegonmarcos/fleet/web/FleetWebTheme.kt';
 const ICONS_JSON = '1_cicd/src/data/launcher-icons.json';
 
 const T = {}; // flat: "group.name" -> { type, value, src }
@@ -133,8 +132,6 @@ for (const n of [...saColors.keys()].filter((k) => /^tile_[a-z]+_(bg|fg)$/.test(
     put(`color.state.${s}`, 'color', v, `${rel}#KitPalette.DEFAULT_${s.toUpperCase()}`);
   }
 }
-// 5. the Wasm pages' background (FleetWebTheme.kt)
-put('color.web.background', 'color', kColor(/val FleetWebBackground = (Color\(0x[0-9A-Fa-f]{8}\))/.exec(need(WEB_THEME))?.[1] ?? fail('FleetWebBackground')), `${WEB_THEME}#FleetWebBackground`);
 // 6. category gradients (launcher-icons.json)
 {
   const cats = JSON.parse(need(ICONS_JSON)).categories ?? fail('launcher-icons.json categories');
