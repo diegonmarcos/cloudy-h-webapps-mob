@@ -21,8 +21,17 @@
     "cloud-media-center": { "url": "https://photos.diegonmarcos.com/", "service": "photoprism", "embeddable": false }
   },
   "web_builds": {
-    "_doc": "#2148 Cloud > WebApps lists every Kotlin/Wasm build PUBLISHED at https://diegonmarcos.github.io/cloud-web/apps/<slug>/ (slug = app id). `published_extra`: builds still live whose build.json web kind is retired (#1320: the SvelteKit mimic replaced them, the last wasm zip stays published), so nav.json apps[].wasm is null for them; also the DEFAULT web builds (#2275, cloudy-u-android ab_cloud-libs-shared/web-default) of the apps that have a Cloud > Apps tile. `retired`: apps with a build.json wasm declaration but NO published build (the app is retired, #2159 Cloud Account: its page 404s). scripts/webapps-embed.test.ts and tests/e2e/embed.spec.ts pin the tile set to this rule.",
-    "published_extra": ["cloud-calc", "cloud-c3", "cloud-superapp", "capital-stack-finterminal", "cloud-chat", "cloud-contacts", "cloud-gallery", "cloud-mail", "cloud-matrix", "cloud-media-center", "cloud-tasks", "cloud-terminal-nix", "cloud-terminal-termux"],
-    "retired": ["cloud-account"]
+    "_doc": "#2456 Cloud > WebApps lists ONLY wasm generated from an app's own source (nav.json apps[].wasm: cloudy-u-android build.json web.shared) and, under 'Service web', the services' own web clients (`service_web`: the apps whose build.json web.kind is container; each tile opens its app-links.json address). No hand-made web app is listed or published. `retired`: apps with no published build (Cloud Account, #2159).",
+    "service_web": [
+      "cloud-chat",
+      "cloud-contacts",
+      "cloud-gallery",
+      "cloud-mail",
+      "cloud-matrix",
+      "cloud-tasks"
+    ],
+    "retired": [
+      "cloud-account"
+    ]
   }
 }

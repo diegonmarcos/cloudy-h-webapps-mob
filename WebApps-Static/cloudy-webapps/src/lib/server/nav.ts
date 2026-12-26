@@ -88,36 +88,29 @@ export function cloudGroups(base: string): TileGroup[] {
   return groups;
 }
 
-/** The Kotlin/Wasm builds PUBLISHED on Pages, app id -> slug (nav-overlay.json web_builds): every nav.json apps[].wasm minus the retired apps with no
- *  published page (Cloud Account), plus the builds still live whose build.json web kind is retired (Cloud Calc, Cloud C3). */
-export const webBuilds = (): Map<string, string> => {
-  const wb = (overlay as unknown as { web_builds: { published_extra: string[]; retired: string[] } }).web_builds;
-  const out = new Map(APPS.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => [a.id, a.wasm as string]));
-  for (const id of wb.published_extra) if (!out.has(id)) out.set(id, id);
-  return out;
-};
-export const retiredApps = (): string[] => (overlay as unknown as { web_builds: { retired: string[] } }).web_builds.retired;
+/** The Kotlin/Wasm builds PUBLISHED on Pages, app id -> slug: nav.json apps[].wasm, i.e. only the wasm generated from an app's own source (#2456). */
+export const webBuilds = (): Map<string, string> => new Map(APPS.filter((a) => a.wasm && !retiredApps().includes(a.id)).map((a) => [a.id, a.wasm as string]));
+const webOverlay = (overlay as unknown as { web_builds: { service_web: string[]; retired: string[] } }).web_builds;
+export const retiredApps = (): string[] => webOverlay.retired;
 
-/** Cloud > WebApps (#2148): the WHOLE Cloud > Apps page (every group, tile, icon and the Actions row, as before be29f1ca; nothing narrowed) with each
- *  app's web version behind its tile: a tile of an app with a published Kotlin/Wasm build opens that build, every other APP tile is GREY and inert
- *  (href null, same label and icon); tiles that are not an app (page and section targets, the Actions row) keep their site page. Only retired apps (nav-overlay.json web_builds.retired: Cloud Account, #2159) leave. The former separate "Kotlin/Wasm pages" row is merged (#2212): each app keeps ONE tile in its own group, which opens its published wasm build and wears a small "wasm" badge. */
+/** Cloud > WebApps (#2456): the Cloud > Apps tiles that have a generated wasm, in their own groups with the "wasm" badge and the build's sha and date,
+ *  then 'Service web', the services' own web clients. An app with neither is not listed here (it stays in Apps). */
 export function webappsGroups(base: string): TileGroup[] {
   const wasm = webBuilds();
-  const retired = new Set(retiredApps());
   const srcGroups = sectionById.get('cloud')?.tile_groups ?? [];
   const groups: TileGroup[] = [];
+  const services: TileItem[] = [];
   cloudGroups(base).forEach((g, gi) => {
     const src = (srcGroups[gi]?.title === g.title ? srcGroups[gi].tiles : []).filter((t) => !(t.separator || t.label === '|'));
     const tiles = g.tiles.flatMap((t, i): TileItem[] => {
-      const app = src[i] ? (linkOf(src[i])?.id ?? (wasm.has(src[i].id ?? '') ? (src[i].id as string) : '')) : '';   // #2212 the SuperApp tile targets app://, its id is the published slug
-      if (retired.has(app)) return [];
+      const app = src[i] ? (linkOf(src[i])?.id ?? src[i].id ?? '') : '';   // #2212 the SuperApp tile targets app://, its id is the published slug
+      if (webOverlay.service_web.includes(app)) services.push({ ...t, separatorAfter: false });
       const w = wasm.get(app);
-      if (w) return [{ ...t, href: `${WASM_BASE}/${w}/`, external: true, grey: false, badge: 'wasm', build: wasmBuilds.builds[w as keyof typeof wasmBuilds.builds] ?? undefined }];
-      // owner decision 2026-12-18: an app WITHOUT a Kotlin/Wasm build is never hidden, it is a GREY inert tile (same label and icon, no href, no tap)
-      return [app ? { ...t, href: null, external: false, grey: true } : t];
+      return w ? [{ ...t, href: `${WASM_BASE}/${w}/`, external: true, grey: false, badge: 'wasm', build: wasmBuilds.builds[w as keyof typeof wasmBuilds.builds] ?? undefined }] : [];
     });
     if (tiles.length) groups.push({ ...g, tiles });
   });
+  if (services.length) groups.push({ title: 'Service web', tiles: services });
   return groups;
 }
 

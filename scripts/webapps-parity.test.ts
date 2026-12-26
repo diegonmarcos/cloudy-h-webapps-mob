@@ -31,7 +31,7 @@ const tiles = groups.flatMap((g) => g.tiles.filter((t) => !t.separator).map((t) 
 
 describe('webapps parity (#1958)', () => {
   it('nothing the site had before is lost without a declared reason', () => {
-    const bad = checkParity(read('data/parity-baseline-1958.json'), read('data/parity-declared-drops.json'), { tiles, nav_slugs: navSlugs, routes, cloud_pages: pages });
+    const bad = checkParity(read('data/parity-baseline-1958.json'), read('data/parity-declared-drops.json'), { tiles, nav_slugs: navSlugs, routes, cloud_pages: pages, wasm: nav.apps.filter((a: { wasm?: string }) => a.wasm).map((a: { id: string }) => a.id) });
     expect(bad).toEqual([]);
   });
   it('the site app list (shared nav + service pages) is the App page declaration, group for group', () => {

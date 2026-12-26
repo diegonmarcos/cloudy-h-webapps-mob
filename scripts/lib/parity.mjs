@@ -23,7 +23,8 @@ export function checkParity(baseline, drops, current) {
   const curRoutes = new Set(current.routes);
   const lost = baseline.routes.filter((r) => !curRoutes.has(r));
   for (const r of lost) if (!drops.routes.find((d) => r.startsWith(d.prefix) && d.reason)) bad.push(`route ${r} lost without a declared reason`);
-  for (const d of drops.routes) if (!lost.some((r) => r.startsWith(d.prefix))) bad.push(`declared route drop ${d.prefix} matches nothing lost (stale declaration)`);
+  // #2456 a drop that names its app ends by itself when that app publishes a generated wasm (current.wasm): its portal route is back
+  for (const d of drops.routes) if (!lost.some((r) => r.startsWith(d.prefix)) && !(d.app && current.wasm?.includes(d.app))) bad.push(`declared route drop ${d.prefix} matches nothing lost (stale declaration)`);
   return bad;
 }
 

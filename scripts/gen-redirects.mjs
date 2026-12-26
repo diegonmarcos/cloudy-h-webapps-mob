@@ -43,4 +43,21 @@ for (const [g, apps] of Object.entries(GROUPS)) {
   put(`/c__Cloud/${g}/`, '/cloud-webapps/');
   for (const a of apps.split(' ')) put(`/c__Cloud/${g}/${a}/`, oldUrlTarget(`/cloud-webapps/${a}/`, routes));
 }
+// #2456 the deleted hand-made pages (data/parity-declared-drops.json::wasm_builds): the app's old portal and wasm-page URLs go to its generated
+// wasm when it has one, else to its page on the site. The old pages registered an offline worker (c3-sw.js): it is replaced by one that drops its
+// caches and unregisters, or a returning browser would keep drawing the deleted page.
+const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
+const wasm = new Map(read('packages/cloudy-ui/nav/nav.json').apps.filter((a) => a.wasm).map((a) => [a.id, a.wasm]));
+const killSw = (id) => `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',(e)=>e.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith(${JSON.stringify(id + '@')}))await caches.delete(n);await self.registration.unregister();for(const c of await self.clients.matchAll({type:'window'}))c.navigate(c.url);})()));\n`;
+for (const { id } of read('data/parity-declared-drops.json').wasm_builds) {
+  const page = routes.has(`${id}/`) ? `/cloud-webapps/${id}/` : id === 'cloud-superapp' ? '/cloud-webapps/' : '/cloud-webapps/cloud/webapps/';
+  const to = wasm.has(id) ? `/cloud-web/apps/${wasm.get(id)}/` : page;
+  if (!routes.has(`${id}/portal/`)) {
+    put(`/cloud-webapps/${id}/portal/`, to);
+    put(`/cloud-webapps/${id}/portal/__data.json`, to);
+  }
+  if (wasm.has(id)) continue;
+  put(`/cloud-web/apps/${id}/`, to, true);
+  writeFileSync(join(site, `cloud-web/apps/${id}/c3-sw.js`), killSw(id));
+}
 console.log(`redirect stubs written to ${site}: ${written} (${kept} kept: the deploy already serves them)`);

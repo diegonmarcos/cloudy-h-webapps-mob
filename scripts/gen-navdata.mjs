@@ -114,8 +114,8 @@ for (const e of ui.external_apps ?? []) {
     category: b.category ?? null,
     description: b.description ?? null,
     kind: sections.length ? 'app' : portals[e.id] ? 'portal' : 'card',
-    // a live Kotlin/Wasm page (build.json web.kind wasm, shipped as /cloud-web/apps/<portal_slug>/); retired ones are gone
-    wasm: b.web && (b.web.kind ?? 'wasm') === 'wasm' && b.web.portal_slug ? b.web.portal_slug : null,
+    // #2456 only a wasm generated from the app's own source (build.json web.kind wasm with shared true), shipped as /cloud-web/apps/<portal_slug>/
+    wasm: b.web && (b.web.kind ?? 'wasm') === 'wasm' && b.web.shared === true && b.web.portal_slug ? b.web.portal_slug : null,
     default_section: aui.default_section ?? aui.bottom_nav?.[0] ?? sections[0]?.id ?? null,
     bottom_nav: aui.bottom_nav ?? sections.map((s) => s.id),
     top_bar: strip(aui.top_bar ?? null),
