@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-chat.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "72514bf4",
-  "date": "2026-12-24T08:20:55Z",
+  "sha": "40b3a2b4",
+  "date": "2026-12-26T07:34:17Z",
   "page": "/cloud-web/apps/cloud-chat/"
 }

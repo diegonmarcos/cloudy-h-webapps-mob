@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "c3-watchtower.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "7911edb4",
-  "date": "2026-12-25T15:24:27Z",
+  "sha": "e0fd8b32",
+  "date": "2026-12-26T07:00:39Z",
   "page": "/cloud-web/apps/c3-watchtower/"
 }
