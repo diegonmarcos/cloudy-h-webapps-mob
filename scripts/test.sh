@@ -25,12 +25,11 @@ for slug in $(node -e 'for(const s of require("./scripts/fallback-services.json"
 done
 # redirects (#1320 M7): old pages land on their new page (deep), the /cloud/ portal on /cloudy-c3/, the stubs are written
 rt=$(mktemp -d); node scripts/gen-redirects.mjs "$rt" >/dev/null
-grep -q 'url=/cloud-web/apps/cloud-calc/"' "$rt/cloud-superapp/apps/calc/calculator/graph/index.html" || { echo "FAIL old calc page does not redirect to the calc wasm"; exit 1; }
-grep -q 'url=https://github.com/diegonmarcos/cloudy-u-android/releases/tag/latest#cloud-c3"' "$rt/cloud-superapp/apps/c3/infra/machines/index.html" || { echo "FAIL old c3 page does not redirect to the c3 store entry"; exit 1; }
-grep -q 'releases/tag/latest#cloud-c3"' "$rt/cloud/products.html" || { echo "FAIL /cloud/products.html does not redirect to the c3 store entry"; exit 1; }
 grep -q 'url=/cloud-webapps/cloud/webapps/"' "$rt/cloud-mobile/index.html" || { echo "FAIL /cloud-mobile/ does not redirect"; exit 1; }
 grep -q 'url=/cloud-webapps/cloud/webapps/"' "$rt/cloud-desktop/index.html" || { echo "FAIL /cloud-desktop/ does not redirect"; exit 1; }
 rm -rf "$rt"
+# #2456 a deleted page goes to the app's wasm when it publishes one, else to its store entry (mutants red)
+node scripts/test-redirect-targets.mjs
 node scripts/test-android-ref-pin.mjs
 node scripts/test-cloud-search.mjs
 node scripts/gen-wasm-builds.mjs --check

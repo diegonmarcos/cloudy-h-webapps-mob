@@ -9,7 +9,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 export const RETIRED = read('data/retired-pages.json');
 export const { listing: LISTING, store: STORE } = RETIRED;
-export const WASM = new Map(read('packages/cloudy-ui/nav/nav.json').apps.filter((a) => a.wasm).map((a) => [a.id, a.wasm]));
+// an app publishes wasm when nav.json declares a slug AND that build is in the release (wasm-builds.json): nothing to hand-edit when one ships
+const BUILDS = read('WebApps-Wasm/wasm-builds.json').builds;
+export const WASM = new Map(read('packages/cloudy-ui/nav/nav.json').apps.filter((a) => a.wasm && BUILDS[a.wasm]).map((a) => [a.id, a.wasm]));
 
 /** The page of an app that no longer has a hand-made one. */
 export const appTarget = (app) => (WASM.has(app) ? `/cloud-web/apps/${WASM.get(app)}/` : `${STORE}#${app}`);
