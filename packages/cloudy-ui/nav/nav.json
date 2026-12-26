@@ -9259,7 +9259,7 @@
       "category": null,
       "description": null,
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-mail",
       "default_section": "home",
       "bottom_nav": [
         "sender",
@@ -10076,7 +10076,7 @@
       "category": "android",
       "description": "Diego's Cloud Tasks (formerly Cloud Agenda, before that Cloud Calendar) — standalone Android task, calendar and event app. The applicationId stays com.diegonmarcos.cloudagenda so installed phones update in place. Jetpack Compose chrome (CloudKitTheme light/dark/system, libs:bottomnav island + page tabs, a page-managed hamburger drawer, AI and Profile buttons in the top row, libs:ai chat with persistent history) over a local tasks database (projects > lists > tasks > subtasks, statuses, tags, links to Cloud Mail / Cloud Drive items) and a mail agent that proposes tasks for review. The Feeds page is still the legacy tasks.html WebView (public-ICS feed sync, CalDAV against a self-hosted Radicale). Build via Nix devShell, one APK out.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-tasks",
       "default_section": "home",
       "bottom_nav": [
         "inboxes",
@@ -10419,7 +10419,7 @@
       "category": "android",
       "description": "Cloud Wiki (#1778, #1867): an encyclopedia of Markdown pages. No bottom nav: a collapsed left side menu (libs:ui-nav-bars vertical_side_menu) under three parents, Modern Science (hubs Sciences: Math, Computer Science, Physics, Astronomy, Engineering, Medicine; Humanities: Anthropology, Human Belief Systems; Arts: Art, Theater, Music, Movies; Explore: Graph), Arcanum Science (the Esoteric Arcanum master taxonomy: A Architecture of Sacred Sciences & Wisdom, B Interactions: Magic & Grimoires, C Esoteric Schools & Traditions, their sections I-V as topics and their leaves as pages, a historical and cultural encyclopedia, not instructions for practice) and Projects (Chronos, Sacred Geometry). A hub page shows its intro and its topics; each topic has its subpages as top tabs after an Overview tab. A page is a short, neutral, educational Markdown explanation with tag chips; tapping a chip filters every page by that tag. Graph is an Obsidian-style force-directed graph (libs:graph-view, shared with Cloud Notes) joining pages by their [[links]] and shared tags, with pan, zoom and tap to open. #1867 THE CONTENT IS THE REPO diegonmarcos/Projects-Library-KG: one numbered folder per node (1.Modern-science/1.0.Science/1.0.0.Math/1.0.0.0.Algebra/index.md, 2.Arcanum-science/..., 3.Projects/3.0.Chronos, 3.Projects/3.1.Sacred-geo), its root wiki.json generated from the tree by the repo's tools/gen-wiki.py. The app clones that repo at run time, read-only, into its own storage (libs:git-ui GitConnect, ChronosRepo; refreshed per the chosen mode, served offline from the clone) and reads the pages from the clone's wiki.json; until the first clone lands it reads the runtime dataset wiki (data/fleet/app/com.diegonmarcos.cloudwiki/wiki.json, the same file at the pin) served by Cloud Store. The Chronos simulators (3.Projects/3.0.Chronos, one nested page per index.html, in its hierarchy and with its titles) and the Sacred Geometry explorer are shown in the fleet web view (libs:web-core, APP_PAGE) from the clone through WebViewAssetLoader on the asset origin (every other request answered 403). The copy baked into the APK at the pin (tools/chronos-pin.json, tools/regen-chronos.py, drift-checked by test/test-chronos.sh) is the OFFLINE SEED served until the first clone; the same tool writes the side menu (ui.sections wiki pages and groups) and the Cloud Store dataset from the repo at the pin. Configs are the fleet's General | Perms | About.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-wiki",
       "default_section": "wiki",
       "bottom_nav": [],
       "top_bar": null,
@@ -11266,7 +11266,7 @@
       "category": "android",
       "description": "Diego's Cloud Me — the personal-administration half of the constellation. Where Cloud SuperApp is the launcher for everything the cloud runs, Cloud Me is the launcher for everything the PERSON runs: paperwork and money (Buro), what is due (Agenda), the public profile (Me), travel and health (Projects) and study (Studying). It stores almost nothing of its own — cards live in Cloud Wallet, passwords in Cloud Vault, files in cloud-myterminal, health records in Health Connect — and is the one screen that indexes all of them.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-me",
       "default_section": "lnktree",
       "bottom_nav": [
         "prof",
@@ -13848,7 +13848,7 @@
       "category": "android",
       "description": "Diego's Cloud C3 - the fleet's command-and-control surface as its own APK, lifted out of the SuperApp's C3 section (#648). A five-tab shell drawn by the fleet's bottom-nav island (libs:bottomnav) - Infra, Containers, Home, Ops, Observ (opens on Home), under the fleet's AppTopBar with Configs behind its Settings button - declared in ui.* below and baked through BuildConfig. THE SHELL IS VIEWS AND HOSTS FRAGMENTS, not Compose: the pages this app exists to show are the SuperApp's C3 Fragments, and they are MOVED here rather than reauthored, so the rendering, wording and behaviour are the ones that already shipped. BottomNavIslandView is libs:bottomnav's own documented View-side contract for exactly this case (the SuperApp, cloud-me and cloud-wallet shells use it), so hosting fragments is a first-class path. Topology is the address estate: the SuperApp's c3_public and c3_private cards, one C3HealthFragment scoped two ways over the declared service tables. Observ is Health, the SuperApp's own page:c3/health. Home is the overview. Apps LAUNCHES the three C3 sibling APKs that already exist as their own fleet members through ui.external_apps, the same extapp: idiom the SuperApp used, so nothing is re-implemented; the printed name is DERIVED from each fleet id by dropping the family prefix, because an application has ONE name (#351). Configs holds About. A PAGE IS DECLARED WHEN ITS FRAGMENT EXISTS AND NOT BEFORE: there is no not-built body and no flag that could excuse one, which is what lets test/test-c3-shell.sh assert that every declared page renders real content - the guard whose absence let an empty five-tab APK ship green. The five feed cards, the ntfy centre and the three container dashboards ARRIVED (#648, owner-escalated): the ENTIRE SuperApp c3 section declaration is carried verbatim under ui.sections and its two stacks render as the Topology and Observability pages, with Dagu and the WG mesh as their own pages. The top offset is the MEASURED systemBars u displayCutout inset, read in a non-consuming listener (#407/#477), never a tuned margin. Dark is the default theme (#336, #337). English is the base language (#299). Build via Nix devShell, one APK out.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-c3",
       "default_section": "home",
       "bottom_nav": [
         "infra",
@@ -21208,7 +21208,7 @@
       "category": "android",
       "description": "Diego's Cloud Search (#779; renamed Cloud Research in #1162, back to Cloud Search in #1197) - one app for searching, on the shared bottom nav: Scrappers (Site Files, Apify, Cloudflare, SelfHosted; sample rows), Research (Reports of what agents published, the Model catalogue and Agents: #913 draft-only Buy-Side and Sell-Side agents that read your alert mails and pages and write drafts you send yourself), CGC Search (Cloud CGC and Me CGC, each with Semantic and Graph RAG over the public and the private code index), Image, Videos and 3D Models (sample rows); the AI chat over OpenRouter with the major web and AI search engines, plus the fleet's Apps, Messages and Code, is reached from the top bar. News, Shopping and Brokers are gone from the app (#1472; their declaration stays for Cloud KG Store). REAL DATA ONLY: every in-app listing or feed comes from a public API or feed this app is allowed to read (build.json::search.sources, search.feeds), cached on the phone so the last results stay readable offline; a portal whose terms forbid automated access is never fetched - its own search page opens in cloud-browser - and a source that cannot be used says why. The German payslip runs the BMF's own Lohnsteuer PAP 2026 (core/pap, generated into Kotlin by core/tools/pap2kt.py) with the 2026 social-insurance rules, golden-tested against the BMF's calculator. English is the base language (#299); dark is the default theme (#336).",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-search",
       "default_section": "scrapers",
       "bottom_nav": [
         "scrapers",
