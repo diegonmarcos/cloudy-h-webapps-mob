@@ -68,7 +68,7 @@ jobs:
     if: always()
     needs: regenerate
     runs-on: ubuntu-24.04
-    timeout-minutes: 55   # two test.yml runs at worst
+    timeout-minutes: 90   # three publish rounds at worst (a test.yml run is about 22 min)
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
