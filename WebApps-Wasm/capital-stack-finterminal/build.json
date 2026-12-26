@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "capital-stack-finterminal.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "d70aced9",
-  "date": "2026-12-26T07:33:46Z",
+  "sha": "2ab2e198",
+  "date": "2026-12-26T08:52:37Z",
   "page": "/cloud-web/apps/capital-stack-finterminal/"
 }
