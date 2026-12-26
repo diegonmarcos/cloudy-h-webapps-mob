@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-superapp.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "b35a8f24",
-  "date": "2026-12-26T07:19:18Z",
+  "sha": "3321e2e6",
+  "date": "2026-12-26T07:51:07Z",
   "page": "/cloud-web/apps/cloud-superapp/"
 }
