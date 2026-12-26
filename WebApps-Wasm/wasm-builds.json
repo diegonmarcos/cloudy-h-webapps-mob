@@ -6,8 +6,8 @@
       "date": "2026-12-26T08:35:32Z"
     },
     "c3-watchdog": {
-      "sha": "ce4c7812",
-      "date": "2026-12-26T08:02:22Z"
+      "sha": "892e2468",
+      "date": "2026-12-26T09:20:41Z"
     },
     "c3-watchtower": {
       "sha": "e76791d3",
@@ -18,20 +18,20 @@
       "date": "2026-12-26T08:52:37Z"
     },
     "cloud-calc": {
-      "sha": "d2d35bec",
-      "date": "2026-10-30T01:09:57Z"
+      "sha": "ed44fe26",
+      "date": "2026-12-26T09:20:15Z"
     },
     "cloud-shopping": {
-      "sha": "795603ab",
-      "date": "2026-12-26T08:22:27Z"
+      "sha": "611183c3",
+      "date": "2026-12-26T09:29:18Z"
     },
     "cloud-tools-small-llms": {
       "sha": "9cb4c8b2",
       "date": "2026-12-26T06:31:40Z"
     },
     "cloud-vault": {
-      "sha": "3e4b3e3c",
-      "date": "2026-12-26T08:40:03Z"
+      "sha": "efa7c6fb",
+      "date": "2026-12-26T09:53:37Z"
     },
     "hardtech-biomed": {
       "sha": "ba4bf02e",
