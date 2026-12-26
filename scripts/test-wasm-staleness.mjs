@@ -21,7 +21,9 @@ const rel = await (await fetch('https://api.github.com/repos/diegonmarcos/cloudy
 if (!Array.isArray(rel.assets)) { console.error('FAIL wasm staleness: release latest unreadable', rel.message ?? ''); process.exit(1); }
 const pub = new Map(rel.assets.filter((a) => a.name.endsWith('.wasm.zip')).map((a) => [a.name.replace(/\.wasm\.zip$/, '').toLowerCase(), a]));
 const bad = [];
-if (!live.size) bad.push('the live page lists no wasm tile (or it is unreachable)');
+// no wasm tile is right only when nothing is published (wasm-builds.json empty) and the page really is the listing
+const expected = Object.keys(JSON.parse(readFileSync(new URL('../WebApps-Wasm/wasm-builds.json', import.meta.url), 'utf8')).builds).length;
+if (!live.size && (expected || !html.includes('data-tile'))) bad.push('the live page lists no wasm tile (or it is unreachable)');
 for (const [slug, l] of live) {
   const p = pub.get(slug);
   if (!l.sha || !l.date) { bad.push(`${slug}: live tile shows no build sha/date`); continue; }

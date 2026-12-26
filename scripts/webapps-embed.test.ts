@@ -45,9 +45,9 @@ describe('embed layout', () => {
     const before = read('scripts/fixtures/wasm-builds-before-2456.json').ids as string[];
     const declared = new Map((read('data/parity-declared-drops.json').wasm_builds as { id: string; reason: string }[]).map((d) => [d.id, d.reason]));
     expect(before.length).toBe(41);
-    const lost = (published: Set<string>) => before.filter((id) => !published.has(id) && !/#\d+/.test(declared.get(id) ?? ''));
+    const lost = (published: Set<string>, drops = declared) => before.filter((id) => !published.has(id) && !/#\d+/.test(drops.get(id) ?? ''));
     expect(lost(slugs), 'published before, gone and not declared').toEqual([]);
-    expect(lost(new Set([...slugs].filter((id) => id !== 'c3-morpheus'))), 'mutant: an undeclared loss is seen').toEqual(['c3-morpheus']);
+    expect(lost(new Set([...slugs].filter((id) => id !== 'c3-morpheus')), new Map([...declared].filter(([id]) => id !== 'c3-morpheus'))), 'mutant: an undeclared loss is seen').toEqual(['c3-morpheus']);
     expect([...declared.keys()].filter((id) => !before.includes(id)), 'a declared drop that was never published').toEqual([]);
     const cloud = (nav.superapp.sections.find((x) => x.id === 'cloud') as unknown as { tile_groups: { tiles: { id?: string; icon?: string }[] }[] }).tile_groups;
     const cloudTxt = JSON.stringify(cloud);
