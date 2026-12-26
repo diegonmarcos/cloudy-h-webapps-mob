@@ -80,12 +80,15 @@ export function webappsGroups(base: string): TileGroup[] {
   const srcGroups = sectionById.get('cloud')?.tile_groups ?? [];
   const groups: TileGroup[] = [];
   const services: TileItem[] = [];
+  // one tile per app: several Cloud > Apps tiles open pages of one app (Me - Buro, Cloud - Infra, ...) and would all open the same wasm; the first stays
+  const listed = new Set<string>();
   cloudGroups(base).forEach((g, gi) => {
     const src = (srcGroups[gi]?.title === g.title ? srcGroups[gi].tiles : []).filter((t) => !(t.separator || t.label === '|'));
     const tiles = g.tiles.flatMap((t, i): TileItem[] => {
       const app = src[i] ? (linkOf(src[i])?.id ?? src[i].id ?? '') : '';   // #2212 the SuperApp tile targets app://, its id is the published slug
       if (webOverlay.service_web.includes(app)) services.push({ ...t, separatorAfter: false });
-      const w = wasm.get(app);
+      const w = listed.has(app) ? undefined : wasm.get(app);
+      if (w) listed.add(app);
       return w ? [{ ...t, href: `${WASM_BASE}/${w}/`, external: true, grey: false, badge: 'wasm', build: wasmBuilds.builds[w as keyof typeof wasmBuilds.builds] ?? undefined }] : [];
     });
     if (tiles.length) groups.push({ ...g, tiles });
