@@ -7,7 +7,8 @@ import { ENTRY_PATHS, superappView, shellData } from '$lib/server/nav';
 export const entries: EntryGenerator = () => ENTRY_PATHS.map((p) => ({ path: p.replace(/\/$/, '') }));
 
 export const load = ({ params }) => {
-  const path = params.path ? `${params.path}/` : '';
+  // the rest param keeps the URL's trailing slash, so the prerender asks for `<route>//`: compare the normalised path
+  const path = params.path ? params.path.replace(/\/*$/, '/') : '';
   const view = superappView(base, path);
   if (!view) error(404, `No page ${path}`);
   return { view, shell: shellData(base) };
