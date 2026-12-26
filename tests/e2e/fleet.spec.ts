@@ -40,11 +40,11 @@ test('cloud-me: horizontal_two_rows draws one row per group', async ({ page }) =
   await expect(page.getByTestId('fleet-second-rows')).toBeVisible();
 });
 
-test('the Cloud > WebApps tab is the whole Cloud > Apps page: Actions group, no separate Kotlin/Wasm pages row (merged, wasm badge on the tiles), grey inert tiles for apps without a web build (#2148)', async ({ page }) => {
+test('the Cloud > WebApps tab lists only generated wasm and Service web: no grey tile, wasm badge on the wasm ones (#2456)', async ({ page }) => {
   await page.goto(`${BASE}/cloud/webapps/`);
   await expect(page.locator('[data-tile]').first()).toBeVisible();
   await expect(page.locator('[data-group="Kotlin/Wasm pages"]')).toHaveCount(0);
-  expect(await page.locator('[data-tile] [data-testid="wasm-badge"]').count()).toBeGreaterThan(10);
-  await expect(page.locator('[data-group="Actions"]')).toHaveCount(1);
-  expect(await page.locator('[data-tile][aria-disabled="true"]').count()).toBeGreaterThan(5);
+  await expect(page.locator('[data-group="Service web"]')).toHaveCount(1);
+  await expect(page.locator('[data-tile] [data-testid="wasm-badge"]')).toHaveCount(nav.apps.filter((a) => a.wasm).length);
+  await expect(page.locator('[data-tile][aria-disabled="true"]')).toHaveCount(0);
 });

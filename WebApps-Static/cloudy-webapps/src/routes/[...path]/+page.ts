@@ -5,6 +5,8 @@ const MODS = import.meta.glob('../../apps/cloudy-apps/*/index.svelte') as Record
 
 export const load = async ({ data }) => {
   if (data.view.kind !== 'app') return { ...data, body: null };
-  const loader = MODS[`../../apps/cloudy-apps/${data.view.app.id}/index.svelte`] ?? MODS['../../apps/cloudy-apps/_generic/index.svelte'];
+  // /<app>/portal/ frames the app whatever body the app has (#2456: Cloud Calc got a generated wasm, so its portal page exists)
+  const own = data.view.portal ? undefined : MODS[`../../apps/cloudy-apps/${data.view.app.id}/index.svelte`];
+  const loader = own ?? MODS['../../apps/cloudy-apps/_generic/index.svelte'];
   return { ...data, body: (await loader()).default };
 };
