@@ -10,12 +10,12 @@ const SKIP = new Set(['node_modules', 'dist', '.svelte-kit', 'data', 'nav', 'ico
 const walk = (d) => readdirSync(d).flatMap((n) => { if (SKIP.has(n)) return []; const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const isTest = (f) => /\.test\.ts$/.test(f);
 const BARREL = join(root, 'packages/cloudy-ui/src/index.ts');
-// test-only spec modules by design (never shipped): navDropdown pins the CSS dropdown cap, navLimits the NavDecl bottom-bar contract
-const SPEC = new Set(['packages/cloudy-ui/src/shell/navDropdown.ts', 'packages/cloudy-ui/src/shell/navLimits.ts']);
+// test-only spec modules by design (never shipped): navLimits the NavDecl bottom-bar contract
+const SPEC = new Set(['packages/cloudy-ui/src/shell/navLimits.ts']);
 
 export function deadCode() {
   const pkgFiles = walk(join(root, 'packages')).filter((f) => /\.(ts|svelte)$/.test(f) && !isTest(f));
-  const siteFiles = ['cloudy-webapps', 'cloudy-c3'].flatMap((s) => walk(join(root, 'WebApps-Static', s, 'src'))).filter((f) => /\.(ts|svelte|js)$/.test(f) && !isTest(f));
+  const siteFiles = ['cloudy-webapps'].flatMap((s) => walk(join(root, 'WebApps-Static', s, 'src'))).filter((f) => /\.(ts|svelte|js)$/.test(f) && !isTest(f));
   const prod = [...pkgFiles, ...siteFiles];
   const text = new Map(prod.map((f) => [f, readFileSync(f, 'utf8')]));
   const findings = [];

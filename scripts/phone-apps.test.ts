@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 // @ts-expect-error plain .mjs generator
 import { resolvePhoneApps, OUT } from './gen-phone-apps.mjs';
 
 // #1466: Phone > WebApps. The phone apps' web URLs are GENERATED (gen-phone-apps.mjs, drift-checked in CI) from the Android data file;
-// the fleet's own apps live in src/apps/cloudy-apps/, the phone apps' data in src/apps/phone-apps/.
+// the phone apps' data lives in src/apps/phone-apps/.
 const root = join(__dirname, '..');
 const read = (p: string) => JSON.parse(readFileSync(join(root, p), 'utf8'));
 const gen = read(OUT) as { groups: { title: string; tiles: { id: string; label: string; url: string | null }[] }[] };
@@ -43,21 +43,10 @@ describe('phone apps web data', () => {
   });
 });
 
-describe('source folders: cloudy-apps/ (fleet apps) | phone-apps/ (phone apps)', () => {
-  const apps = join(root, 'WebApps-Static/cloudy-webapps/src/apps');
-  it('every fleet app body sits under cloudy-apps/, the phone data under phone-apps/', () => {
-    expect(existsSync(join(apps, 'cloudy-apps/_generic/index.svelte'))).toBe(true);
-    expect(existsSync(join(apps, 'phone-apps/phone-apps.json'))).toBe(true);
-    const stray = readdirSync(apps).filter((d) => !['cloudy-apps', 'phone-apps', 'superapp'].includes(d));
-    expect(stray, 'app folders outside cloudy-apps/').toEqual([]);
-  });
-  it('the route loaders look in cloudy-apps/', () => {
-    for (const f of ['+page.ts', '+page.server.ts']) expect(readFileSync(join(root, 'WebApps-Static/cloudy-webapps/src/routes/[...path]', f), 'utf8')).toContain('apps/cloudy-apps/');
-  });
-  it('the Tiles grid draws a url-less tile greyed and disabled', () => {
+describe('the Tiles grid', () => {
+  it('draws a url-less tile greyed and disabled', () => {
     const t = readFileSync(join(root, 'packages/cloudy-ui/src/shell/Tiles.svelte'), 'utf8');
     expect(t).toContain('class:grey={t.grey}');
     expect(t).toContain('aria-disabled');
-    expect(readFileSync(join(root, 'WebApps-Static/cloudy-webapps/src/lib/server/nav.ts'), 'utf8')).toContain('grey: !t.url');
   });
 });

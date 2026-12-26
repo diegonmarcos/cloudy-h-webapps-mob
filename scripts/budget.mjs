@@ -17,17 +17,18 @@ const K = 1024;
 // measured 22.96 kB). The growth is new feature CSS, no dead or duplicated rules (svelte prunes unused selectors; fin.css has none).
 // Raised (#1958b): webapps shell 57.5 -> 58.5 kB for the App page's search bar, All Apps and Smart Folders in Tiles.svelte
 // (measured 57.79 kB, +0.3 kB over the old limit; feature code, nothing duplicated).
-const LIMITS = { 'cloudy-webapps': { shell: 58.5 * K, css: 23.25 * K }, 'cloudy-c3': { shell: 53.5 * K, css: 9.5 * K } };
+const LIMITS = { 'cloudy-webapps': { shell: 58.5 * K, css: 23.25 * K } };
 const LIMIT = { shell: 60 * K, chunk: 39 * K, css: 30 * K, sprite: 58 * K };
 const gz = (f) => gzipSync(readFileSync(f), { level: 9 }).length;
 const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const kb = (n) => (n / 1024).toFixed(2) + ' kB';
 let bad = 0;
-for (const site of ['cloudy-webapps', 'cloudy-c3']) {
+for (const site of ['cloudy-webapps']) {
   Object.assign(LIMIT, LIMITS[site]);
   const dist = join(root, 'WebApps-Static', site, 'dist');
-  if (!existsSync(join(dist, 'index.html'))) { console.error(`FAIL ${site}: no dist/index.html (build first)`); bad++; continue; }
-  const html = readFileSync(join(dist, 'index.html'), 'utf8');
+  const page = join(dist, 'cloud/webapps/index.html');
+  if (!existsSync(page)) { console.error(`FAIL ${site}: no dist/cloud/webapps/index.html (build first)`); bad++; continue; }
+  const html = readFileSync(page, 'utf8');
   const base = /href="([^"]*?)\/_app\//.exec(html)?.[1] ?? '';
   const initial = new Set([...html.matchAll(/(?:href=|import\()\s*"([^"]+\.js)"/g)].map((m) => m[1].replace(base + '/', '')));
   const files = walk(dist);

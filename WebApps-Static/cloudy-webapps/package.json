@@ -8,7 +8,6 @@
     "sync": "svelte-kit sync"
   },
   "dependencies": {
-    "@cloudy/ui": "*",
-    "@cloudy/c3-data": "*"
+    "@cloudy/ui": "*"
   }
 }

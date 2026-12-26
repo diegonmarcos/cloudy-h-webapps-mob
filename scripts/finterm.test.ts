@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 // @ts-expect-error plain .mjs generator
@@ -188,20 +188,7 @@ describe('the committed web FinTerm declarations', () => {
   });
 });
 
-describe('no hand-typed URLs in the web terminal code', () => {
-  const walk = (d: string): string[] => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
-  const files = [
-    ...walk(join(root, 'packages/cloudy-ui/src/finterm')).filter((f) => /\.(ts|svelte)$/.test(f) && !/\.test\./.test(f)),
-    ...walk(join(root, 'WebApps-Static/cloudy-webapps/src/routes/[app=fintermApp]')),
-    join(root, 'WebApps-Static/cloudy-webapps/src/params/fintermApp.ts'),
-  ];
-  it('finds the code under test', () => { expect(files.length).toBeGreaterThanOrEqual(5); });
-  it('no http(s):// or wss:// literal in code (addresses come from finterm.json: endpoint + path + params)', () => {
-    for (const f of files) {
-      const code = readFileSync(f, 'utf8').split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join('\n');
-      expect(code, f).not.toMatch(/(https?|wss?):\/\//);
-    }
-  });
+describe('the declared endpoints', () => {
   it('every endpoint in the declarations is https (or wss) and every request address is endpoint + path', () => {
     // 'asset:' is a data file declared in the app (declared_events, #1351), embedded under `declared`: never fetched over the network
     const asset = new Set(fin.sources.filter((s: { endpoint: string; connector?: string }) => s.endpoint === 'asset:' && s.connector === 'declared_events').map((s: { id: string }) => s.id));

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 // #2148 (owner order 2026-12-17): Cloud > WebApps and Phone > WebApps are EMBEDDED WEBPAGES in the SuperApp. The regression of 2026-12-16 was the
 // site drawing its OWN tab row (Apps | WebApps | Configs) inside the SuperApp's pane, because the embed layout hid the status strip, top row and
-// bottom island but not PageTabs. These checks (plus the Playwright run in tests/e2e/embed.spec.ts) keep that from coming back.
+// bottom island but not PageTabs. These checks (plus the Playwright run in tests/e2e/listing.spec.ts) keep that from coming back.
 const root = join(__dirname, '..');
 const shell = readFileSync(join(root, 'packages/cloudy-ui/src/shell/SuperAppShell.svelte'), 'utf8');
 const nav = JSON.parse(readFileSync(join(root, 'packages/cloudy-ui/nav/nav.json'), 'utf8')) as { superapp: { sections: { id: string; pages?: Record<string, unknown>[] }[] }; apps: { id: string; wasm: string | null }[] };
@@ -28,7 +28,7 @@ describe('embed layout', () => {
   });
   it('#2456 Cloud > WebApps lists only generated wasm and, under Service web, the services\' own web clients', () => {
     const src = readFileSync(join(root, 'WebApps-Static/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
-    expect(src).toContain("page.id === 'webapps') return { groups: webappsGroups(base) }");
+    expect(src).toContain('body: { groups: webappsGroups(base) }');
     expect(src).toContain('${WASM_BASE}/${w}/');
     expect(src).toContain("badge: 'wasm'");
     expect(src).toContain("title: 'Service web'");

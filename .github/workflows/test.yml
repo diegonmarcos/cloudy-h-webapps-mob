@@ -1,7 +1,7 @@
 # cloudy-h-webapps-mob CI (#1320). Builds run here only (owner rule: no local npm/Gradle).
 #  legacy : scripts/test.sh (service fallback pages, shared nav, redirects) + vendored-data drift
 #  unit   : Vitest (packages/*, scripts/*)
-#  build  : both SvelteKit sites (adapter-static) -> WebApps-Static/<site>/dist, budgets
+#  build  : the SvelteKit site (adapter-static, only Cloud > WebApps, #2456) -> WebApps-Static/cloudy-webapps/dist, budgets
 #  e2e    : Playwright phone 412x915 + tablet 1280x800 / 800x1280 against the dists laid out as Pages serves them
 #  dist   : dist is committed code (rule 12). On a push to main the fresh dists (and the lockfile) are committed
 #           back when they differ, then the Pages mirror is bumped.
@@ -45,7 +45,7 @@ jobs:
           set -eu
           npm run sync --workspaces --if-present
           : > "$RUNNER_TEMP/tsc.txt"
-          for site in cloudy-webapps cloudy-c3; do
+          for site in cloudy-webapps; do
             ( npx --no-install tsc --noEmit -p "WebApps-Static/$site/tsconfig.json" --pretty false ) > "$RUNNER_TEMP/tsc-$site.txt" 2>&1 || true
             # a crashed tool is red, never a silent pass: tsc prints TS diagnostics or nothing; any other output is a failure to run
             if grep -v -E "^(WebApps-Static|packages)/.*error TS[0-9]+|^ " "$RUNNER_TEMP/tsc-$site.txt" | grep -q .; then
@@ -103,9 +103,9 @@ jobs:
         run: npm run sync --workspaces --if-present && npx vitest run
       - name: Mutation - the parity guard must go RED when the App page or the site loses an app (#1958)
         run: node scripts/parity-mutation.mjs
-      - name: Build both sites
+      - name: Build the site
         run: npm run build
-      - name: Every routes.json path prerendered (trailing slash)
+      - name: Only Cloud > WebApps is prerendered, no hand-made page is back; old app pages resolve (#2456)
         run: node scripts/test-routes.mjs
       - name: Every old URL lands on a served page (redirect map + stubs)
         run: node scripts/test-old-urls.mjs
@@ -119,15 +119,8 @@ jobs:
         run: node scripts/budget.mjs
       - name: Playwright + Chromium
         run: npx playwright install --with-deps chromium
-      - name: Write missing visual baselines (committed back on main; never overwrites one)
-        run: npx playwright test -c tests/playwright.config.ts tests/e2e/visual.spec.ts --update-snapshots=missing || true
       - name: E2E phone + tablet
         run: npx playwright test -c tests/playwright.config.ts
-      - name: Web vs Android baseline (Cloud-UI-Baseline.zip, pixelmatch; island, tabs, kit and fleet bars block at 5%)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BASELINE_BLOCKING: '1'
-        run: node scripts/compare-baseline.mjs
       - name: Live - every published URL and https://search.diegonmarcos.com answer (daily run only, #2371)
         if: github.event_name == 'schedule'
         run: node scripts/test-url-parity.mjs --live && node scripts/test-cloud-search.mjs --live
@@ -139,8 +132,6 @@ jobs:
           path: |
             tests/results/shots
             tests/results/report
-            tests/results/baseline
-            tests/results/baseline-web
           if-no-files-found: ignore
           retention-days: 14
       - name: Commit fresh dists back (push to main, or the dispatch the regenerate workflow sends after a change)

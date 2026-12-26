@@ -2,13 +2,13 @@
   "name": "cloudy-h-webapps-mob",
   "private": true,
   "type": "module",
-  "description": "cloudy-webapps (SuperApp mobile/tablet mimic, base /cloud-webapps) + cloudy-c3 (control centre, base /cloudy-c3) on one @cloudy/ui package (#1320).",
+  "description": "cloudy-webapps (base /cloud-webapps): Cloud > WebApps, the listing of the wasm generated from each app's own source, on @cloudy/ui (#1320, #2456).",
   "workspaces": [
     "packages/*",
     "WebApps-Static/*"
   ],
   "scripts": {
-    "build": "npm run build -w WebApps-Static/cloudy-webapps && npm run build -w WebApps-Static/cloudy-c3",
+    "build": "npm run build -w WebApps-Static/cloudy-webapps",
     "test:unit": "vitest run",
     "test:e2e": "playwright test -c tests/playwright.config.ts",
     "budget": "node scripts/budget.mjs"

@@ -27,6 +27,7 @@ export default {
     version: { name: treeVersion() },
     prerender: {
       entries: ['*'],
+      crawl: false, // #2456 only the listing is a page; the shell's links go to URLs the Pages deploy redirects
       handleMissingId: 'fail',
       handleHttpError: ({ path, message }) => {
         if (!path.startsWith('/cloud-webapps/')) return; // another Pages site (/cloud-web/apps/<slug>/ Wasm pages)
@@ -35,6 +36,5 @@ export default {
         throw new Error(message);
       },
     },
-    alias: { $apps: 'src/apps' },
   },
 };

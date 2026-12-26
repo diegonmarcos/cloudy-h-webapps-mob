@@ -2,13 +2,15 @@
 // Writes redirect stubs for URLs that moved, into the deploy dir (arg 1, default _site) (#1320 M7):
 //   every old URL in scripts/old-urls.txt (the /cloud-superapp/ replica, /cloud/ C3 portal, /cloud-web/, the old per-app
 //   stub folders, /cloud-mobile/) -> its new page (scripts/lib/old-paths.mjs), query + hash kept so ?embed=1 survives;
-//   /c__Cloud/, /c__Cloud/<group>/, /c__Cloud/<group>/<app>/ -> /cloud-webapps/[<app>/].
+//   /c__Cloud/, /c__Cloud/<group>/, /c__Cloud/<group>/<app>/ -> the listing / the app.
+// #2456 a target on a deleted site goes on to the app's wasm page or store entry (lib/retired.mjs), in one hop.
 // A stub never replaces a page the deploy already has (until the cut-over the old sites still publish theirs), except
 // FORCE: the two the APK's history depends on, and the /cloud-web/ grid (its Wasm pages under /cloud-web/apps/ stay).
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { oldUrlTarget } from './lib/old-paths.mjs';
+import { retiredTarget, appTarget, LISTING, WASM } from './lib/retired.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const site = process.argv[2] ?? '_site';
@@ -20,8 +22,8 @@ const GROUPS = {
   'c_data-apps': 'cloud-contacts cloud-drive cloud-gallery cloud-media cloud-notes cloud-office cloud-tasks cloud-vault',
   c_tools: 'cloud-browser cloud-calc cloud-camera cloud-keyboard cloud-me cloud-nav cloud-wallet cloud-writer',
 };
-const FORCE = { '/cloud-mobile/': '/cloud-webapps/', '/cloud-superapp/cloud/apps/': '/cloud-webapps/', '/cloud-web/': '/cloud-webapps/cloud/webapps/' };
-export const stub = (to) => `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="https://diegonmarcos.github.io${to}"><script>location.replace(${JSON.stringify(to)}+location.search+location.hash)</script></head><body>Moved to <a href="${to}">${to}</a></body></html>\n`;
+const FORCE = { '/cloud-mobile/': LISTING, '/cloud-superapp/cloud/apps/': LISTING, '/cloud-web/': LISTING };
+export const stub = (to) => `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${to.startsWith('/') ? 'https://diegonmarcos.github.io' : ''}${to}"><script>location.replace(${JSON.stringify(to)}+${to.includes('#') ? "''" : 'location.search+location.hash'})</script></head><body>Moved to <a href="${to}">${to}</a></body></html>\n`;
 let written = 0, kept = 0;
 const put = (url, to, force = false) => {
   const file = join(site, url.endsWith('/') ? `${url}index.html` : url);
@@ -32,32 +34,40 @@ const put = (url, to, force = false) => {
   writeFileSync(file, url.endsWith('__data.json') ? JSON.stringify({ type: 'redirect', location: to }) : stub(to)); written++;
 };
 
-for (const url of readFileSync(join(root, 'scripts/old-urls.txt'), 'utf8').split('\n').filter((l) => l.startsWith('/'))) {
+const lines = (f) => readFileSync(join(root, f), 'utf8').split('\n').filter((l) => l.startsWith('/'));
+for (const url of lines('scripts/old-urls.txt')) {
   if (FORCE[url]) { put(url, FORCE[url], true); continue; }
   const to = oldUrlTarget(url, routes);
   if (!to) throw new Error(`gen-redirects: no target for ${url}`);
-  put(url, to);
+  put(url, retiredTarget(to) ?? to);
 }
-put('/c__Cloud/', '/cloud-webapps/');
+put('/c__Cloud/', LISTING);
 for (const [g, apps] of Object.entries(GROUPS)) {
-  put(`/c__Cloud/${g}/`, '/cloud-webapps/');
-  for (const a of apps.split(' ')) put(`/c__Cloud/${g}/${a}/`, oldUrlTarget(`/cloud-webapps/${a}/`, routes));
+  put(`/c__Cloud/${g}/`, LISTING);
+  for (const a of apps.split(' ')) put(`/c__Cloud/${g}/${a}/`, retiredTarget(oldUrlTarget(`/cloud-webapps/${a}/`, routes) ?? `/cloud-webapps/${a}/`));
 }
-// #2456 the deleted hand-made pages (data/parity-declared-drops.json::wasm_builds): the app's old portal and wasm-page URLs go to its generated
-// wasm when it has one, else to its page on the site. The old pages registered an offline worker (c3-sw.js): it is replaced by one that drops its
-// caches and unregisters, or a returning browser would keep drawing the deleted page.
+// #2456 every published URL of a deleted hand-made page redirects (data/retired-pages.json). A page that had an offline worker gets one that
+// drops its caches and unregisters, or a returning browser would keep drawing the deleted page.
+const killSw = (prefix) => `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',(e)=>e.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith(${JSON.stringify(prefix)}))await caches.delete(n);await self.registration.unregister();for(const c of await self.clients.matchAll({type:'window'}))c.navigate(c.url);})()));\n`;
+const asset = (url, body) => {
+  const file = join(site, url);
+  if (existsSync(file)) return;
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, body); written++;
+};
+for (const url of lines('scripts/published-urls.txt')) {
+  const to = retiredTarget(url);
+  if (!to) continue;
+  const name = url.split('/').pop();
+  if (name === 'service-worker.js') asset(url, killSw(`${url.split('/')[1]}-`));
+  else if (name === 'favicon.svg' || name === 'manifest.webmanifest') asset(url, readFileSync(join(root, 'WebApps-Static/cloudy-webapps/static', name), 'utf8'));
+  else if (name === '' || name === '__data.json' || name.endsWith('.html')) put(url, to);
+}
 const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
-const wasm = new Map(read('packages/cloudy-ui/nav/nav.json').apps.filter((a) => a.wasm).map((a) => [a.id, a.wasm]));
-const killSw = (id) => `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',(e)=>e.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith(${JSON.stringify(id + '@')}))await caches.delete(n);await self.registration.unregister();for(const c of await self.clients.matchAll({type:'window'}))c.navigate(c.url);})()));\n`;
 for (const { id } of read('data/parity-declared-drops.json').wasm_builds) {
-  const page = routes.has(`${id}/`) ? `/cloud-webapps/${id}/` : id === 'cloud-superapp' ? '/cloud-webapps/' : '/cloud-webapps/cloud/webapps/';
-  const to = wasm.has(id) ? `/cloud-web/apps/${wasm.get(id)}/` : page;
-  if (!routes.has(`${id}/portal/`)) {
-    put(`/cloud-webapps/${id}/portal/`, to);
-    put(`/cloud-webapps/${id}/portal/__data.json`, to);
-  }
-  if (wasm.has(id)) continue;
+  if (WASM.has(id)) continue;
+  const to = retiredTarget(`/cloud-webapps/${id === 'cloud-superapp' ? '' : `${id}/`}`) ?? appTarget(id);
   put(`/cloud-web/apps/${id}/`, to, true);
-  writeFileSync(join(site, `cloud-web/apps/${id}/c3-sw.js`), killSw(id));
+  writeFileSync(join(site, `cloud-web/apps/${id}/c3-sw.js`), killSw(`${id}@`));
 }
 console.log(`redirect stubs written to ${site}: ${written} (${kept} kept: the deploy already serves them)`);

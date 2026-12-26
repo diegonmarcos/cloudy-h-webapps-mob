@@ -20,17 +20,17 @@ setup() { # a fresh origin, a second writer, and the run's checkout with rebuilt
   git init -q --bare -b main "$T/origin"
   git clone -q "$T/origin" "$T/other" 2>/dev/null
   ( cd "$T/other"
-    mkdir -p WebApps-Static/cloudy-webapps/dist WebApps-Static/cloudy-c3/dist tests/visual/__screenshots__
-    for f in WebApps-Static/cloudy-webapps/dist/a WebApps-Static/cloudy-c3/dist/a tests/visual/__screenshots__/a package-lock.json src; do echo 1 > "$f"; done
+    mkdir -p WebApps-Static/cloudy-webapps/dist
+    for f in WebApps-Static/cloudy-webapps/dist/a package-lock.json src; do echo 1 > "$f"; done
     git add . && git commit -qm base && git push -q origin main )
   git clone -q --depth 1 "file://$T/origin" "$T/run"
   built=$(git -C "$T/run" rev-parse HEAD)
-  echo built > "$T/run/WebApps-Static/cloudy-c3/dist/a"
+  echo built > "$T/run/WebApps-Static/cloudy-webapps/dist/a"
 }
 move() { ( cd "$T/other" && echo "$2" > "$1" && git add "$1" && git commit -qm "move $1" && git push -q origin main ); } # <file> <content>
 run() { ( cd "$T/run" && GITHUB_SHA="$built" bash "${SCRIPT:-$root/scripts/commit-dists.sh}" ) > "$T/out" 2>&1; }
 on_main() { git -C "$T/origin" show "main:$1"; }
-published() { [ "$(on_main WebApps-Static/cloudy-c3/dist/a)" = built ] && grep -q 'workflow run bump-pages.yml' "$T/gh"; }
+published() { [ "$(on_main WebApps-Static/cloudy-webapps/dist/a)" = built ] && grep -q 'workflow run bump-pages.yml' "$T/gh"; }
 
 setup; run || fail "unmoved main: $(cat "$T/out")"
 published || fail "unmoved main not published"
@@ -48,8 +48,8 @@ grep -q 'push 1 refused' "$T/out" || fail "the race did not refuse the first pus
 published || fail "a refused push was not retried"
 [ "$(on_main src)" = 3 ] || fail "the racing commit was lost"
 
-setup; move WebApps-Static/cloudy-c3/dist/a newer; run || fail "newer dists: $(cat "$T/out")"
-[ "$(on_main WebApps-Static/cloudy-c3/dist/a)" = newer ] && [ ! -s "$T/gh" ] || fail "newer dists on main were overwritten"
+setup; move WebApps-Static/cloudy-webapps/dist/a newer; run || fail "newer dists: $(cat "$T/out")"
+[ "$(on_main WebApps-Static/cloudy-webapps/dist/a)" = newer ] && [ ! -s "$T/gh" ] || fail "newer dists on main were overwritten"
 [ "$(git -C "$T/run" rev-parse HEAD)" = "$built" ] || fail "standing aside left the dist commit on HEAD"
 
 setup; echo mine > "$T/run/package-lock.json"; move package-lock.json theirs; run || fail "conflict: $(cat "$T/out")"

@@ -1,0 +1,17 @@
+{
+  "_doc": "#2456 (owner order 2026-12-26): every hand-made web app is deleted; only wasm generated from an app's own APK source is published. This declares what was dropped, why, and where its URLs go (scripts/lib/retired.mjs). scripts/published-urls.txt keeps every URL: none is dropped.",
+  "listing": "/cloud-webapps/cloud/webapps/",
+  "store": "https://github.com/diegonmarcos/cloudy-u-android/releases/tag/latest",
+  "app_segment": "^(cloud|c3|capital|hardtech|cg)-",
+  "to_listing": ["", "t/", "_gallery/", "_gallery/kit/"],
+  "sites": [
+    { "prefix": "/cloud-webapps/", "reason": "the hand-written Svelte mimic of the SuperApp and the fleet apps; only Cloud > WebApps (cloud/webapps/, the page the APK embeds) stays" },
+    { "prefix": "/cloud-desktop/", "reason": "the hand-made desktop portal (cloudy-h-webapps-desk desktop/), a shell around the mimic pages" },
+    { "prefix": "/cloudy-c3/", "app": "cloud-c3", "reason": "the hand-made C3 console, a mimic of the Cloud C3 app" }
+  ],
+  "dropped_tests": [
+    { "test": "tests/e2e/{app-links,apps,baseline,c3,finterm,fleet,lnktree,shell}.spec.ts, tests/e2e/visual.spec.ts and its screenshots, mutation.yml, scripts/compare-baseline.mjs step", "reason": "they drove the deleted pages; the listing and the service pages are covered by tests/e2e/listing.spec.ts, every old URL by test-url-parity.mjs" },
+    { "test": "packages/cloudy-ui/src/{finterm,fleet}/*.test.ts, src/shell/navDropdown.test.ts, navUi.test.ts (drawer model, saving the nav choice), packages/c3-data/*.test.ts", "reason": "their modules were only drawn by the deleted pages and are deleted with them" },
+    { "test": "scripts/finterm.test.ts (no hand-typed URLs in the web terminal code, two cases about its files), scripts/old-paths.test.ts (C3_OLD equals c3-data PORTAL), scripts/phone-apps.test.ts (cloudy-apps source folders)", "reason": "the code they read is deleted; the generator and data cases stay" }
+  ]
+}

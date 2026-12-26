@@ -2,7 +2,6 @@
 // CI-only static server that lays the committed dists out exactly as GitHub Pages publishes them:
 //   /cloud-webapps/<slug>/  -> services/<slug>/dist   (service fallback pages win, as on Pages)
 //   /cloud-webapps/...      -> WebApps-Static/cloudy-webapps/dist
-//   /cloudy-c3/...          -> WebApps-Static/cloudy-c3/dist
 // Unknown paths get the matching site's 404.html with status 404. Never run locally (owner rule: CI builds only).
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
@@ -15,7 +14,6 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const MOUNTS = [
   ['/cloud-webapps/', (rest) => { const slug = rest.split('/')[0]; const d = join(root, 'services', slug, 'dist'); return slug && existsSync(d) ? [d, rest.slice(slug.length + 1)] : null; }],
   ['/cloud-webapps/', (rest) => [join(root, 'WebApps-Static/cloudy-webapps/dist'), rest]],
-  ['/cloudy-c3/', (rest) => [join(root, 'WebApps-Static/cloudy-c3/dist'), rest]],
 ];
 function resolveFile(dir, rest) {
   const p = normalize(join(dir, decodeURIComponent(rest)));
@@ -27,7 +25,7 @@ function resolveFile(dir, rest) {
 createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   let path = url.pathname;
-  if (path === '/cloud-webapps' || path === '/cloudy-c3') { res.writeHead(301, { location: path + '/' + url.search }); return res.end(); }
+  if (path === '/cloud-webapps') { res.writeHead(301, { location: path + '/' + url.search }); return res.end(); }
   for (const [prefix, map] of MOUNTS) {
     if (!path.startsWith(prefix)) continue;
     const m = map(path.slice(prefix.length));

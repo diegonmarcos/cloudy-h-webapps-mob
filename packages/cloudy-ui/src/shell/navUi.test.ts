@@ -1,14 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { get } from 'svelte/store';
 import nav from '../../nav/nav.json';
 import { tokens } from '../../tokens/tokens';
 import {
   CLEAN_DRAWER_ACTIONS, CLEAN_DRAWER_ROWS, DEFAULT_NAV_UI, NAV_UI_MODES, declaredNavUi, isTransparent, navChromePlan, parseNavUi, scrollHideStep,
   type NavUiMode,
 } from './navUi';
-import { cleanDrawerModel } from './navUiDrawer';
-import { loadNavUi, navUi } from './navUiStore';
-import { saveNavUi } from './navUiSave';
+import { loadNavUi } from './navUiStore';
 
 // The nav UI (libs:bottomnav NavUi.kt): everything below reads the GENERATED tokens, so an Android change that is not regenerated fails here.
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k), m }; };
@@ -39,16 +36,6 @@ describe('Clean removes the second row and adds the drawer rows', () => {
   it('Classic keeps the second row and the labels and has no drawer', () => {
     const p = navChromePlan('classic');
     expect([p.secondRow, p.hamburger, p.bottomLabels, p.drawerRows, p.drawerActions]).toEqual([true, false, true, [], []]);
-  });
-  it('the drawer lists the pages, names the open one, and gives the child pages a dropdown', () => {
-    const bottom = [{ id: 'home', label: 'Home', href: '/' }, { id: 'pages', label: 'Pages', href: '/pages/' }];
-    const kids = [{ id: 'all', label: 'All', href: '/pages/all/' }, { id: 'tags', label: 'Tags', href: '/pages/tags/' }];
-    const m = cleanDrawerModel(bottom, 'pages', kids, 'tags');
-    expect(m.pageName).toBe('Pages');
-    expect(m.pages.map((p) => p.selected)).toEqual([false, true]);
-    expect(m.rows).toEqual(CLEAN_DRAWER_ROWS);
-    expect(m.subPageName).toBe('Tags');
-    expect(cleanDrawerModel(bottom, 'home', [], null).rows).toEqual(['page_dropdown', 'actions']);
   });
 });
 
@@ -85,17 +72,6 @@ describe('the choice is the app\'s own, over its declared default', () => {
     expect(parseNavUi('{"mode":"clean","scrollHide":false}')).toEqual({ mode: 'clean', scrollHide: false });
     expect(declaredNavUi(null)).toEqual(DEFAULT_NAV_UI);
     expect(declaredNavUi({ mode: 'clean', scroll_hide: true })).toEqual({ mode: 'clean', scrollHide: true });
-  });
-  it('persists per app and clears when it equals the default', () => {
-    const s = mem();
-    const dflt = declaredNavUi({ mode: 'clean' });
-    expect(loadNavUi('cloud-notes', dflt, s, '')).toEqual({ mode: 'clean', scrollHide: true });
-    saveNavUi('cloud-notes', dflt, { mode: 'classic', scrollHide: false }, s);
-    expect(get(navUi)).toEqual({ mode: 'classic', scrollHide: false });
-    expect(loadNavUi('cloud-notes', dflt, s, '')).toEqual({ mode: 'classic', scrollHide: false });
-    expect(loadNavUi('cloud-mail', DEFAULT_NAV_UI, s, '')).toEqual(DEFAULT_NAV_UI);
-    saveNavUi('cloud-notes', dflt, dflt, s);
-    expect(s.m.size).toBe(0);
   });
   it('a ?nav= override is not saved', () => {
     const s = mem();
