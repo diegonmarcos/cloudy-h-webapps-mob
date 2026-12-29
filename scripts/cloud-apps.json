@@ -602,6 +602,12 @@
                   "label": "Hooks",
                   "icon": "ic_p_sol_tools",
                   "target": "extapp:cloud-c3#page:agi/agi_hooks"
+                },
+                {
+                  "id": "setup-c3-agi-memory",
+                  "label": "Memory",
+                  "icon": "ic_qm_obj_robot",
+                  "target": "extapp:cloud-c3#page:agi/agi_memory"
                 }
               ]
             },

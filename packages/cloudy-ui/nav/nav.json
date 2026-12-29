@@ -2350,6 +2350,12 @@
                         "label": "Hooks",
                         "icon": "ic_p_sol_tools",
                         "target": "extapp:cloud-c3#page:agi/agi_hooks"
+                      },
+                      {
+                        "id": "setup-c3-agi-memory",
+                        "label": "Memory",
+                        "icon": "ic_qm_obj_robot",
+                        "target": "extapp:cloud-c3#page:agi/agi_memory"
                       }
                     ]
                   },
@@ -11955,7 +11961,8 @@
               "pages": [
                 "leafy",
                 "nexus",
-                "stark"
+                "stark",
+                "terrariumsai"
               ]
             },
             {
@@ -12007,6 +12014,11 @@
             {
               "id": "stark",
               "label": "Stark.x",
+              "icon": "ic_world"
+            },
+            {
+              "id": "terrariumsai",
+              "label": "TerrariumSai",
               "icon": "ic_world"
             },
             {
@@ -13894,7 +13906,7 @@
           "groups": [
             {
               "id": "prov_services",
-              "label": "Services",
+              "label": "Services Providers",
               "icon": "ic_robot",
               "pages": [
                 "providers",
@@ -18638,7 +18650,8 @@
                 "agi_skills",
                 "agi_rules",
                 "agi_mcps",
-                "agi_hooks"
+                "agi_hooks",
+                "agi_memory"
               ]
             },
             {
@@ -18897,6 +18910,11 @@
               "label": "Hooks",
               "icon": "hub",
               "kind": "agi_ctx_hooks"
+            },
+            {
+              "id": "agi_memory",
+              "label": "Memory",
+              "icon": "ic_p_c3_stack"
             },
             {
               "id": "agi_agents_active",
@@ -19268,6 +19286,18 @@
                     {
                       "label": "Declare a resource limit (edit build.json)",
                       "url": "https://github.com/diegonmarcos/cloudy-u-containers/edit/main/{folder}/build.json"
+                    },
+                    {
+                      "label": "Open the service folder",
+                      "url": "https://github.com/diegonmarcos/cloudy-u-containers/tree/main/{folder}"
+                    },
+                    {
+                      "label": "Redeploy through Ship",
+                      "url": "https://github.com/diegonmarcos/cloudy-t-infra/actions/workflows/ship.yml"
+                    },
+                    {
+                      "label": "Disk janitor rules",
+                      "url": "https://github.com/diegonmarcos/cloudy-u-containers/tree/main/infra-ops_disk-janitor"
                     }
                   ],
                   "views_only": true,
@@ -22875,6 +22905,8 @@
         "pm",
         "nw",
         "start",
+        "pr",
+        "vl",
         "markz"
       ],
       "top_bar": null,
@@ -23307,6 +23339,142 @@
               "id": "start-home",
               "label": "Home",
               "icon": "home"
+            }
+          ]
+        },
+        {
+          "id": "pr",
+          "label": "PR",
+          "icon": "calculate",
+          "nav_mode": "horizontal_one_row",
+          "pages": [
+            {
+              "id": "pr-home",
+              "label": "Home",
+              "icon": "home"
+            },
+            {
+              "id": "pr-bonds",
+              "label": "Bonds",
+              "icon": "account_balance"
+            },
+            {
+              "id": "pr-equities",
+              "label": "Equities",
+              "icon": "trending_up"
+            },
+            {
+              "id": "pr-fx",
+              "label": "FX",
+              "icon": "swap_horiz"
+            },
+            {
+              "id": "pr-options",
+              "label": "Options & Derivatives",
+              "icon": "insights"
+            },
+            {
+              "id": "pr-structured",
+              "label": "Structured",
+              "icon": "account_tree"
+            }
+          ]
+        },
+        {
+          "id": "vl",
+          "label": "VL",
+          "icon": "assessment",
+          "nav_mode": "horizontal_two_rows",
+          "pages": [
+            {
+              "id": "vl-home",
+              "label": "Home",
+              "icon": "home"
+            },
+            {
+              "id": "vl-cf-sim",
+              "label": "Cashflow Simulation",
+              "icon": "timeline"
+            },
+            {
+              "id": "vl-cf-scen",
+              "label": "Business Scenarios",
+              "icon": "compare_arrows"
+            },
+            {
+              "id": "vl-cp-pricing",
+              "label": "Capital Pricing",
+              "icon": "calculate"
+            },
+            {
+              "id": "vl-cp-market",
+              "label": "Market Values",
+              "icon": "public"
+            },
+            {
+              "id": "vl-biz-cf",
+              "label": "Cashflow",
+              "icon": "payments"
+            },
+            {
+              "id": "vl-biz-stmt",
+              "label": "Statements",
+              "icon": "description"
+            },
+            {
+              "id": "vl-biz-wacc",
+              "label": "WACC",
+              "icon": "pie_chart"
+            },
+            {
+              "id": "vl-re-liveable",
+              "label": "Liveable",
+              "icon": "home"
+            },
+            {
+              "id": "vl-re-rent",
+              "label": "Rent Ranges",
+              "icon": "map"
+            }
+          ],
+          "groups": [
+            {
+              "id": "vl-cashflow",
+              "label": "Cashflow",
+              "icon": "assessment",
+              "pages": [
+                "vl-home",
+                "vl-cf-sim",
+                "vl-cf-scen"
+              ]
+            },
+            {
+              "id": "vl-capital",
+              "label": "Capital Pricing",
+              "icon": "assessment",
+              "pages": [
+                "vl-cp-pricing",
+                "vl-cp-market"
+              ]
+            },
+            {
+              "id": "vl-business",
+              "label": "Business",
+              "icon": "assessment",
+              "pages": [
+                "vl-biz-cf",
+                "vl-biz-stmt",
+                "vl-biz-wacc"
+              ]
+            },
+            {
+              "id": "vl-estate",
+              "label": "Real Estate",
+              "icon": "assessment",
+              "pages": [
+                "vl-re-liveable",
+                "vl-re-rent"
+              ]
             }
           ]
         },
