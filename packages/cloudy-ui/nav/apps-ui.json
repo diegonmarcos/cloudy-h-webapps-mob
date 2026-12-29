@@ -6464,6 +6464,10 @@
           "agi/agents/idle": "agi/agi_agents_idle",
           "agi/agents/history": "agi/agi_agents_history",
           "stores_factory": "stores/stores_deployments",
+          "stores/declared": "stores/stores_deployments",
+          "stores/deployed": "stores/stores_drift",
+          "stores/cont-declared": "stores/stores_deployments",
+          "stores/cont-deployed": "stores/stores_drift",
           "stores_registry": "stores/stores_releases",
           "stores_matrix": "stores/stores_deployments",
           "stores_artifact": "ops/ops_health_containers",
@@ -17200,6 +17204,27 @@
       }
     },
     "capital-stack-finterminal": {
+      "rows": {
+        "into": "pm",
+        "rows": [
+          {
+            "section": "fi",
+            "label": "Fixed Income"
+          },
+          {
+            "section": "eq",
+            "label": "Equity"
+          },
+          {
+            "section": "hg",
+            "label": "Hedge"
+          },
+          {
+            "section": "pm",
+            "label": "Portfolios"
+          }
+        ]
+      },
       "nav_ui": {
         "mode": "classic",
         "scroll_hide": true
@@ -17294,6 +17319,7 @@
         }
       ],
       "stacks": {
+        "start": [],
         "cb": [
           {
             "kind": "section_title",
@@ -17973,7 +17999,9 @@
           "my-pm": "markz"
         },
         "labels": {
-          "MY-PM": "MARKZ"
+          "MY-PM": "MARKZ",
+          "MARKZ": "MK",
+          "NW": "News"
         },
         "pages": {
           "my-pm-home": "markz-home"

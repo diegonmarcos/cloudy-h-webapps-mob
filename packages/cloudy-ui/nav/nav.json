@@ -11326,7 +11326,8 @@
                 "pers-profiles",
                 "social",
                 "astro",
-                "prakriti"
+                "prakriti",
+                "heritage"
               ]
             },
             {
@@ -11599,6 +11600,11 @@
             {
               "id": "prakriti",
               "label": "Prakriti",
+              "icon": "ic_world"
+            },
+            {
+              "id": "heritage",
+              "label": "Heritage",
               "icon": "ic_world"
             },
             {
@@ -11883,11 +11889,19 @@
               "file": "trackers-top/trk-health/plan/workout"
             },
             {
+              "id": "gym",
+              "label": "Gym",
+              "icon": "ic_gym",
+              "tab": "trk-health",
+              "group": "Performance",
+              "file": "trackers-top/trk-health/performance/gym"
+            },
+            {
               "id": "health-profile",
               "label": "Record",
               "icon": "ic_nav_health",
               "tab": "trk-health",
-              "group": "Record",
+              "group": "Performance",
               "file": "trackers-top/trk-health/health-profile"
             },
             {
@@ -18864,7 +18878,10 @@
               "icon": "ic_p_c3_reports",
               "pages": [
                 "stores_deployments",
-                "stores_drift"
+                "stores_drift",
+                "stores_wasm",
+                "stores_js",
+                "stores_deploy_actions"
               ]
             }
           ],
@@ -19001,7 +19018,7 @@
             },
             {
               "id": "stores_deployments",
-              "label": "Declared",
+              "label": "Cont-Declared",
               "icon": "ic_p_c3_stack",
               "datasets": [
                 "host_drift",
@@ -19011,10 +19028,34 @@
             },
             {
               "id": "stores_drift",
-              "label": "Deployed",
+              "label": "Cont-Deployed",
               "icon": "ic_p_c3_stack",
               "datasets": [
                 "drift_rows"
+              ]
+            },
+            {
+              "id": "stores_wasm",
+              "label": "Webapps-Wasm",
+              "icon": "ic_p_c3_stack",
+              "datasets": [
+                "wasm"
+              ]
+            },
+            {
+              "id": "stores_js",
+              "label": "Webapps-JS",
+              "icon": "ic_code",
+              "datasets": [
+                "js"
+              ]
+            },
+            {
+              "id": "stores_deploy_actions",
+              "label": "Actions",
+              "icon": "ic_p_c3_workflows",
+              "datasets": [
+                "deploy_actions"
               ]
             }
           ]
@@ -20072,6 +20113,12 @@
               "id": "build",
               "label": "Build",
               "icon": "ic_code"
+            },
+            {
+              "id": "source",
+              "label": "Source",
+              "icon": "ic_code",
+              "app_only": true
             },
             {
               "id": "plugins",
@@ -22724,11 +22771,9 @@
       "default_section": "cb",
       "bottom_nav": [
         "cb",
-        "fi",
-        "eq",
-        "nw",
         "pm",
-        "hg",
+        "nw",
+        "start",
         "markz"
       ],
       "top_bar": null,
@@ -22946,7 +22991,7 @@
         },
         {
           "id": "nw",
-          "label": "NW",
+          "label": "News",
           "icon": "rss_feed",
           "nav_mode": "horizontal_one_row",
           "pages": [
@@ -23090,7 +23135,7 @@
         },
         {
           "id": "markz",
-          "label": "MARKZ",
+          "label": "MK",
           "icon": "wallet",
           "nav_mode": "horizontal_one_row",
           "pages": [
@@ -23148,6 +23193,19 @@
               "id": "markz-index",
               "label": "Index",
               "icon": "bar_chart"
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "label": "Home",
+          "icon": "home",
+          "nav_mode": "horizontal_one_row",
+          "pages": [
+            {
+              "id": "start-home",
+              "label": "Home",
+              "icon": "home"
             }
           ]
         },

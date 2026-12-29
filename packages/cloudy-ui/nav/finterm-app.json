@@ -3,10 +3,7 @@
   "app_id": "capital-stack-finterminal",
   "tabs": [
     "cb",
-    "fi",
-    "eq",
-    "nw",
     "pm",
-    "hg"
+    "nw"
   ]
 }
