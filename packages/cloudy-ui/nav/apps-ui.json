@@ -3201,7 +3201,7 @@
           {
             "id": "inboxes",
             "label": "Inboxes",
-            "root": "0___Inbox___",
+            "root": "0",
             "under": [
               "0"
             ],
@@ -3210,7 +3210,7 @@
           {
             "id": "backlogs",
             "label": "Backlogs",
-            "root": "1.0_Backlogs___",
+            "root": "1.0",
             "under": [
               "00",
               "1"
@@ -3220,7 +3220,7 @@
           {
             "id": "roadmaps",
             "label": "RoadMaps",
-            "root": "1.1_RoadMaps___",
+            "root": "1.1",
             "under": [
               "1.1"
             ],
@@ -3229,7 +3229,7 @@
           {
             "id": "library",
             "label": "Library",
-            "root": "2___Library___",
+            "root": "2",
             "under": [
               "2"
             ],
@@ -6194,7 +6194,13 @@
           "open": "Open",
           "all": "All",
           "services": "services",
-          "need_goal": "Type a goal and a start address."
+          "need_goal": "Type a goal and a start address.",
+          "consent_row": "Page pictures to the AI model",
+          "consent_on": "Allowed",
+          "consent_off": "Off: goals are refused until you allow them",
+          "consent_unknown": "Unknown (the AI engine did not answer)",
+          "consent_manage": "Consent",
+          "need_consent": "Nothing was sent. Allow page pictures on the consent screen, then run the goal again."
         }
       },
       "configs_ui": [
