@@ -38,8 +38,8 @@ describe('Lnktree apps (#1335)', () => {
     // ad_CG-Omniverse/build.json ui.bottom_nav (#1366): Avatar, Galaxy, Store
     expect(by['cg-omniverse'].bottom_nav).toEqual(['avatar', 'galaxy', 'store', 'voxelverse']);
     const fin = apps.find((a) => a.dir?.startsWith('ad_Capital-'))!;
-    // cloudy-u-android #2465: CB, PM, News, Home, MK; FI, EQ, HG and PM are the labelled rows of PM (nav/finterm.json rows)
-    expect(fin.bottom_nav).toEqual(['cb', 'pm', 'nw', 'start', 'markz']);
+    // cloudy-u-android #2465: CB, PM, News, Home, PR, VL, MK; FI, EQ, HG and PM are the labelled rows of PM (nav/finterm.json rows)
+    expect(fin.bottom_nav).toEqual(['cb', 'pm', 'nw', 'start', 'pr', 'vl', 'markz']);
     const rows = (JSON.parse(readFileSync(join(root, 'packages/cloudy-ui/nav/finterm.json'), 'utf8')) as { rows: { into: string; rows: { section: string; label: string }[] } }).rows;
     expect(rows.into).toBe('pm');
     expect(rows.rows.map((r) => [r.section, r.label])).toEqual([['fi', 'Fixed Income'], ['eq', 'Equity'], ['hg', 'Hedge'], ['pm', 'Portfolios']]);
