@@ -17,7 +17,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SA = 'aa_cloud-superapp';
 const RES = `${SA}/app/src/main/res`;
 const NAV = 'ab_cloud-libs-shared/libs/bottomnav/src/commonMain/kotlin/com/diegonmarcos/superapp/bottomnav';
-const NAV_RES = 'ab_cloud-libs-shared/libs/bottomnav/src/main/res/values';
+const NAV_RES = 'ab_cloud-libs-shared/libs/bottomnav/src/androidMain/res/values';
 const KIT = 'ab_cloud-libs-shared/libs/ui-kit/src/commonMain/kotlin/com/diegonmarcos/superapp/uikit';
 const ICONS_JSON = '1_cicd/src/data/launcher-icons.json';
 
