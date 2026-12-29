@@ -1418,7 +1418,7 @@
             "rows": [
               {
                 "label": "Bus",
-                "value": "Fleet MOTIS (open GTFS)"
+                "value": ""
               },
               {
                 "label": "Train",
