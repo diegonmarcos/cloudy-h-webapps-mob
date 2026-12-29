@@ -38,7 +38,11 @@ describe('Lnktree apps (#1335)', () => {
     // ad_CG-Omniverse/build.json ui.bottom_nav (#1366): Avatar, Galaxy, Store
     expect(by['cg-omniverse'].bottom_nav).toEqual(['avatar', 'galaxy', 'store', 'voxelverse']);
     const fin = apps.find((a) => a.dir?.startsWith('ad_Capital-'))!;
-    expect(fin.bottom_nav).toEqual(['cb', 'fi', 'eq', 'nw', 'pm', 'hg', 'markz']);
+    // cloudy-u-android #2465: CB, PM, News, Home, MK; FI, EQ, HG and PM are the labelled rows of PM (nav/finterm.json rows)
+    expect(fin.bottom_nav).toEqual(['cb', 'pm', 'nw', 'start', 'markz']);
+    const rows = (JSON.parse(readFileSync(join(root, 'packages/cloudy-ui/nav/finterm.json'), 'utf8')) as { rows: { into: string; rows: { section: string; label: string }[] } }).rows;
+    expect(rows.into).toBe('pm');
+    expect(rows.rows.map((r) => [r.section, r.label])).toEqual([['fi', 'Fixed Income'], ['eq', 'Equity'], ['hg', 'Hedge'], ['pm', 'Portfolios']]);
     expect(by['hardtech-cad'].bottom_nav).toEqual(['models', 'home', 'sim2real']);   // #1777 Models (MCAD | BIM | SolidWorks), Home, Sim2Real (SAP2000 | MATLAB | Ansys)
     expect(by['hardtech-biomed'].bottom_nav).toEqual(['physiology', 'biochem', 'biomech', 'anatomy', 'genetic', 'neuro', 'immuno']);   // #1777 the former simulation app, rebranded
     expect(by['cg-omniverse'].name).toBe('CG-Omniverse');

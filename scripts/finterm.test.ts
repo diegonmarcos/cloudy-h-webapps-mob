@@ -120,7 +120,11 @@ describe('FinTerm nav: Homepages, one row, Market Monitor redirect (#1399)', () 
     expect(o.homes.eq).toEqual([{ slug: 'eq-index', title: 'Index', icon: 'apps', subtitle: 'cards' }]);
   });
   it('the committed declarations: every tab opens on Home listing all its dashboards; Market Monitor is gone and redirected', () => {
-    for (const tab of fin.tabs) {
+    // #2465 PM holds FI, EQ, HG and PM as rows: the tabs spelled out are every section the bar reaches
+    expect(fin.rows).toEqual({ into: 'pm', rows: [{ section: 'fi', label: 'Fixed Income' }, { section: 'eq', label: 'Equity' }, { section: 'hg', label: 'Hedge' }, { section: 'pm', label: 'Portfolios' }] });
+    const reached: string[] = fin.tabs.flatMap((t: string) => (t === fin.rows.into ? fin.rows.rows.map((r: { section: string }) => r.section) : [t]));
+    expect(reached).toEqual(['cb', 'fi', 'eq', 'hg', 'pm', 'nw']);
+    for (const tab of reached) {
       const dash = fin.stacks[tab].filter((e: { kind: string; detail?: boolean }) => e.kind === 'pm_table' || e.kind === 'cb_table' || ['quote_board', 'futures_board', 'hedge_calc', 'perf_portfolio', 'home_grid'].includes(e.kind) || (e.kind === 'dashboard' && !e.detail)).map((e: { dashboard: string; page?: string }) => e.page ?? slugOf(e.dashboard));
       expect(fin.homes[tab].map((c: { slug: string }) => c.slug), tab).toEqual(dash);
       for (const c of fin.homes[tab]) expect(c.icon && c.title && c.subtitle, `${tab}/${c.slug}`).toBeTruthy();

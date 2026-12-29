@@ -123,6 +123,8 @@ export function buildFinterm({ sources, dashboards, build, services, appId, decl
     app_id: appId,
     mesh,
     tabs: build.ui.bottom_nav.filter((t) => TABS.includes(t)),
+    // cloudy-u-android #2465: the sections PM draws as labelled rows of its second top row (FI, EQ and HG are no longer bar tabs)
+    ...(build.ui.rows ? { rows: strip(build.ui.rows) } : {}),
     stacks: tabStacks,
     homes,
     risk_tabs: riskTabs,
