@@ -44,6 +44,10 @@
   {
    "id": "configs-about",
    "reason": "#2209 Cloud > App Setup row: About left the quickmark row by owner order; it is the Configs page app-about (test-setup-2209.sh S4 proves it is still declared and visible)"
+  },
+  {
+   "id": "ai-chat",
+   "reason": "#2503 (cloudy-u-android da0db88911): the Cloud > App AGI tile AI, only a link to a Telegram bot, was removed by owner order; the SuperApp left edge menu keeps that link (onehand.gesture_tiles)"
   }
  ],
  "tiles_moved": [
@@ -94,6 +98,10 @@
   {
    "slug": "cloud-writer",
    "reason": "no Cloud > App tile targets extapp:cloud-writer any more (Writer lives in Keyboard); the old stub URL redirects to cloud-keyboard/writer/ (STUB_RENAMES)"
+  },
+  {
+   "slug": "ai-chat",
+   "reason": "#2503 (cloudy-u-android da0db88911): the AI tile of Cloud > App AGI was removed by owner order, so no tile targets it"
   }
  ],
  "cloud_pages": [
@@ -369,7 +377,15 @@
   {"prefix": "cloud-store/settings/adb/", "reason": "#2271 (cloudy-u-android 1f420ecaa5): the Cloud Store declaration removed its Sources, ADB Shell and AI sections; the site mirrors that declaration"},
   {"prefix": "cloud-store/settings/ai/", "reason": "#2271 (cloudy-u-android 1f420ecaa5): the Cloud Store declaration removed its Sources, ADB Shell and AI sections; the site mirrors that declaration"},
   {"prefix": "cloud-store/settings/notifications/", "reason": "#2271 (cloudy-u-android 1f420ecaa5): the Store's Notifications page became the Notifications tab of the default Configs row; the site mirrors the Store's own pages"},
-  {"prefix": "cloud-store/settings/sources/", "reason": "#2271 (cloudy-u-android 1f420ecaa5): the Cloud Store declaration removed its Sources, ADB Shell and AI sections; the site mirrors that declaration"}
+  {"prefix": "cloud-store/settings/sources/", "reason": "#2271 (cloudy-u-android 1f420ecaa5): the Cloud Store declaration removed its Sources, ADB Shell and AI sections; the site mirrors that declaration"},
+  {
+   "prefix": "cloud-superintel/notebook/",
+   "reason": "#2503 (cloudy-u-android da0db88911): Notebook moved under Topics, same four pages (cloud-superintel/topics/notebook/)"
+  },
+  {
+   "prefix": "cloud-superintel/settings/",
+   "reason": "#2503 (cloudy-u-android da0db88911): the app's own Settings section has the id configs now, same pages (cloud-superintel/configs/)"
+  }
  ],
  "wasm_builds": [
   {"id": "cg-omniverse", "reason": "owner order 2026-12-26 #2456: hand-made web app deleted"},
