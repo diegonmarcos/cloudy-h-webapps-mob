@@ -10762,7 +10762,6 @@
       "wasm": null,
       "default_section": "keyboard",
       "bottom_nav": [
-        "home",
         "keyboard",
         "handwrite",
         "writer",
@@ -10776,18 +10775,6 @@
         "nav_ui"
       ],
       "sections": [
-        {
-          "id": "home",
-          "label": "Home",
-          "icon": "home",
-          "pages": [
-            {
-              "id": "home_configs",
-              "label": "Home",
-              "icon": "home"
-            }
-          ]
-        },
         {
           "id": "keyboard",
           "label": "Keyboard",
