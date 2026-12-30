@@ -315,30 +315,6 @@
       "href": "/cloudy-c3/"
     },
     {
-      "id": "c3-morpheus",
-      "kind": "container",
-      "reason": "Morpheus: the Dagu workflow scheduler",
-      "href": "https://dagu.mesh.diegonmarcos.com/",
-      "service": "dagu",
-      "dir": "infra-obs_dagu",
-      "mesh": true,
-      "via": "mesh"
-    },
-    {
-      "id": "c3-watchdog",
-      "kind": "phone-only",
-      "reason": "Watchdog: a transcribed TUI dashboard on the phone",
-      "href": null,
-      "about": true
-    },
-    {
-      "id": "c3-watchtower",
-      "kind": "phone-only",
-      "reason": "Watchtower: pipeline analytics panel on the phone",
-      "href": null,
-      "about": true
-    },
-    {
       "id": "cloud-c3-webserver",
       "kind": "phone-only",
       "reason": "C3 Webserver: the phone local web server (Tauri), phone-only",
