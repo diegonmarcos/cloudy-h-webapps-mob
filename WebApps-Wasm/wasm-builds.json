@@ -14,8 +14,8 @@
       "date": "2026-12-30T20:27:56Z"
     },
     "cloud-c3": {
-      "sha": "d32e5d35",
-      "date": "2026-12-30T22:27:24Z"
+      "sha": "78c68cb8",
+      "date": "2026-12-30T23:11:43Z"
     },
     "cloud-c3-webserver": {
       "sha": "a8b7066a",
@@ -26,8 +26,8 @@
       "date": "2026-12-30T20:46:27Z"
     },
     "cloud-camera": {
-      "sha": "b0ddeede",
-      "date": "2026-12-30T20:42:06Z"
+      "sha": "392c6b1d",
+      "date": "2026-12-30T23:10:54Z"
     },
     "cloud-canvas": {
       "sha": "7e4577a3",
@@ -64,6 +64,10 @@
     "cloud-myterminal": {
       "sha": "757c2e55",
       "date": "2026-12-30T21:05:14Z"
+    },
+    "cloud-nav": {
+      "sha": "0c0dd9cc",
+      "date": "2026-12-30T23:12:36Z"
     },
     "cloud-news": {
       "sha": "f58c2fd4",
