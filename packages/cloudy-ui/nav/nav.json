@@ -9016,7 +9016,7 @@
       "category": "android",
       "description": "Diego's Cloud Contacts — standalone Android multi-channel people hub. NOT a dialer-first address book: each person is a set of reachable CHANNELS (WhatsApp, Telegram, SMS, Cloud Mail, Cloud Dialer, Matrix, Cloud Chat, LinkedIn, Instagram) and the person screen is a channel switchboard — tapping a channel opens that conversation in its app; there is no default call action. Sources merged into one identity: device contacts (local phone + synced accounts such as Gmail) read from ContactsContract, plus LinkedIn Connections.csv and Instagram followers/following JSON imports parsed natively. WebView UI over HTML/Tailwind (cloud-news pattern). Build via Nix devShell, one APK out.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-contacts",
       "default_section": "all",
       "bottom_nav": [
         "groups",
@@ -9143,7 +9143,7 @@
       "category": null,
       "description": null,
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-mail",
       "default_section": "home",
       "bottom_nav": [
         "sender",
@@ -9581,7 +9581,7 @@
       "category": "android",
       "description": "cloud-myterminal — constellation of three minimally-forked upstream developer apps (Acode code editor / Amaze File Manager / Amaze File Utilities) plus a thin original hub APK. The hub switches between the forks and brokers their data (workspaces, recent files, git status, storage analysis, transfers) to Cloud-SuperApp over signature-gated AIDL + ContentProvider IPC. The shared resource is a hub-owned on-device workspace tree (not a server). Forks are declarative: pinned upstream tag + committed patch series, materialized into gitignored tracker clones at build time. Built via Nix devShell (gradle + AGP + Android SDK + node/cordova for the Acode fork).",
       "kind": "card",
-      "wasm": null,
+      "wasm": "cloud-myterminal",
       "default_section": null,
       "bottom_nav": [],
       "top_bar": null,
@@ -9600,7 +9600,7 @@
       "category": null,
       "description": null,
       "kind": "card",
-      "wasm": null,
+      "wasm": "cloud-terminal-termux",
       "default_section": null,
       "bottom_nav": [],
       "top_bar": null,
@@ -9619,7 +9619,7 @@
       "category": null,
       "description": null,
       "kind": "card",
-      "wasm": null,
+      "wasm": "cloud-terminal-nix",
       "default_section": null,
       "bottom_nav": [],
       "top_bar": null,
@@ -10090,7 +10090,7 @@
       "category": "android",
       "description": "#2498 one dark inbox for every network: Matrix, the networks bridged into it, and Mattermost. The Kotlin Multiplatform successor of Cloud Chat; the Mattermost and Element X forks stay installed until it reaches parity.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-inbox",
       "default_section": "messages",
       "bottom_nav": [
         "messages",
@@ -10143,7 +10143,7 @@
       "category": "android",
       "description": "Cloud Shopping (#1473): a deals and listings browser over mock data. Navigation is ONE collapsed left side menu (libs:ui-nav-bars vertical_side_menu: the rail on a phone, the full menu on a wide screen) in five groups, Feed (Home: the deals of every page), Things (Groceries, Electronics, Clothing), Services (Transport, Hotels), Assets (Real Estate, Business, Jobs) and Entertainment (Events); the bottom nav holds exactly one item, a search icon with no label, which searches every page. Every page has its own top filter tabs and its rows, both declared in app/src/main/assets/shop/shop.json (mock data, nothing is fetched and no shop is contacted); a row is the ui-kit KitStoreRow (the Cloud Store's dense row) in the shared type ramp. Configs are the fleet's General | Perms | About. Offline, declares no network permission of its own.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-shopping",
       "default_section": "shop",
       "bottom_nav": [
         "search"
@@ -10278,7 +10278,7 @@
       "category": "android",
       "description": "Cloud Wiki (#1778, #1867): an encyclopedia of Markdown pages. No bottom nav: a collapsed left side menu (libs:ui-nav-bars vertical_side_menu) under three parents, Modern Science (hubs Sciences: Math, Computer Science, Physics, Astronomy, Engineering, Medicine; Humanities: Anthropology, Human Belief Systems; Arts: Art, Theater, Music, Movies; Explore: Graph), Arcanum Science (the Esoteric Arcanum master taxonomy: A Architecture of Sacred Sciences & Wisdom, B Interactions: Magic & Grimoires, C Esoteric Schools & Traditions, their sections I-V as topics and their leaves as pages, a historical and cultural encyclopedia, not instructions for practice) and Projects (Chronos, Sacred Geometry). A hub page shows its intro and its topics; each topic has its subpages as top tabs after an Overview tab. A page is a short, neutral, educational Markdown explanation with tag chips; tapping a chip filters every page by that tag. Graph is an Obsidian-style force-directed graph (libs:graph-view, shared with Cloud Notes) joining pages by their [[links]] and shared tags, with pan, zoom and tap to open. #1867 THE CONTENT IS THE REPO diegonmarcos/Projects-Library-KG: one numbered folder per node (1.Modern-science/1.0.Science/1.0.0.Math/1.0.0.0.Algebra/index.md, 2.Arcanum-science/..., 3.Projects/3.0.Chronos, 3.Projects/3.1.Sacred-geo), its root wiki.json generated from the tree by the repo's tools/gen-wiki.py. The app clones that repo at run time, read-only, into its own storage (libs:git-ui GitConnect, ChronosRepo; refreshed per the chosen mode, served offline from the clone) and reads the pages from the clone's wiki.json; until the first clone lands it reads the runtime dataset wiki (data/fleet/app/com.diegonmarcos.cloudwiki/wiki.json, the same file at the pin) served by Cloud Store. The Chronos simulators (3.Projects/3.0.Chronos, one nested page per index.html, in its hierarchy and with its titles) and the Sacred Geometry explorer are shown in the fleet web view (libs:web-core, APP_PAGE) from the clone through WebViewAssetLoader on the asset origin (every other request answered 403). The copy baked into the APK at the pin (tools/chronos-pin.json, tools/regen-chronos.py, drift-checked by test/test-chronos.sh) is the OFFLINE SEED served until the first clone; the same tool writes the side menu (ui.sections wiki pages and groups) and the Cloud Store dataset from the repo at the pin. Configs are the fleet's General | Perms | About.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-wiki",
       "default_section": "wiki",
       "bottom_nav": [],
       "top_bar": null,
@@ -11028,12 +11028,11 @@
       "category": "android",
       "description": "Diego's Cloud Wallet — standalone cards/passes/tickets Android app. Lifted from Cloud SuperApp's libs:wallet into its own focused APK. Compose-based deck UI: vCards, boarding passes, loyalty cards, QR codes, .pkpass imports. Build via Nix devShell, one APK out.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-wallet",
       "default_section": "pay",
       "bottom_nav": [
         "ids",
         "pay",
-        "home",
         "vcards",
         "events"
       ],
@@ -11118,7 +11117,7 @@
       "category": "android",
       "description": "Diego's Cloud Me — the personal-administration half of the constellation. Where Cloud SuperApp is the launcher for everything the cloud runs, Cloud Me is the launcher for everything the PERSON runs: paperwork and money (Buro), what is due (Agenda), the public profile (Me), travel and health (Projects) and study (Studying). It stores almost nothing of its own — cards live in Cloud Wallet, passwords in Cloud Vault, files in cloud-myterminal, health records in Health Connect — and is the one screen that indexes all of them.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-me",
       "default_section": "lnktree",
       "bottom_nav": [
         "prof",
@@ -13399,7 +13398,7 @@
       "category": "android",
       "description": "Diego's Cloud Browser — standalone WebView-based browser Android app. Lifted from Cloud SuperApp's libs:browser into its own focused APK. Multi-tab session persistence (BrowserTabPrefs), in-app URL bar, dark-chrome WebView host. Build via Nix devShell, one APK out.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-browser",
       "default_section": "browser",
       "bottom_nav": [
         "domains",
@@ -13627,7 +13626,7 @@
       "category": "android",
       "description": "The c3-watchdog panel as an Android app: a WebView showing the REAL dashboard, drawn by c3-watchdog-tui inside nix-on-droid and transcribed to HTML.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "c3-watchdog",
       "default_section": "dashboard",
       "bottom_nav": [
         "dashboard"
@@ -13653,7 +13652,7 @@
       "category": "android",
       "description": "c3-morpheus on a phone: the cloud's workflow orchestrator. Four panels — the Dagu workflow list, the probe registry that declares what 'healthy' means, the fleet control panel, and the PM board (Paca). c3-watchdog keeps what is running alive; c3-morpheus decides what runs.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "c3-morpheus",
       "default_section": "workflows",
       "bottom_nav": [
         "workflows",
@@ -13694,7 +13693,7 @@
       "category": "android",
       "description": "c3-watchtower on a phone: ANALYTICS over the cloud's delivery pipeline. Watchdog watches what is running, Morpheus decides what runs, WatchTower counts what ran — per repo and per workflow, over a window: how many runs, what share of them succeeded, which workflow is failing, and how long ago the last green was.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "c3-watchtower",
       "default_section": "overview",
       "bottom_nav": [
         "overview"
@@ -13720,13 +13719,12 @@
       "category": "android",
       "description": "Diego's Cloud C3 - the fleet's command-and-control surface as its own APK, lifted out of the SuperApp's C3 section (#648). A five-tab shell drawn by the fleet's bottom-nav island (libs:bottomnav) - Infra, Containers, Home, Ops, Observ (opens on Home), under the fleet's AppTopBar with Configs behind its Settings button - declared in ui.* below and baked through BuildConfig. THE SHELL IS VIEWS AND HOSTS FRAGMENTS, not Compose: the pages this app exists to show are the SuperApp's C3 Fragments, and they are MOVED here rather than reauthored, so the rendering, wording and behaviour are the ones that already shipped. BottomNavIslandView is libs:bottomnav's own documented View-side contract for exactly this case (the SuperApp, cloud-me and cloud-wallet shells use it), so hosting fragments is a first-class path. Topology is the address estate: the SuperApp's c3_public and c3_private cards, one C3HealthFragment scoped two ways over the declared service tables. Observ is Health, the SuperApp's own page:c3/health. Home is the overview. Apps LAUNCHES the three C3 sibling APKs that already exist as their own fleet members through ui.external_apps, the same extapp: idiom the SuperApp used, so nothing is re-implemented; the printed name is DERIVED from each fleet id by dropping the family prefix, because an application has ONE name (#351). Configs holds About. A PAGE IS DECLARED WHEN ITS FRAGMENT EXISTS AND NOT BEFORE: there is no not-built body and no flag that could excuse one, which is what lets test/test-c3-shell.sh assert that every declared page renders real content - the guard whose absence let an empty five-tab APK ship green. The five feed cards, the ntfy centre and the three container dashboards ARRIVED (#648, owner-escalated): the ENTIRE SuperApp c3 section declaration is carried verbatim under ui.sections and its two stacks render as the Topology and Observability pages, with Dagu and the WG mesh as their own pages. The top offset is the MEASURED systemBars u displayCutout inset, read in a non-consuming listener (#407/#477), never a tuned margin. Dark is the default theme (#336, #337). English is the base language (#299). Build via Nix devShell, one APK out.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-c3",
       "default_section": "home",
       "bottom_nav": [
         "infra",
         "network",
         "projects",
-        "home",
         "agi",
         "stores",
         "ops"
@@ -20224,12 +20222,11 @@
       "category": "android",
       "description": "The phone's local web server, as an APK, a native Kotlin / Compose app (#1682) whose Rust core starts the shared fleet web server (ab_cloud-libs-shared/libs/fleet-webserver, the Linux my-webserver UI bundled verbatim) in-process on 8002, rooted at /storage/emulated/0 and nothing else, and draws the app shell natively: five bottom tabs Pages, API, Home, SSHd and ADB Shell, Configs behind the top bar's gear (the same pages the server's own web shell serves on /__app__/). A tapped link offers Open in browser or Open embedded (build.json::links). The SuperApp's About, Logcat and Diagnose are served on 8003, and a private DNS (udp 5354) answers termux.app, nix.app, emulated.app and cloud.app.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-c3-webserver",
       "default_section": "home",
       "bottom_nav": [
         "pages",
         "api",
-        "home",
         "sshd",
         "adb_shell"
       ],
@@ -20496,7 +20493,7 @@
       "category": "android",
       "description": "The fleet's media hub, as an APK, in Rust and static web only: a Tauri 2 app whose one webview shows seven mobile-first pages — music, videos, gallery, books, feed, movies, documentaries — built from the media data of diegonmarcos.github.io pinned at one commit. Every link out goes to the phone's own apps through tauri-plugin-opener.",
       "kind": "portal",
-      "wasm": null,
+      "wasm": "cloud-media-center",
       "default_section": null,
       "bottom_nav": [],
       "top_bar": null,
@@ -20633,7 +20630,7 @@
       "category": "android",
       "description": "Diego's Cloud Camera — our own signed build of GrapheneOS Camera. Modern CameraX (photo, video, QR/barcode scan, timer, zoom/exposure bars, in-app gallery), pure Kotlin/Java, no NDK, no Play Services. Vendored upstream tree renamed onto cld.camera so it coexists with an officially-signed GrapheneOS Camera on the same device.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-camera",
       "default_section": "photo",
       "bottom_nav": [
         "qr_scan",
@@ -20720,7 +20717,7 @@
       "category": "android",
       "description": "Cloud Canvas (#1780): Draw, a paint app on the shared Compose canvas (brush, pencil, marker, eraser, fill, shapes, line, text, eyedropper, layers, undo/redo, pinch zoom, PNG export through the Storage Access Framework), with a sibling page Board, an infinite whiteboard (Quickdraw, MIT, vendored offline in a WebView, boards saved to app storage, #1787; the fleet's tldraw build is kept pinned but not shipped: tldraw 5 does not render without a licence key), and Play, a music mixer whose instruments play through a SoundFont engine by default (#1809: FluidSynth 2.5.1, LGPL-2.1, playing the General MIDI bank GeneralUser GS v2.0.3 on a low-latency Oboe stream; every instrument mapped to a GM preset and the kit to the GM drum map) or, as the selectable Classic engine, a sampled grand piano (Salamander Grand Piano, CC-BY 3.0), a sampled acoustic drum kit (MuldjordKit, CC-BY 4.0) and a synth (low-latency AudioTrack, polyphony, velocity layers; the synthesized piano and kit stay as the fallback), a 4 to 8 track mixer with loop recording and WAV export. Draw Enhancer sends a picture and a preset prompt to an image model through OpenRouter (key from Configs > AI or the fleet Account); Music Enhancer is a coming-soon placeholder. #1808 Painter: the Interactive Hexagon Grid, a cell painter on hex, square, triangle and octagon grids in 2D or on a 3D sphere (Three.js r128 and Inter vendored offline in a WebView, state saved to app storage). Bottom nav Draw | Painter | Board | Play | Enhancers: Board also has its own entry (the Draw > Board page stays), and Enhancers holds Draw Enhancer and Music Enhancer on one shared second row.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-canvas",
       "default_section": "draw",
       "bottom_nav": [
         "draw",
@@ -20952,7 +20949,7 @@
       "category": "android",
       "description": "Diego's Cloud Calc (#767) - an all-in-one calculator over libqalculate, the engine behind Qalculate!. Every number is computed by Cloud-Lib-Calc.apk (ab_cloud-libs-shared/libs/calc) - save Convert ▸ Network / Data, whose fixed bit and byte factors the app applies itself in exact decimals - which this app BINDS after a contract handshake and never compiles (#763: an app compiles only what it renders). #770 three top-level sections (ui.sections) - Calculator, Measure and Jev - each a set of bottom-nav tabs, each tab a strip of modes declared below in ui.modes. Calculator: Calc (Standard, Scientific, Programmer, CAS, Physics & Constants), Convert (Units, Currency, Network / Data), Graph, Tools (Date & Time, Finance, Acoustics) and History; Measure: Sound (#772: meter/oscilloscope/tuner, Wave detection, History with waterfall and CSV/WAV export, Generator, What is it?), Camera (#772: Measure by reference object or ARCore, Level, Identify, Colour, Text-to-numbers - every image read by the shared image engine Cloud-Lib-ML-L-Image, on-device ML Kit by default or an OpenRouter decision model when Configs ▸ Image route says so) and Clock (World clock, Alarms, Timers, Stopwatch, Interval, Bedtime; #768); Jev (#770): Ask - a natural-language request routed by a decision model on OpenRouter's Decisions API to one of the app's own tools, which then computes - and Configs (Token, Routing, Models, Test). Any result can also be scored by a decision model (Ask about this result: calibrated probabilities, kept in History). A mode is DATA: its kind picks one of its renderers (expression, catalog, converter, data_converter, form, plot, meter, history, and the six Clock kinds) and everything it shows - keys, options, forms, categories - is declared here. Offline by default: the network is used only by the engine's currency-rate download, on request, by the Jev section's and Sound ▸ What is it?'s calls to OpenRouter (build.json::jev; the shared libs:decisions client is the only code in this app that opens a URL), and - only when Configs ▸ Image route picks OpenRouter - by the image engine, which falls back to on-device ML Kit on any error; Calculator and Measure work without any of it, and the Clock section uses none (time zones are the device's tzdata, alarms are AlarmManager's). English is the base language (#299); dark is the default theme (#336).",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-calc",
       "default_section": "calculator",
       "bottom_nav": [
         "calculator",
@@ -22001,12 +21998,11 @@
       "category": "android",
       "description": "Cloud KG Store (#1207) - the fleet's knowledge-graph store and browser, three sections on the bottom nav: Cloud (two rows of groups: Application = Binary, Web/Debug, MCP search tools, API Data and API Debug with GET and POST; Repo = Code, CGC, MCP search tools, API Semantic and GraphRAG; every page is backed by the fleet endpoints declared in ac_cloud-account/build.json::fleet_endpoints - c3-infra-api, cloud-me-api, c3-public-api, the two CGC MCP services and embeddings-api - and says plainly when an endpoint is missing or does not answer), Phone (the installed Android apps index through PackageManager: package, version, permissions and components) and Web (News, Media, Shopping, Real Estate, Jobs, Business, on the sources and parsers Cloud Search declares: its build.json::search is baked by reference and its plain-JVM search-core is linked by reference, nothing is copied). The assistant behind the top bar's AI icon is libs:ai's chat over the fleet agent gateway (mesh only); no token is held or read by this app for it (decisions-use guard D5), and the fleet bearer for the public fallback route is read from Cloud Account on use and never kept. Dark is the default theme (#336); English is the base language (#299).",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-kg-store",
       "default_section": "home",
       "bottom_nav": [
         "api",
         "scrapped",
-        "home",
         "me",
         "cloud"
       ],
@@ -22248,7 +22244,7 @@
       "category": "android",
       "description": "Cloud Tools Small LLMs - an AI chat that does simple, direct text jobs with small, cheap models only, calling OpenRouter directly with the user's own token. A router reads each request and names the task (Jev, TypeSafe's decision model on OpenRouter's Decisions API, while it is listed; else a small JSON chat model), and one small worker model per task answers it with a fixed prompt: translate, summarize, rewrite, fix grammar, extract, classify, reply drafts, explain simply, quick maths, JSON/CSV fix, regex/command, titles and hashtags, sentiment, keywords, Q&A on pasted text. Every answer shows its task, model and actual cost (from OpenRouter's usage, router included). Sections: Apps (an icon grid of applications buildable from the models, each with its pipeline), Models (the owner's small, medium and retrieval model tables from app/src/main/assets/tools-models.json as a sortable table, an icon grid, descriptive cards or cards grouped by macro task), AI (the shared libs:ai chat over the fleet agent gateway, its model picker listing only the chat models, grouped by macro; the call is priced per answer), Store and MLs (the Cloud Store's Lite-ML and Tiny-ML libs, derived from its fleet declaration). The bottom nav is Apps, Store, AI Models, MLs; the Apps page has a top filter All, Hybrids, Models Only, ML Only. English is the base language (#299); dark is the default theme (#336).",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-tools-small-llms",
       "default_section": "models",
       "bottom_nav": [
         "models",
@@ -22395,7 +22391,7 @@
       "category": "android",
       "description": "Diego's Cloud Store — the constellation app store as its own APK (#865). Hosts libs:appstore: the Cloud fleet list (install, update, download-all, auto-update on Wi-Fi), the phone's installed apps (stop, uninstall, sources) and the apps mesh. It also runs the background fleet pass that keeps every constellation app updated, Cloud SuperApp and itself included. Split out of cloud-superapp so the store ships and updates on its own.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-store",
       "default_section": "cloud",
       "bottom_nav": [
         "cloud",
@@ -22830,7 +22826,7 @@
       "category": "android",
       "description": "The Zirkusverse (registry 2.2 Zirkus) as an APK, in Rust and static web only: a Tauri 2 app whose webview shows the fleet first row and bottom bar over five mobile pages (Music Prod, Video Prod, Home, Game Prod, Web Games), built from the registry and the CG-circus repo pinned at one commit. The same pages are the web build.",
       "kind": "card",
-      "wasm": null,
+      "wasm": "cg-zirkusverse",
       "default_section": null,
       "bottom_nav": [],
       "top_bar": null,
@@ -22849,7 +22845,7 @@
       "category": "android",
       "description": "CG-Omniverse: the CG area's Android app behind the SuperApp's Cloud > Lnktree row. Three pages on the shared bottom nav: Avatar (a 3D avatar configurator: three.js in a WebView over bundled assets, options declared in data/avatar.json, the configuration saved and backed up), Galaxy (a Store world loaded full screen in a WebView, WebGL on) and Store (the worlds of data/store.json, generated from data/fwa.md, with Type / Dimension / Device multi-select filters). The pages are declared in build.json::ui and drawn by declared kinds.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cg-omniverse",
       "default_section": "avatar",
       "bottom_nav": [
         "avatar",
@@ -23522,7 +23518,7 @@
       "category": "android",
       "description": "Hardtech-CAD: the HardTech area's CAD and simulation app behind the SuperApp's Cloud > Lnktree row. Three sections on the shared bottom nav: Models (MCAD and BIM, their folders of the HardTech-Stack-CAD-Simulators repository, the address read at build time from the SuperApp's declarations, and SolidWorks, planned, greyed), Home (an overview that opens every page) and Sim2Real (SAP2000, MATLAB and Ansys, planned pages that describe how each tool is meant to connect).",
       "kind": "app",
-      "wasm": null,
+      "wasm": "hardtech-cad",
       "default_section": "models",
       "bottom_nav": [
         "models",
@@ -23604,7 +23600,7 @@
       "category": "android",
       "description": "Hardtech-BioMed: the HardTech area's human biology and medicine app behind the SuperApp's Cloud > Lnktree row. Seven tabs on the shared bottom nav, Physiology, BioChem, BioMech, Anatomy, Genetic, Neuro and Immuno, each a 3D scene (the CAD viewer engine, libs:cad-core) of an openly licensed model (BodyParts3D, CC BY-SA 2.1 JP, and a generated DNA helix, CC0) with educational topics. The models and the texts are served at run time from data/fleet/biomed, never baked into the APK.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "hardtech-biomed",
       "default_section": "physiology",
       "bottom_nav": [
         "physiology",
