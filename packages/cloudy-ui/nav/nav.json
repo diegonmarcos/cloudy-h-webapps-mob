@@ -8857,7 +8857,6 @@
         "sms",
         "keypad",
         "recents",
-        "home",
         "voip",
         "sims",
         "contacts"
@@ -9111,7 +9110,6 @@
         "sender",
         "proj",
         "pipes",
-        "home",
         "tasks",
         "contacts",
         "chat"
@@ -9707,7 +9705,7 @@
       "category": "android",
       "description": "Diego's Cloud Nav — dedicated maps/navigation/tracker Android app. Single APK, gradle multi-module (app/ Google-Maps-style shell + libs/{core,maps}). MapLibre Native renderer, GPS tracker + Stop detection, multi-stop routing, driving navigation view, place-category browsing, and a timeline of visited places. Lifted out of Cloud SuperApp's libs:maps into its own focused app. Build via Nix devShell, one APK out.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-nav",
       "default_section": "routes",
       "bottom_nav": [
         "routes",
@@ -10532,7 +10530,7 @@
       "icon": "ic_rss",
       "group": "Services · Leisure",
       "category": "android",
-      "description": "Diego's Cloud News — standalone Android news app. WebView UI over GDELT-backed topic feeds (economy, technology, geopolitics, climate, finance, AI, energy, health): per-topic article lists, tone/sentiment timelines, and rolling topic summaries against a self-hosted GDELT proxy. Build via Nix devShell, one APK out.",
+      "description": "Diego's Cloud News — standalone Android news app. Compose UI (phone and page) over GDELT-backed topic feeds (economy, technology, geopolitics, climate, finance, AI, energy, health): per-topic article lists, tone/sentiment timelines, and rolling topic summaries against a self-hosted GDELT proxy. Build via Nix devShell, one APK out.",
       "kind": "app",
       "wasm": "cloud-news",
       "default_section": "feed",
@@ -20387,7 +20385,6 @@
         "screenshots",
         "downloads",
         "camera",
-        "home",
         "all",
         "maps",
         "objects"
@@ -20681,7 +20678,6 @@
       "wasm": null,
       "default_section": "pages",
       "bottom_nav": [
-        "home",
         "pages",
         "canvas",
         "graph",
