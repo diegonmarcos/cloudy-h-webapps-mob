@@ -34,17 +34,20 @@ describe('Lnktree apps (#1335)', () => {
     for (const k of ['stack_omniverse', 'stack_cad', 'stack_biomed']) expect(sec('cloud')[k], k).toBeUndefined();
   });
   it('the four apps are fleet apps with their pages from their own build.json (ad_ folders)', () => {
-    const by = Object.fromEntries(apps.map((a) => [a.id, a]));
-    // ad_CG-Omniverse/build.json ui.bottom_nav (#1366): Avatar, Galaxy, Store
-    expect(by['cg-omniverse'].bottom_nav).toEqual(['avatar', 'galaxy', 'store', 'voxelverse']);
+    // The bars themselves are cloudy-u-android's to change: gen-navdata --check (test.yml) holds nav.json equal to each app's build.json.
+    // A typed copy of them here turned every Android bar change (#2465, #2499) into a red run that published no dists, so new wasm
+    // builds never reached the live tiles. What the web needs of a bar is asserted instead: tabs that exist, each once.
+    const by = Object.fromEntries(apps.map((a) => [a.id, a])) as unknown as Record<string, { name: string; bottom_nav: string[]; sections: { id: string }[] }>;
     const fin = apps.find((a) => a.dir?.startsWith('ad_Capital-'))!;
-    // cloudy-u-android #2465: CB, PM, News, Home, PR, VL, MK; FI, EQ, HG and PM are the labelled rows of PM (nav/finterm.json rows)
-    expect(fin.bottom_nav).toEqual(['cb', 'pm', 'nw', 'start', 'pr', 'vl', 'markz']);
+    for (const id of ['cg-omniverse', fin.id, 'hardtech-cad', 'hardtech-biomed']) {
+      const bar = by[id].bottom_nav, declared = by[id].sections.map((s) => s.id);
+      expect(bar.length, id).toBeGreaterThan(1);
+      expect(new Set(bar).size, id).toBe(bar.length);
+      expect(bar.filter((tab) => !declared.includes(tab)), id).toEqual([]);
+    }
     const rows = (JSON.parse(readFileSync(join(root, 'packages/cloudy-ui/nav/finterm.json'), 'utf8')) as { rows: { into: string; rows: { section: string; label: string }[] } }).rows;
     expect(rows.into).toBe('pm');
     expect(rows.rows.map((r) => [r.section, r.label])).toEqual([['fi', 'Fixed Income'], ['eq', 'Equity'], ['hg', 'Hedge'], ['pm', 'Portfolios']]);
-    expect(by['hardtech-cad'].bottom_nav).toEqual(['models', 'home', 'sim2real']);   // #1777 Models (MCAD | BIM | SolidWorks), Home, Sim2Real (SAP2000 | MATLAB | Ansys)
-    expect(by['hardtech-biomed'].bottom_nav).toEqual(['physiology', 'biochem', 'biomech', 'anatomy', 'genetic', 'neuro', 'immuno']);   // #1777 the former simulation app, rebranded
     expect(by['cg-omniverse'].name).toBe('CG-Omniverse');
   });
 });
