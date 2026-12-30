@@ -4,7 +4,7 @@
 //   node scripts/gen-finterm.mjs [--android <dir>] [--check] [--root <dir>]
 //
 // Reads (read-only) from the Android repo: <ad_ folder>/data/sources.json (the source catalog), data/dashboards.json (the dashboards,
-// panels, fetch specs, placeholders), build.json ui.stacks (the entry -> dashboard mapping per tab, with each entry's subtitle) and the declared
+// panels, fetch specs, empty layouts), build.json ui.stacks (the entry -> dashboard mapping per tab, with each entry's subtitle) and the declared
 // data files a panel reads through an `asset:` source (data/central-banks.json), embedded under `declared`.
 // The fin-api mesh base is DERIVED from the vendored cloudy-u-containers declaration (scripts/fallback-services.json): never typed.
 // Writes packages/cloudy-ui/nav/finterm.json (the web terminal's declarations) and finterm-app.json (just the app id, for the route matcher). `--check` fails when the committed file differs

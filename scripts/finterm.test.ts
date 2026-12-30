@@ -167,10 +167,10 @@ describe('the committed web FinTerm declarations', () => {
     expect(fin.dashboards).toHaveLength(34);
     for (const d of fin.dashboards) expect(d.panels.length, d.id).toBeGreaterThan(0);
   });
-  it('every panel is a live fetch, a dashed placeholder or a static allocation; every source named exists', () => {
+  it('every panel is a live fetch, a dashed empty layout or a static allocation; every source named exists', () => {
     const ids = new Set(fin.sources.map((s: { id: string }) => s.id));
     for (const d of fin.dashboards) for (const p of d.panels) {
-      expect(Number(Boolean(p.fetch)) + Number(Boolean(p.placeholder)) + Number(p.view === 'alloc'), `${d.id}/${p.id}`).toBe(1);
+      expect(Number(Boolean(p.fetch)) + Number(Boolean(p.empty_layout)) + Number(p.view === 'alloc'), `${d.id}/${p.id}`).toBe(1);
       expect(ids.has(p.source), `${d.id}/${p.id}`).toBe(true);
     }
   });
