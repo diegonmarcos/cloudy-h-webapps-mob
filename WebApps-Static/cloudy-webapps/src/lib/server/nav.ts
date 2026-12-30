@@ -91,7 +91,7 @@ export function webappsGroups(base: string): TileGroup[] {
       const build = slug ? (wasmBuilds.builds as Record<string, { sha: string; date: string }>)[slug] : undefined;
       const w = build ? slug : undefined;   // declared but never published: no page to link, so no tile yet
       if (w) listed.add(app);
-      return w ? [{ ...t, href: `${WASM_BASE}/${w}/`, external: true, grey: false, badge: 'wasm', build }] : [];
+      return w ? [{ ...t, href: `${WASM_BASE}/${w}/`, external: true, grey: false, badge: 'wasm', build: build }] : [];
     });
     if (tiles.length) groups.push({ ...g, tiles });
   });
