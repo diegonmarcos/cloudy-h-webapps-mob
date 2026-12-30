@@ -731,15 +731,11 @@
           "target": "extapp:hardtech-cad"
         },
         {
-          "id": "lnktree-sep-2",
-          "label": "|",
-          "separator": true
-        },
-        {
-          "id": "circusverse",
-          "label": "Circusverse",
+          "id": "zirkusverse",
+          "label": "Zirkusverse",
+          "project": "pj-cg-zirkusverse",
           "icon": "ic_p_sol_cloud",
-          "coming_soon": true
+          "target": "extapp:cg-zirkusverse"
         }
       ]
     }
