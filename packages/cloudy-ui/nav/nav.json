@@ -10534,7 +10534,7 @@
       "category": "android",
       "description": "Diego's Cloud News — standalone Android news app. WebView UI over GDELT-backed topic feeds (economy, technology, geopolitics, climate, finance, AI, energy, health): per-topic article lists, tone/sentiment timelines, and rolling topic summaries against a self-hosted GDELT proxy. Build via Nix devShell, one APK out.",
       "kind": "app",
-      "wasm": null,
+      "wasm": "cloud-news",
       "default_section": "feed",
       "bottom_nav": [
         "media",
