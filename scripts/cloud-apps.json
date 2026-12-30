@@ -541,6 +541,12 @@
           "label": "Watchdog",
           "icon": "ic_tile_c3_watchdog",
           "target": "extapp:c3-watchdog"
+        },
+        {
+          "id": "cloud-c3-webserver",
+          "label": "Cloud C3 Webserver",
+          "icon": "ic_cloud_control",
+          "target": "extapp:cloud-c3-webserver"
         }
       ]
     },

@@ -21,7 +21,7 @@
     "cloud-media-center": { "url": "https://photos.diegonmarcos.com/", "service": "photoprism", "embeddable": false }
   },
   "web_builds": {
-    "_doc": "#2456 Cloud > WebApps lists ONLY wasm generated from an app's own source (nav.json apps[].wasm: cloudy-u-android build.json web.shared) and, under 'Service web', the services' own web clients (`service_web`: the apps whose build.json web.kind is container; each tile opens its app-links.json address). No hand-made web app is listed or published. `retired`: apps with no published build (Cloud Account, #2159).",
+    "_doc": "#2456 Cloud > WebApps lists ONLY wasm generated from an app's own source (nav.json apps[].wasm: cloudy-u-android build.json web.kind wasm or web.static_dir, with portal_slug) and, under 'Service web', the services' own web clients (`service_web`: the apps whose build.json web.kind is container; each tile opens its app-links.json address). No hand-made web app is listed or published. `retired`: apps with no published build (Cloud Account, #2159).",
     "service_web": [
       "cloud-chat",
       "cloud-contacts",
