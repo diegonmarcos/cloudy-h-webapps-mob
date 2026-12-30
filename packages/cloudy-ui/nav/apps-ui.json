@@ -10462,6 +10462,10 @@
           "label": "World clock",
           "tab": "clock",
           "kind": "worldclock",
+          "spec": {
+            "web_cities_url": "https://raw.githubusercontent.com/diegonmarcos/cloudy-u-android/main/data/fleet/app/com.diegonmarcos.cloudcalc/worldmap/cities.json",
+            "web_land_url": "https://raw.githubusercontent.com/diegonmarcos/cloudy-u-android/main/data/fleet/app/com.diegonmarcos.cloudcalc/worldmap/land.json"
+          },
           "clock": {
             "zones": [
               "Europe/Madrid",
