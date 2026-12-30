@@ -87,9 +87,11 @@ export function webappsGroups(base: string): TileGroup[] {
     const tiles = g.tiles.flatMap((t, i): TileItem[] => {
       const app = src[i] ? (linkOf(src[i])?.id ?? src[i].id ?? '') : '';   // #2212 the SuperApp tile targets app://, its id is the published slug
       if (webOverlay.service_web.includes(app)) services.push({ ...t, separatorAfter: false });
-      const w = listed.has(app) ? undefined : wasm.get(app);
+      const slug = listed.has(app) ? undefined : wasm.get(app);
+      const build = slug ? (wasmBuilds.builds as Record<string, { sha: string; date: string }>)[slug] : undefined;
+      const w = build ? slug : undefined;   // declared but never published: no page to link, so no tile yet
       if (w) listed.add(app);
-      return w ? [{ ...t, href: `${WASM_BASE}/${w}/`, external: true, grey: false, badge: 'wasm', build: wasmBuilds.builds[w as keyof typeof wasmBuilds.builds] ?? undefined }] : [];
+      return w ? [{ ...t, href: `${WASM_BASE}/${w}/`, external: true, grey: false, badge: 'wasm', build }] : [];
     });
     if (tiles.length) groups.push({ ...g, tiles });
   });

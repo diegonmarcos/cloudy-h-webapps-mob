@@ -6,8 +6,9 @@ import { shot } from './shot';
 // The one page the site still draws (#2456): Cloud > WebApps, which the APK embeds (?embed=1 or the CloudSuperApp-Embed/1 UA marker).
 const NAVJ = JSON.parse(readFileSync('packages/cloudy-ui/nav/nav.json', 'utf8'));
 const WB = JSON.parse(readFileSync('packages/cloudy-ui/nav/nav-overlay.json', 'utf8')).web_builds as { service_web: string[]; retired: string[] };
-// only generated wasm is listed: nav.json apps[].wasm, plus the services' own web clients under 'Service web'
-const WASM = NAVJ.apps.filter((a: { id: string; wasm?: string }) => a.wasm && !WB.retired.includes(a.id)) as { id: string; wasm: string }[];
+// only PUBLISHED generated wasm is listed: nav.json apps[].wasm with a build in wasm-builds.json, plus the services' own web clients under 'Service web'
+const BUILDS = JSON.parse(readFileSync('WebApps-Wasm/wasm-builds.json', 'utf8')).builds as Record<string, unknown>;
+const WASM = NAVJ.apps.filter((a: { id: string; wasm?: string }) => a.wasm && BUILDS[a.wasm] && !WB.retired.includes(a.id)) as { id: string; wasm: string }[];
 const ROUTE = '/cloud/webapps/';
 const embedded = (page: import('@playwright/test').Page) => page.evaluate(() => document.documentElement.classList.contains('embed'));
 

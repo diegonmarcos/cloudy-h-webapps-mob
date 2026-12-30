@@ -61,7 +61,11 @@ describe('embed layout', () => {
     const wb = overlay.web_builds as { retired: string[] };
     const slugs = [...new Set(nav.apps.filter((a) => a.wasm && !wb.retired.includes(a.id)).map((a) => a.id))];
     const builds = (JSON.parse(readFileSync(join(root, 'WebApps-Wasm/wasm-builds.json'), 'utf8')) as { builds: Record<string, { sha: string | null; date: string | null }> }).builds;
-    for (const s of slugs) { expect(builds[s]?.sha, `${s} sha`).toMatch(/^[0-9a-f]{8}$/); expect(builds[s]?.date, `${s} date`).toBeTruthy(); }
+    // an app that declares a wasm before its first ship has no entry (and no tile); every entry is a declared app with a complete build
+    const published = Object.keys(builds);
+    expect(published.length).toBeGreaterThan(0);
+    expect(published.filter((s) => !slugs.includes(s))).toEqual([]);
+    for (const s of published) { expect(builds[s].sha, `${s} sha`).toMatch(/^[0-9a-f]{8}$/); expect(builds[s].date, `${s} date`).toBeTruthy(); }
     const src = readFileSync(join(root, 'WebApps-Static/cloudy-webapps/src/lib/server/nav.ts'), 'utf8');
     // field parity: the wasm tile is the Cloud > Apps tile itself (every field spread), plus href/external/badge/build only
     expect(src).toContain("{ ...t, href: `${WASM_BASE}/${w}/`, external: true, grey: false, badge: 'wasm', build:");
