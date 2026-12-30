@@ -13830,7 +13830,7 @@
           "id": "infra",
           "label": "Infra",
           "icon": "ic_p_sol_cloud",
-          "nav_mode": "vertical_side_menu",
+          "nav_mode": "horizontal_two_rows",
           "groups": [
             {
               "id": "prov_services",
