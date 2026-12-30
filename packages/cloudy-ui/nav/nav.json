@@ -18757,7 +18757,89 @@
               "id": "agi_self_healing",
               "label": "Self Healing System",
               "icon": "ic_p_c3_health",
-              "kind": "self_healing"
+              "kind": "self_healing",
+              "pages": [
+                {
+                  "id": "agi_healing_system",
+                  "label": "System",
+                  "icon": "ic_p_c3_health"
+                },
+                {
+                  "id": "agi_healing_morpheus",
+                  "label": "Morpheus",
+                  "icon": "ic_robot",
+                  "surfaces": {
+                    "dagu_url": "https://workflows.diegonmarcos.com",
+                    "paca_url": "https://paca.diegonmarcos.com",
+                    "paca_direct": "10.0.0.6:8095",
+                    "superapp_package": "com.diegonmarcos.superapp"
+                  },
+                  "pages": [
+                    {
+                      "id": "agi_morpheus_workflows",
+                      "label": "Workflows",
+                      "icon": "account_tree"
+                    },
+                    {
+                      "id": "agi_morpheus_health",
+                      "label": "Health",
+                      "icon": "monitor_heart"
+                    },
+                    {
+                      "id": "agi_morpheus_fleet",
+                      "label": "Fleet",
+                      "icon": "dns"
+                    },
+                    {
+                      "id": "agi_morpheus_boards",
+                      "label": "Boards",
+                      "icon": "table_chart"
+                    }
+                  ]
+                },
+                {
+                  "id": "agi_healing_watchdog",
+                  "label": "Watchdog",
+                  "icon": "ic_p_c3_health"
+                },
+                {
+                  "id": "agi_healing_watchtower",
+                  "label": "WatchTower",
+                  "icon": "ic_p_c3_reports",
+                  "analytics": {
+                    "source": "github_actions",
+                    "window_runs": 30,
+                    "cache_minutes": 15,
+                    "repos": [
+                      {
+                        "owner": "diegonmarcos",
+                        "repo": "cloudy-u-android",
+                        "label": "android"
+                      },
+                      {
+                        "owner": "diegonmarcos",
+                        "repo": "cloud-infra",
+                        "label": "cloud"
+                      },
+                      {
+                        "owner": "diegonmarcos",
+                        "repo": "cloudy-u-containers",
+                        "label": "containers"
+                      },
+                      {
+                        "owner": "diegonmarcos",
+                        "repo": "cloudy-u-linux",
+                        "label": "linux"
+                      },
+                      {
+                        "owner": "diegonmarcos",
+                        "repo": "diegonmarcos.github.io",
+                        "label": "front"
+                      }
+                    ]
+                  }
+                }
+              ]
             },
             {
               "id": "agi_plugins",

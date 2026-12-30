@@ -6326,6 +6326,12 @@
           "services": "projects"
         },
         "pages": {
+          "morpheus": "agi/agi_healing_morpheus",
+          "c3-morpheus": "agi/agi_healing_morpheus",
+          "watchdog": "agi/agi_healing_watchdog",
+          "c3-watchdog": "agi/agi_healing_watchdog",
+          "watchtower": "agi/agi_healing_watchtower",
+          "c3-watchtower": "agi/agi_healing_watchtower",
           "agi/context/plugins": "agi/agi_plugins",
           "agi/context/agents": "agi/agi_ctx_agents",
           "agi/context/skills": "agi/agi_skills",
