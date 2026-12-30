@@ -197,6 +197,12 @@
       "about": true
     },
     {
+      "id": "cg-zirkusverse",
+      "kind": "webapp",
+      "reason": "Zirkusverse: the app's own web build, the same static pages as the APK (cloudy-u-android #2500)",
+      "href": "/cloud-web/apps/cg-zirkusverse/"
+    },
+    {
       "id": "cg-omniverse",
       "kind": "webapp",
       "reason": "CG-Omniverse: its pages (Galaxy, Game Store, VR Store) are web pages of cloudy-webapps; Galaxy opens the CG Galaxy web app (registry 2.1.1), the stores are planned",

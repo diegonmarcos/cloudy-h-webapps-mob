@@ -135,6 +135,12 @@
       "reason": "Me: the personal-admin launcher, indexes phone-side apps only"
     },
     {
+      "id": "cg-zirkusverse",
+      "kind": "webapp",
+      "path": "/cloud-web/apps/cg-zirkusverse/",
+      "reason": "Zirkusverse: the app's own web build, the same static pages as the APK (cloudy-u-android #2500)"
+    },
+    {
       "id": "cg-omniverse",
       "kind": "webapp",
       "path": "/cloud-webapps/cg-omniverse/",
