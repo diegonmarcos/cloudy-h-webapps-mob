@@ -21477,9 +21477,31 @@
       "sections": [
         {
           "id": "scrapers",
-          "label": "Scrappers",
+          "label": "Web KG Store",
           "icon": "dns",
           "background": "theme",
+          "nav_mode": "horizontal_two_rows",
+          "groups": [
+            {
+              "id": "scrappers",
+              "label": "Scrappers",
+              "icon": "dns",
+              "pages": [
+                "sitefiles",
+                "apify",
+                "cloudflare",
+                "selfhosted"
+              ]
+            },
+            {
+              "id": "fetching",
+              "label": "Fetching",
+              "icon": "public",
+              "pages": [
+                "fetch_all"
+              ]
+            }
+          ],
           "pages": [
             {
               "id": "sitefiles",
@@ -21500,6 +21522,11 @@
               "id": "selfhosted",
               "label": "SelfHosted",
               "icon": "dns"
+            },
+            {
+              "id": "fetch_all",
+              "label": "Sites",
+              "icon": "public"
             }
           ]
         },
