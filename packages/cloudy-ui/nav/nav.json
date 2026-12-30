@@ -1808,6 +1808,12 @@
                 "target": "extapp:cloud-chat"
               },
               {
+                "id": "inbox",
+                "label": "Cloud Chat",
+                "icon": "ic_p_chat_inbox",
+                "target": "extapp:cloud-inbox"
+              },
+              {
                 "id": "element",
                 "label": "Messagr",
                 "icon": "ic_p_chat_matrix",
@@ -8818,6 +8824,12 @@
         "install_package": "com.diegonmarcos.cloudagenda"
       },
       {
+        "id": "cloud-inbox",
+        "folder": "prod_chat",
+        "hub_package": "com.diegonmarcos.cloudinbox",
+        "install_package": "com.diegonmarcos.cloudinbox"
+      },
+      {
         "id": "cloud-shopping",
         "folder": "svc_shopping",
         "hub_package": "com.diegonmarcos.cloudshopping",
@@ -10198,6 +10210,59 @@
               "icon": "info"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "cloud-inbox",
+      "dir": "ac_cloud-inbox",
+      "package": "com.diegonmarcos.cloudinbox",
+      "name": "Cloud Chat",
+      "label": "Cloud Chat",
+      "icon": "ic_p_chat_inbox",
+      "group": "Communication",
+      "category": "android",
+      "description": "#2498 one dark inbox for every network: Matrix, the networks bridged into it, and Mattermost. The Kotlin Multiplatform successor of Cloud Chat; the Mattermost and Element X forks stay installed until it reaches parity.",
+      "kind": "app",
+      "wasm": null,
+      "default_section": "messages",
+      "bottom_nav": [
+        "messages",
+        "workspaces",
+        "home",
+        "accounts",
+        "spaces"
+      ],
+      "top_bar": null,
+      "nav_ui": null,
+      "configs_ui": [
+        "nav_ui"
+      ],
+      "sections": [
+        {
+          "id": "messages",
+          "label": "Messages",
+          "icon": "chat"
+        },
+        {
+          "id": "workspaces",
+          "label": "Workspaces",
+          "icon": "groups"
+        },
+        {
+          "id": "home",
+          "label": "Home",
+          "icon": "home"
+        },
+        {
+          "id": "accounts",
+          "label": "Accounts",
+          "icon": "person"
+        },
+        {
+          "id": "spaces",
+          "label": "Spaces",
+          "icon": "folder"
         }
       ]
     },

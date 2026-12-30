@@ -2311,6 +2311,11 @@
         "nav_ui"
       ]
     },
+    "cloud-inbox": {
+      "configs_ui": [
+        "nav_ui"
+      ]
+    },
     "cloud-shopping": {
       "bottom_labels": false,
       "configs_ui": [

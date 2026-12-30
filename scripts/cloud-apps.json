@@ -60,6 +60,12 @@
           "target": "extapp:cloud-chat"
         },
         {
+          "id": "inbox",
+          "label": "Cloud Chat",
+          "icon": "ic_p_chat_inbox",
+          "target": "extapp:cloud-inbox"
+        },
+        {
           "id": "element",
           "label": "Messagr",
           "icon": "ic_p_chat_matrix",
