@@ -9189,7 +9189,8 @@
             "approx": 1
           },
           "spec": {
-            "holidays": "datetime/holidays.json"
+            "holidays": "datetime/holidays.json",
+            "web_holidays_url": "https://raw.githubusercontent.com/diegonmarcos/cloudy-u-android/main/data/fleet/app/com.diegonmarcos.cloudcalc/datetime/holidays.json"
           },
           "forms": [
             {
