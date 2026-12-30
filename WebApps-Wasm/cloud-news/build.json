@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-news.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "e4272ccb",
-  "date": "2026-12-30T22:25:45Z",
+  "sha": "74a34516",
+  "date": "2026-12-30T22:50:49Z",
   "page": "/cloud-web/apps/cloud-news/"
 }
