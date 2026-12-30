@@ -35,4 +35,5 @@ node scripts/test-cloud-search.mjs
 node scripts/gen-wasm-builds.mjs --check
 bash scripts/test-commit-dists.sh
 bash scripts/test-publish-live.sh
+bash scripts/test-commit-regen.sh
 echo "cloud-webapps tests green"
