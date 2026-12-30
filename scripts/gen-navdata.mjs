@@ -120,7 +120,8 @@ for (const e of ui.external_apps ?? []) {
     description: b.description ?? null,
     kind: sections.length ? 'app' : portals[e.id] ? 'portal' : 'card',
     // #2456 #2490 the web build generated from the app's own source, shipped as /cloud-web/apps/<portal_slug>/ (lib/wasm-slug.mjs)
-    wasm: wasmSlug((raw ? b : JSON.parse(named(e.id, raw) ?? '{}')).web),
+    // only an app with a Cloud > Apps tile is listed (the WebApps page draws that tile); its page is served by the Pages deploy either way
+    wasm: tileOf.has(e.id) ? wasmSlug((raw ? b : JSON.parse(named(e.id, raw) ?? '{}')).web) : null,
     default_section: aui.default_section ?? aui.bottom_nav?.[0] ?? sections[0]?.id ?? null,
     bottom_nav: aui.bottom_nav ?? sections.map((s) => s.id),
     top_bar: strip(aui.top_bar ?? null),
