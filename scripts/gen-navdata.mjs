@@ -88,6 +88,22 @@ const dirOf = (id) => readRaw(`ac_${id}/build.json`) ? `ac_${id}`
 // ac_cloud-nix-on-droid). Only the web page is read from there: the app's nav data still comes from dirOf().
 const acDirs = listDir('').filter((d) => d.startsWith('ac_'));
 const named = (id, raw) => raw ?? acDirs.map((d) => readRaw(`${d}/build.json`)).find((r) => r && JSON.parse(r).name === id) ?? null;
+const webOf = (id, b) => (b ?? JSON.parse(named(id, null) ?? '{}')).web;
+// #2490 a published web build always has a tile: an app the SuperApp declares no Cloud > Apps tile for gets one from its own declaration
+// (its display_name), beside the tile of the app its id extends (cloud-c3-webserver beside cloud-c3), with that tile's icon.
+const webCloud = superapp.sections.find((s) => s.id === 'cloud');
+for (const e of ui.external_apps ?? []) {
+  if (tileOf.has(e.id)) continue;
+  const b = JSON.parse(named(e.id, readRaw(`${dirOf(e.id)}/build.json`)) ?? '{}');
+  if (!wasmSlug(b.web)) continue;
+  const parent = [...tileOf.keys()].filter((id) => e.id.startsWith(`${id}-`)).sort((x, y) => y.length - x.length)[0]
+    ?? fail(`${e.id} publishes a web build, has no Cloud > Apps tile and extends no app that has one`);
+  const at = tileOf.get(parent);
+  const group = webCloud.tile_groups.find((g) => g.title === at.group) ?? fail(`${e.id}: no tile group ${at.group}`);
+  const tile = { id: e.id, label: b.display_name ?? e.id, icon: at.icon, target: `extapp:${e.id}` };
+  group.tiles.push(tile);
+  tileOf.set(e.id, { label: tile.label, icon: tile.icon, group: at.group });
+}
 const apps = [];
 const appsUi = {};
 for (const e of ui.external_apps ?? []) {
@@ -120,8 +136,7 @@ for (const e of ui.external_apps ?? []) {
     description: b.description ?? null,
     kind: sections.length ? 'app' : portals[e.id] ? 'portal' : 'card',
     // #2456 #2490 the web build generated from the app's own source, shipped as /cloud-web/apps/<portal_slug>/ (lib/wasm-slug.mjs)
-    // only an app with a Cloud > Apps tile is listed (the WebApps page draws that tile); its page is served by the Pages deploy either way
-    wasm: tileOf.has(e.id) ? wasmSlug((raw ? b : JSON.parse(named(e.id, raw) ?? '{}')).web) : null,
+    wasm: wasmSlug(webOf(e.id, raw ? b : null)),
     default_section: aui.default_section ?? aui.bottom_nav?.[0] ?? sections[0]?.id ?? null,
     bottom_nav: aui.bottom_nav ?? sections.map((s) => s.id),
     top_bar: strip(aui.top_bar ?? null),
