@@ -4,6 +4,9 @@
 #     test.yml rebuild and commit the dists (same repo: the workflow's GITHUB_TOKEN is enough)
 #  2. the Pages mirror lives in diegonmarcos.github.io: only GH_TOKEN_REPO may dispatch it (#2385)
 #  3. wait for the live page; a wasm published meanwhile starts the next round
+# A refused push drops the commit, resets to the fresh origin/main and re-reads the release (5 tries), as commit-regen.sh does.
+# The braces make bash read the whole script before a reset or pull can rewrite it.
+{
 set -euo pipefail
 cd "$(dirname "$0")/.."
 check="${CHECK:-node scripts/test-wasm-staleness.mjs}"
@@ -14,16 +17,20 @@ $check && exit 0
 running() { gh api "repos/$GITHUB_REPOSITORY/actions/workflows/test.yml/runs?branch=main&per_page=10" --jq '[.workflow_runs[]|select(.status!="completed")]|length'; }
 # 0 when newer published builds were committed and pushed (called in a condition, so every failure exits by hand)
 refresh() {
-  $refresh_data || exit 1
-  git add WebApps-Wasm || exit 1
-  if git diff --cached --quiet; then return 1; fi
-  git config user.name "github-actions[bot]"
-  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-  git commit -q -m "auto: resync published wasm builds #2441" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  for try in 1 2 3 4 5; do
+    $refresh_data || exit 1
+    git add WebApps-Wasm || exit 1
+    if git diff --cached --quiet; then return 1; fi
+    git config user.name "github-actions[bot]"
+    git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+    git commit -q -m "auto: resync published wasm builds #2441" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_0172rQF2sCRHaeMtr1E7pzQ8" || exit 1
-  for _ in 1 2 3 4 5; do
     git push -q origin HEAD:main && return 0
-    git pull -q --no-rebase --no-edit origin main || exit 1
+    [ "$try" = 5 ] && break
+    echo "push $try refused, re-reading the published builds on the fresh main"
+    sleep "${RETRY_SLEEP:-10}"
+    git fetch -q origin main || exit 1
+    git reset -q --hard FETCH_HEAD || exit 1
   done
   echo "::error::the published wasm builds were not pushed after 5 tries"; exit 1
 }
@@ -49,3 +56,4 @@ for round in 1 2 3; do
 done
 echo "::error::the live page is still stale after 3 rounds: see the latest test.yml run on main and the Pages mirror"
 exit 1
+}
