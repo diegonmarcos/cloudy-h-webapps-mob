@@ -11115,7 +11115,7 @@
       "bottom_nav": [
         "ids",
         "pay",
-        "me",
+        "home",
         "vcards",
         "events"
       ],
@@ -11136,6 +11136,12 @@
           "pages": []
         },
         {
+          "id": "home",
+          "label": "Home",
+          "icon": "home",
+          "pages": []
+        },
+        {
           "id": "me",
           "label": "Me",
           "icon": "me",
@@ -11143,7 +11149,7 @@
         },
         {
           "id": "vcards",
-          "label": "Vcards",
+          "label": "VCards",
           "icon": "vcards",
           "pages": []
         },
