@@ -3603,7 +3603,7 @@
           "title": "Other sovereign curves (spot, zero)",
           "source": "premium_fi",
           "view": "table",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         }
@@ -4864,7 +4864,7 @@
           "title": "Spreads and live quotes by country",
           "source": "fincept_data_api",
           "view": "table",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         }
@@ -5280,7 +5280,7 @@
           "title": "CDX / iTraxx indices",
           "source": "premium_fi",
           "view": "table",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         }
@@ -5367,7 +5367,7 @@
           "title": "Europe, Asia and EM indices (real time)",
           "source": "polygon",
           "view": "table",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         },
@@ -6019,7 +6019,7 @@
           "title": "Earnings with actuals and surprise (real time)",
           "source": "finnhub",
           "view": "table",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         }
@@ -6099,7 +6099,7 @@
           "title": "Real-time quotes and intraday charts",
           "source": "finnhub",
           "view": "table",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         }
@@ -6381,7 +6381,7 @@
           "title": "Government releases",
           "source": "gov_releases",
           "view": "news",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         },
@@ -6390,7 +6390,7 @@
           "title": "Geopolitical events",
           "source": "acled",
           "view": "table",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         },
@@ -6399,7 +6399,7 @@
           "title": "Maritime / satellite vessel tracking (AIS)",
           "source": "aisstream",
           "view": "table",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         }
@@ -6540,7 +6540,7 @@
           "title": "Performance attribution",
           "source": "fincept_data_api",
           "view": "table",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         },
@@ -6549,7 +6549,7 @@
           "title": "Factor exposures",
           "source": "polygon",
           "view": "table",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         },
@@ -6558,7 +6558,7 @@
           "title": "Scenario stress tests and option risk",
           "source": "deribit",
           "view": "table",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         }
@@ -7928,7 +7928,7 @@
           "title": "Real-time quotes and forwards",
           "source": "polygon",
           "view": "table",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         },
@@ -8201,7 +8201,7 @@
           "title": "Term SOFR, swap curve and basis",
           "source": "premium_fi",
           "view": "table",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         }
@@ -8684,7 +8684,7 @@
           "title": "EIA spot, futures and inventories",
           "source": "eia",
           "view": "table",
-          "placeholder": {
+          "empty_layout": {
             "reason": "needs a key or a connector"
           }
         },

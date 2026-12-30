@@ -2138,10 +2138,7 @@
           {
             "title": "Setup Device",
             "store_apps": [
-              "c3-webserver",
-              "morpheus",
-              "watchtower",
-              "watchdog"
+              "c3-webserver"
             ],
             "tiles": [
               {
@@ -2266,29 +2263,6 @@
                 "label": "Cloud - Obsv",
                 "icon": "ic_p_c3_health",
                 "target": "extapp:cloud-c3#page:ops/alerts"
-              },
-              {
-                "id": "setup-c3-sep-apps",
-                "label": "|",
-                "separator": true
-              },
-              {
-                "id": "setup-c3-app-morpheus",
-                "label": "Morpheus",
-                "icon": "ic_tile_c3_morpheus",
-                "target": "extapp:c3-morpheus"
-              },
-              {
-                "id": "setup-c3-app-watchtower",
-                "label": "Watchtower",
-                "icon": "ic_tile_c3_watchtower",
-                "target": "extapp:c3-watchtower"
-              },
-              {
-                "id": "setup-c3-app-watchdog",
-                "label": "Watchdog",
-                "icon": "ic_tile_c3_watchdog",
-                "target": "extapp:c3-watchdog"
               },
               {
                 "id": "cloud-c3-webserver",
@@ -4619,7 +4593,7 @@
             "label": "Watchdog",
             "icon": "ic_p_c3_health",
             "mode": "admin",
-            "action": "extapp:c3-watchdog",
+            "action": "extapp:cloud-c3#page:agi/agi_healing_watchdog",
             "is_action": true
           },
           {
@@ -4627,7 +4601,7 @@
             "label": "Morpheus",
             "icon": "ic_robot",
             "mode": "admin",
-            "action": "extapp:c3-morpheus",
+            "action": "extapp:cloud-c3#page:agi/agi_healing_morpheus",
             "is_action": true
           },
           {
@@ -4635,7 +4609,7 @@
             "label": "WatchTower",
             "icon": "ic_p_c3_reports",
             "mode": "admin",
-            "action": "extapp:c3-watchtower",
+            "action": "extapp:cloud-c3#page:agi/agi_healing_watchtower",
             "is_action": true
           },
           {
@@ -4745,7 +4719,7 @@
             "title": "Analytics",
             "subtitle": "Delivery over the last 30 runs per repo · green rate, failures, last green",
             "limit": 30,
-            "url": "extapp:c3-watchtower",
+            "url": "extapp:cloud-c3#page:agi/agi_healing_watchtower",
             "repos": [
               {
                 "owner": "diegonmarcos",
@@ -5743,7 +5717,7 @@
             "parent": "Device",
             "label": "Watchdog",
             "icon": "ic_watchtower",
-            "action": "extapp:c3-watchdog",
+            "action": "extapp:cloud-c3#page:agi/agi_healing_watchdog",
             "group": "Dev",
             "subgroup": ""
           },
@@ -8742,24 +8716,6 @@
         "folder": "data_vault",
         "hub_package": "com.diegonmarcos.cloudvault",
         "install_package": "com.diegonmarcos.cloudvault"
-      },
-      {
-        "id": "c3-watchdog",
-        "folder": "sys_dev",
-        "hub_package": "com.diegonmarcos.watchdog",
-        "install_package": "com.diegonmarcos.watchdog"
-      },
-      {
-        "id": "c3-morpheus",
-        "folder": "sys_dev",
-        "hub_package": "com.diegonmarcos.morpheus",
-        "install_package": "com.diegonmarcos.morpheus"
-      },
-      {
-        "id": "c3-watchtower",
-        "folder": "sys_dev",
-        "hub_package": "com.diegonmarcos.watchtower",
-        "install_package": "com.diegonmarcos.watchtower"
       },
       {
         "id": "cloud-c3",
@@ -13618,99 +13574,6 @@
           "label": "Settings",
           "icon": "settings",
           "pages": []
-        }
-      ]
-    },
-    {
-      "id": "c3-watchdog",
-      "dir": "ac_c3-watchdog",
-      "package": "com.diegonmarcos.watchdog",
-      "name": "Cloud C3 Watchdog",
-      "label": "Watchdog",
-      "icon": "ic_tile_c3_watchdog",
-      "group": "Setup C3",
-      "category": "android",
-      "description": "The c3-watchdog panel as an Android app: a WebView showing the REAL dashboard, drawn by c3-watchdog-tui inside nix-on-droid and transcribed to HTML.",
-      "kind": "app",
-      "wasm": "c3-watchdog",
-      "default_section": "dashboard",
-      "bottom_nav": [
-        "dashboard"
-      ],
-      "top_bar": null,
-      "nav_ui": null,
-      "configs_ui": [],
-      "sections": [
-        {
-          "id": "dashboard",
-          "label": "Dashboard"
-        }
-      ]
-    },
-    {
-      "id": "c3-morpheus",
-      "dir": "ac_c3-morpheus",
-      "package": "com.diegonmarcos.morpheus",
-      "name": "Cloud C3 Morpheus",
-      "label": "Morpheus",
-      "icon": "ic_tile_c3_morpheus",
-      "group": "Setup C3",
-      "category": "android",
-      "description": "c3-morpheus on a phone: the cloud's workflow orchestrator. Four panels — the Dagu workflow list, the probe registry that declares what 'healthy' means, the fleet control panel, and the PM board (Paca). c3-watchdog keeps what is running alive; c3-morpheus decides what runs.",
-      "kind": "app",
-      "wasm": "c3-morpheus",
-      "default_section": "workflows",
-      "bottom_nav": [
-        "workflows",
-        "health",
-        "fleet",
-        "boards"
-      ],
-      "top_bar": null,
-      "nav_ui": null,
-      "configs_ui": [],
-      "sections": [
-        {
-          "id": "workflows",
-          "label": "Workflows"
-        },
-        {
-          "id": "health",
-          "label": "Health"
-        },
-        {
-          "id": "fleet",
-          "label": "Fleet"
-        },
-        {
-          "id": "boards",
-          "label": "Boards"
-        }
-      ]
-    },
-    {
-      "id": "c3-watchtower",
-      "dir": "ac_c3-watchtower",
-      "package": "com.diegonmarcos.watchtower",
-      "name": "Cloud C3 Watchtower",
-      "label": "Watchtower",
-      "icon": "ic_tile_c3_watchtower",
-      "group": "Setup C3",
-      "category": "android",
-      "description": "c3-watchtower on a phone: ANALYTICS over the cloud's delivery pipeline. Watchdog watches what is running, Morpheus decides what runs, WatchTower counts what ran — per repo and per workflow, over a window: how many runs, what share of them succeeded, which workflow is failing, and how long ago the last green was.",
-      "kind": "app",
-      "wasm": "c3-watchtower",
-      "default_section": "overview",
-      "bottom_nav": [
-        "overview"
-      ],
-      "top_bar": null,
-      "nav_ui": null,
-      "configs_ui": [],
-      "sections": [
-        {
-          "id": "overview",
-          "label": "Overview"
         }
       ]
     },

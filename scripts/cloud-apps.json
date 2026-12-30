@@ -390,10 +390,7 @@
     {
       "title": "Setup Device",
       "store_apps": [
-        "c3-webserver",
-        "morpheus",
-        "watchtower",
-        "watchdog"
+        "c3-webserver"
       ],
       "tiles": [
         {
@@ -518,29 +515,6 @@
           "label": "Cloud - Obsv",
           "icon": "ic_p_c3_health",
           "target": "extapp:cloud-c3#page:ops/alerts"
-        },
-        {
-          "id": "setup-c3-sep-apps",
-          "label": "|",
-          "separator": true
-        },
-        {
-          "id": "setup-c3-app-morpheus",
-          "label": "Morpheus",
-          "icon": "ic_tile_c3_morpheus",
-          "target": "extapp:c3-morpheus"
-        },
-        {
-          "id": "setup-c3-app-watchtower",
-          "label": "Watchtower",
-          "icon": "ic_tile_c3_watchtower",
-          "target": "extapp:c3-watchtower"
-        },
-        {
-          "id": "setup-c3-app-watchdog",
-          "label": "Watchdog",
-          "icon": "ic_tile_c3_watchdog",
-          "target": "extapp:c3-watchdog"
         },
         {
           "id": "cloud-c3-webserver",

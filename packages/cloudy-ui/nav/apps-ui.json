@@ -7104,21 +7104,6 @@
       },
       "external_apps": [
         {
-          "id": "c3-watchdog",
-          "icon": "ic_p_c3_health",
-          "package": "com.diegonmarcos.watchdog"
-        },
-        {
-          "id": "c3-morpheus",
-          "icon": "ic_robot",
-          "package": "com.diegonmarcos.morpheus"
-        },
-        {
-          "id": "c3-watchtower",
-          "icon": "ic_p_c3_reports",
-          "package": "com.diegonmarcos.watchtower"
-        },
-        {
           "id": "cloud-c3-webserver",
           "icon": "ic_p_sol_cloud",
           "package": "com.diegonmarcos.cloudwebserver"
@@ -7157,7 +7142,7 @@
             "label": "Watchdog",
             "icon": "ic_p_c3_health",
             "mode": "admin",
-            "action": "extapp:c3-watchdog",
+            "action": "page:agi/agi_healing_watchdog",
             "is_action": true
           },
           {
@@ -7165,7 +7150,7 @@
             "label": "Morpheus",
             "icon": "ic_robot",
             "mode": "admin",
-            "action": "extapp:c3-morpheus",
+            "action": "page:agi/agi_healing_morpheus",
             "is_action": true
           },
           {
@@ -7173,7 +7158,7 @@
             "label": "WatchTower",
             "icon": "ic_p_c3_reports",
             "mode": "admin",
-            "action": "extapp:c3-watchtower",
+            "action": "page:agi/agi_healing_watchtower",
             "is_action": true
           },
           {
@@ -7277,7 +7262,7 @@
             "title": "Analytics",
             "subtitle": "Delivery over the last 30 runs per repo · green rate, failures, last green",
             "limit": 30,
-            "url": "extapp:c3-watchtower",
+            "url": "page:agi/agi_healing_watchtower",
             "repos": [
               {
                 "owner": "diegonmarcos",
