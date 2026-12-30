@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-browser.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "12716c5d",
-  "date": "2026-12-30T19:14:47Z",
+  "sha": "122ab0c3",
+  "date": "2026-12-30T20:27:56Z",
   "page": "/cloud-web/apps/cloud-browser/"
 }

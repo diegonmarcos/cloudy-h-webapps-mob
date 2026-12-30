@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-c3-webserver.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "1cb412a7",
-  "date": "2026-12-30T19:02:15Z",
+  "sha": "d1c41f36",
+  "date": "2026-12-30T20:27:50Z",
   "page": "/cloud-web/apps/cloud-c3-webserver/"
 }
