@@ -17076,7 +17076,9 @@
         "galaxy": [
           {
             "kind": "galaxy",
-            "title": "Galaxy"
+            "title": "Galaxy",
+            "repo": "CG-galaxy",
+            "path": "worlds.json"
           }
         ],
         "store": [
