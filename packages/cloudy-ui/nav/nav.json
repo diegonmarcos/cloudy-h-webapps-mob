@@ -9287,82 +9287,18 @@
           "label": "Sender",
           "icon": "person",
           "background": "theme",
+          "row_labels": {
+            "1A": "Institutions",
+            "1B": "Cons & Media",
+            "1C": "Tech & Corp",
+            "1Z": "People & Unkn"
+          },
           "nav_mode": "horizontal_two_rows",
           "pages": [
             {
               "id": "sender",
               "label": "All",
               "icon": "inbox"
-            },
-            {
-              "id": "sender-travel",
-              "label": "Travel",
-              "icon": "flight"
-            },
-            {
-              "id": "sender-gov",
-              "label": "Gov",
-              "icon": "account_balance"
-            },
-            {
-              "id": "sender-socials",
-              "label": "Socials",
-              "icon": "forum"
-            },
-            {
-              "id": "sender-finance",
-              "label": "Bank/Finance",
-              "icon": "payments"
-            },
-            {
-              "id": "sender-work",
-              "label": "Work",
-              "icon": "work"
-            },
-            {
-              "id": "sender-dev",
-              "label": "Dev & Tech",
-              "icon": "code"
-            },
-            {
-              "id": "sender-shopping",
-              "label": "Shopping",
-              "icon": "inventory_2"
-            },
-            {
-              "id": "sender-subscriptions",
-              "label": "Subscriptions",
-              "icon": "rss_feed"
-            },
-            {
-              "id": "sender-utilities",
-              "label": "Utilities",
-              "icon": "bolt"
-            },
-            {
-              "id": "sender-personal",
-              "label": "Personal",
-              "icon": "person"
-            },
-            {
-              "id": "sender-education",
-              "label": "Education",
-              "icon": "menu_book"
-            },
-            {
-              "id": "sender-house",
-              "label": "House",
-              "icon": "home"
-            },
-            {
-              "id": "sender-own",
-              "label": "Own Domains",
-              "icon": "dns"
-            },
-            {
-              "id": "sender-others",
-              "label": "Others",
-              "icon": "folder"
             }
           ],
           "groups": [
@@ -9371,21 +9307,7 @@
               "label": "Sender",
               "icon": "person",
               "pages": [
-                "sender",
-                "sender-travel",
-                "sender-gov",
-                "sender-socials",
-                "sender-finance",
-                "sender-work",
-                "sender-dev",
-                "sender-shopping",
-                "sender-subscriptions",
-                "sender-utilities",
-                "sender-personal",
-                "sender-education",
-                "sender-house",
-                "sender-own",
-                "sender-others"
+                "sender"
               ]
             }
           ]
@@ -18996,11 +18918,12 @@
               "label": "Deploys",
               "icon": "ic_p_c3_reports",
               "pages": [
+                "stores_deploy_actions",
                 "stores_deployments",
-                "stores_drift",
-                "stores_wasm",
                 "stores_js",
-                "stores_deploy_actions"
+                "stores_wasm",
+                "stores_bin_apk",
+                "stores_bin_deb"
               ]
             }
           ],
@@ -19136,21 +19059,30 @@
               ]
             },
             {
+              "id": "stores_deploy_actions",
+              "label": "Actions",
+              "icon": "ic_p_c3_workflows",
+              "datasets": [
+                "deploy_actions"
+              ]
+            },
+            {
               "id": "stores_deployments",
-              "label": "Cont-Declared",
+              "label": "Containers",
               "icon": "ic_p_c3_stack",
               "datasets": [
                 "host_drift",
                 "ship_installs",
-                "deploy_history"
+                "deploy_history",
+                "drift_rows"
               ]
             },
             {
-              "id": "stores_drift",
-              "label": "Cont-Deployed",
-              "icon": "ic_p_c3_stack",
+              "id": "stores_js",
+              "label": "Webapps-Js",
+              "icon": "ic_code",
               "datasets": [
-                "drift_rows"
+                "js"
               ]
             },
             {
@@ -19162,19 +19094,19 @@
               ]
             },
             {
-              "id": "stores_js",
-              "label": "Webapps-JS",
+              "id": "stores_bin_apk",
+              "label": "Bin-Apk",
               "icon": "ic_code",
               "datasets": [
-                "js"
+                "apk_releases"
               ]
             },
             {
-              "id": "stores_deploy_actions",
-              "label": "Actions",
-              "icon": "ic_p_c3_workflows",
+              "id": "stores_bin_deb",
+              "label": "Bin-Deb",
+              "icon": "ic_code",
               "datasets": [
-                "deploy_actions"
+                "deb_releases"
               ]
             }
           ]
