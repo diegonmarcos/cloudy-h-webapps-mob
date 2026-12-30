@@ -4,6 +4,12 @@
   "store": "https://github.com/diegonmarcos/cloudy-u-android/releases/tag/latest",
   "app_segment": "^(cloud|c3|capital|hardtech|cg)-",
   "to_listing": ["", "t/", "_gallery/", "_gallery/kit/"],
+  "_doc_moved_apps": "#2495 apps that became pages of another app: every URL of theirs goes to that page of the generated wasm (its hash is the page).",
+  "moved_apps": {
+    "c3-morpheus": "/cloud-web/apps/cloud-c3/#agi/agi_healing_morpheus",
+    "c3-watchdog": "/cloud-web/apps/cloud-c3/#agi/agi_healing_watchdog",
+    "c3-watchtower": "/cloud-web/apps/cloud-c3/#agi/agi_healing_watchtower"
+  },
   "sites": [
     { "prefix": "/cloud-webapps/", "reason": "the hand-written Svelte mimic of the SuperApp and the fleet apps; only Cloud > WebApps (cloud/webapps/, the page the APK embeds) stays" },
     { "prefix": "/cloud-desktop/", "reason": "the hand-made desktop portal (cloudy-h-webapps-desk desktop/), a shell around the mimic pages" },

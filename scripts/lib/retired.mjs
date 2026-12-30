@@ -14,7 +14,7 @@ const BUILDS = read('WebApps-Wasm/wasm-builds.json').builds;
 export const WASM = new Map(read('packages/cloudy-ui/nav/nav.json').apps.filter((a) => a.wasm && BUILDS[a.wasm]).map((a) => [a.id, a.wasm]));
 
 /** The page of an app that no longer has a hand-made one. */
-export const appTarget = (app) => (WASM.has(app) ? `/cloud-web/apps/${WASM.get(app)}/` : `${STORE}#${app}`);
+export const appTarget = (app) => RETIRED.moved_apps[app] ?? (WASM.has(app) ? `/cloud-web/apps/${WASM.get(app)}/` : `${STORE}#${app}`);
 
 /** A URL (or a redirect target) on a deleted site -> where it goes now; null = not one of the deleted sites. */
 export function retiredTarget(url) {

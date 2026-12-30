@@ -103,6 +103,9 @@
   }
  ],
  "routes": [
+  {"id": "c3-morpheus/", "reason": "#2495 the app is retired: Cloud C3 > AGI > Self Healing has its pages and this URL redirects there"},
+  {"id": "c3-watchdog/", "reason": "#2495 the app is retired: Cloud C3 > AGI > Self Healing has its pages and this URL redirects there"},
+  {"id": "c3-watchtower/", "reason": "#2495 the app is retired: Cloud C3 > AGI > Self Healing has its pages and this URL redirects there"},
   {"prefix": "cloud-tools-small-llms/portal/", "app": "cloud-tools-small-llms", "reason": "#2463: the bridge-built web edition is removed; the URL redirects (scripts/gen-redirects.mjs)"},
   {"prefix": "cloud-vault/portal/", "app": "cloud-vault", "reason": "#2463: the bridge-built web edition is removed; the URL redirects (scripts/gen-redirects.mjs)"},
   {"prefix": "cloud-browser/portal/", "app": "cloud-browser", "reason": "owner order 2026-12-26 #2456: hand-made web app deleted; the URL redirects (scripts/gen-redirects.mjs)"},
@@ -404,9 +407,9 @@
   {"id": "cloud-wallet", "reason": "owner order 2026-12-26 #2456: hand-made web app deleted"},
   {"id": "cloud-wiki", "reason": "owner order 2026-12-26 #2456: hand-made web app deleted"},
   {"id": "hardtech-cad", "reason": "owner order 2026-12-26 #2456: hand-made web app deleted"},
-  {"id": "c3-morpheus", "reason": "#2463: the bridge-built web edition is removed (no web.shared in the app's build.json); skipped by gen-redirects while the app still publishes"},
-  {"id": "c3-watchdog", "reason": "#2463: the bridge-built web edition is removed (no web.shared in the app's build.json); skipped by gen-redirects while the app still publishes"},
-  {"id": "c3-watchtower", "reason": "#2463: the bridge-built web edition is removed (no web.shared in the app's build.json); skipped by gen-redirects while the app still publishes"},
+  {"id": "c3-morpheus", "reason": "#2495 the app is retired: Cloud C3 > AGI > Self Healing has its pages and this URL redirects there (web edition already removed by #2463)"},
+  {"id": "c3-watchdog", "reason": "#2495 the app is retired: Cloud C3 > AGI > Self Healing has its pages and this URL redirects there (web edition already removed by #2463)"},
+  {"id": "c3-watchtower", "reason": "#2495 the app is retired: Cloud C3 > AGI > Self Healing has its pages and this URL redirects there (web edition already removed by #2463)"},
   {"id": "capital-stack-finterminal", "reason": "#2463: the bridge-built web edition is removed (no web.shared in the app's build.json); skipped by gen-redirects while the app still publishes"},
   {"id": "cloud-calc", "reason": "#2463: the bridge-built web edition is removed (no web.shared in the app's build.json); skipped by gen-redirects while the app still publishes"},
   {"id": "cloud-shopping", "reason": "#2463: the bridge-built web edition is removed (no web.shared in the app's build.json); skipped by gen-redirects while the app still publishes"},

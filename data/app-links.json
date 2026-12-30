@@ -231,22 +231,6 @@
       "reason": "C3: the C3 console site (cloudy-c3)"
     },
     {
-      "id": "c3-morpheus",
-      "kind": "container",
-      "service": "dagu",
-      "reason": "Morpheus: the Dagu workflow scheduler"
-    },
-    {
-      "id": "c3-watchdog",
-      "kind": "phone-only",
-      "reason": "Watchdog: a transcribed TUI dashboard on the phone"
-    },
-    {
-      "id": "c3-watchtower",
-      "kind": "phone-only",
-      "reason": "Watchtower: pipeline analytics panel on the phone"
-    },
-    {
       "id": "cloud-c3-webserver",
       "kind": "phone-only",
       "reason": "C3 Webserver: the phone local web server (Tauri), phone-only"
