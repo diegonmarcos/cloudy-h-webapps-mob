@@ -14,6 +14,12 @@
       "reason": "Chat: Mattermost"
     },
     {
+      "id": "cloud-inbox",
+      "kind": "container",
+      "service": "matrix-element",
+      "reason": "Cloud Chat: the Matrix and bridged conversations in Element Web on the fleet homeserver"
+    },
+    {
       "id": "cloud-matrix",
       "kind": "container",
       "service": "matrix-element",

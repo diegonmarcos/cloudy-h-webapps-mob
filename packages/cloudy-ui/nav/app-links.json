@@ -22,6 +22,16 @@
       "via": "mesh"
     },
     {
+      "id": "cloud-inbox",
+      "kind": "container",
+      "reason": "Cloud Chat: the Matrix and bridged conversations in Element Web on the fleet homeserver",
+      "href": "https://matrix-element.mesh.diegonmarcos.com/",
+      "service": "matrix-element",
+      "dir": "user-comm_matrix-element",
+      "mesh": true,
+      "via": "mesh"
+    },
+    {
       "id": "cloud-matrix",
       "kind": "container",
       "reason": "Messenger: Element Web on the Continuwuity Matrix homeserver",
