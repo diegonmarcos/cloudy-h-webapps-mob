@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # a queued run starts from main as it is now, not as it was when the run was created
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Pin the cloudy-u-android commit this cycle renders from
@@ -35,32 +36,11 @@ jobs:
       - name: Regenerate
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          # the generators read the public SuperApp repo through the GitHub API; a transient 5xx must not fail the 30-minute cycle: up to 3 tries
-          gen() {
-            node scripts/gen-tokens.mjs && node scripts/gen-navdata.mjs && node scripts/gen-icons.mjs && node scripts/gen-app-links.mjs \
-              && node scripts/gen-cloud-apps.mjs && node scripts/gen-phone-apps.mjs && node scripts/gen-finterm.mjs && node scripts/gen-nav.mjs \
-              && node scripts/gen-fallback.mjs && node scripts/gen-wasm-builds.mjs
-          }
-          for try in 1 2 3; do gen && break || { [ "$try" = 3 ] && exit 1; echo "::warning::generator failed (try $try of 3), retrying"; sleep 20; }; done
+        run: bash scripts/regen.sh
       - name: Commit
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          git add -A
-          if git diff --cached --quiet; then echo "generated data current"; exit 0; fi
-          # #2212 the data changed: record the cloudy-u-android commit it was rendered from, beside it, so every test.yml run (push included)
-          # checks the committed data against that same snapshot (written only with a data change: a quiet cycle commits nothing)
-          printf '%s\n' "$CLOUD_U_ANDROID_REF" > packages/cloudy-ui/nav/android-ref.txt
-          git add packages/cloudy-ui/nav/android-ref.txt
-          git diff --cached --stat | tail -8
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "auto: resync generated data with cloudy-u-android main (SuperApp declarations, phone-apps service URLs, published wasm builds) #2176 #2212" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-          Claude-Session: https://claude.ai/code/session_0172rQF2sCRHaeMtr1E7pzQ8"
-          git pull --rebase origin main
-          git push origin HEAD:main
-          gh workflow run test.yml -f android_ref="$CLOUD_U_ANDROID_REF"
+        run: bash scripts/commit-regen.sh
   # #2212 P5 staleness guard: the LIVE Cloud > WebApps tiles (build sha/date) vs the latest published wasm builds; red past one cycle (+ deploy allowance)
   # #2441 the run that finds them stale publishes them first (scripts/publish-live.sh), then checks
   staleness:

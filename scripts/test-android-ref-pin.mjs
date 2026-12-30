@@ -58,12 +58,14 @@ function checkWorkflows(regen, test) {
   if (!drift.includes('cat packages/cloudy-ui/nav/android-ref.txt') || !drift.includes('export CLOUD_U_ANDROID_REF="$ref"')) out.push("test.yml's drift step does not fall back to the recorded sha");
   return out;
 }
-bad.push(...checkWorkflows(wf('regenerate.yml'), wf('test.yml')));
+// regenerate's commit step lives in scripts/commit-regen.sh
+const regenSrc = wf('regenerate.yml') + readFileSync(join(root, 'scripts/commit-regen.sh'), 'utf8');
+bad.push(...checkWorkflows(regenSrc, wf('test.yml')));
 // M2: the drift step without the input
-if (!checkWorkflows(wf('regenerate.yml'), wf('test.yml').replace('cat packages/cloudy-ui/nav/android-ref.txt', 'echo main')).length)
+if (!checkWorkflows(regenSrc, wf('test.yml').replace('cat packages/cloudy-ui/nav/android-ref.txt', 'echo main')).length)
   bad.push('M2 a drift step that ignores the recorded sha stayed green');
 // M3: regenerate that stops recording the sha
-if (!checkWorkflows(wf('regenerate.yml').replace(' > packages/cloudy-ui/nav/android-ref.txt', ' > /dev/null'), wf('test.yml')).length)
+if (!checkWorkflows(regenSrc.replace(' > packages/cloudy-ui/nav/android-ref.txt', ' > /dev/null'), wf('test.yml')).length)
   bad.push('M3 a regenerate that records no sha stayed green');
 
 if (bad.length) { console.error('FAIL android ref pin:\n  ' + bad.join('\n  ')); process.exit(1); }
