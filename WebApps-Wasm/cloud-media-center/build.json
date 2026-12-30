@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-media-center.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "f5bae4dc",
-  "date": "2026-12-30T19:09:05Z",
+  "sha": "3fea9c0f",
+  "date": "2026-12-30T21:47:44Z",
   "page": "/cloud-web/apps/cloud-media-center/"
 }
