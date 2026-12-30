@@ -20823,7 +20823,6 @@
       "bottom_nav": [
         "calculator",
         "sheet",
-        "home",
         "measure",
         "toolkit"
       ],
@@ -22801,7 +22800,6 @@
         "cb",
         "pm",
         "nw",
-        "start",
         "pr",
         "vl",
         "markz"
@@ -23404,7 +23402,6 @@
       "default_section": "models",
       "bottom_nav": [
         "models",
-        "home",
         "sim2real"
       ],
       "top_bar": null,
