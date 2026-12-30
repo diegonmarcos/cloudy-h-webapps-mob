@@ -243,7 +243,8 @@
     "ic_wg",
     "ic_wifi",
     "ic_wiki",
-    "ic_world"
+    "ic_world",
+    "ic_wristwatch"
   ],
   "ui": {
     "event": "event",

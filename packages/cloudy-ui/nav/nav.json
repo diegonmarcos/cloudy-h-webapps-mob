@@ -2206,7 +2206,7 @@
               {
                 "id": "configs-watch",
                 "label": "Watch",
-                "icon": "ic_watchtower",
+                "icon": "ic_wristwatch",
                 "target": "page:config/watch"
               },
               {
