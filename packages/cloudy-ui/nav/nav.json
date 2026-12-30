@@ -2076,12 +2076,6 @@
                 "target": "extapp:cloud-superintel"
               },
               {
-                "id": "ai-chat",
-                "label": "AI",
-                "icon": "ic_ai_chat",
-                "target": "intent://resolve?domain=Cloud_agent_claude_bot#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=https%3A%2F%2Ft.me%2FCloud_agent_claude_bot;end"
-              },
-              {
                 "id": "agi-sep-1",
                 "label": "|",
                 "separator": true
@@ -8588,7 +8582,8 @@
       }
     ],
     "retired_tile_ids": {
-      "cloud/ai-tlg-claude": "cloud/ai-chat"
+      "cloud/ai-tlg-claude": "cloud/si",
+      "cloud/ai-chat": "cloud/si"
     },
     "circular_actions": [
       {
@@ -10100,6 +10095,7 @@
       "bottom_nav": [
         "messages",
         "workspaces",
+        "home",
         "accounts",
         "spaces"
       ],
@@ -21607,7 +21603,6 @@
       "wasm": null,
       "default_section": "si",
       "bottom_nav": [
-        "notebook",
         "topics",
         "si",
         "models",
@@ -21619,37 +21614,6 @@
         "nav_ui"
       ],
       "sections": [
-        {
-          "id": "notebook",
-          "label": "Notebook",
-          "icon": "menu_book",
-          "pages": [
-            {
-              "id": "nb_notebooks",
-              "label": "Notebooks",
-              "icon": "folder",
-              "pages": []
-            },
-            {
-              "id": "nb_sources",
-              "label": "Sources",
-              "icon": "description",
-              "pages": []
-            },
-            {
-              "id": "nb_chat",
-              "label": "Chat",
-              "icon": "chat",
-              "pages": []
-            },
-            {
-              "id": "nb_studio",
-              "label": "Studio",
-              "icon": "edit_note",
-              "pages": []
-            }
-          ]
-        },
         {
           "id": "si",
           "label": "SI",
@@ -21703,6 +21667,12 @@
               "label": "API",
               "icon": "api",
               "pages": []
+            },
+            {
+              "id": "router",
+              "label": "Router",
+              "icon": "route",
+              "pages": []
             }
           ],
           "groups": [
@@ -21723,7 +21693,8 @@
               "label": "API",
               "icon": "api",
               "pages": [
-                "apis"
+                "apis",
+                "router"
               ]
             }
           ]
@@ -21735,9 +21706,46 @@
           "pages": [
             {
               "id": "topics",
-              "label": "Topics",
+              "label": "Local",
               "icon": "forum",
               "pages": []
+            },
+            {
+              "id": "telegram",
+              "label": "Telegram",
+              "icon": "send",
+              "pages": []
+            },
+            {
+              "id": "notebook",
+              "label": "Notebook",
+              "icon": "menu_book",
+              "pages": [
+                {
+                  "id": "nb_notebooks",
+                  "label": "Notebooks",
+                  "icon": "folder",
+                  "pages": []
+                },
+                {
+                  "id": "nb_sources",
+                  "label": "Sources",
+                  "icon": "description",
+                  "pages": []
+                },
+                {
+                  "id": "nb_chat",
+                  "label": "Chat",
+                  "icon": "chat",
+                  "pages": []
+                },
+                {
+                  "id": "nb_studio",
+                  "label": "Studio",
+                  "icon": "edit_note",
+                  "pages": []
+                }
+              ]
             }
           ]
         },
@@ -21944,7 +21952,7 @@
           ]
         },
         {
-          "id": "settings",
+          "id": "configs",
           "label": "Settings",
           "icon": "settings",
           "pages": [
@@ -21958,6 +21966,18 @@
               "id": "backend",
               "label": "Backend",
               "icon": "dns",
+              "pages": []
+            },
+            {
+              "id": "general",
+              "label": "General",
+              "icon": "settings",
+              "pages": []
+            },
+            {
+              "id": "perms",
+              "label": "Perms",
+              "icon": "security",
               "pages": []
             },
             {
