@@ -17,6 +17,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { need, readRaw, emit, listDir, CHECK } from './lib/android-src.mjs';
+import { wasmSlug } from './lib/wasm-slug.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = 'packages/cloudy-ui/nav';
@@ -83,6 +84,10 @@ const portals = overlay.portals ?? {};
 const adDirs = listDir('').filter((d) => d.startsWith('ad_'));
 const dirOf = (id) => readRaw(`ac_${id}/build.json`) ? `ac_${id}`
   : adDirs.find((d) => { const r = readRaw(`${d}/build.json`); return r && JSON.parse(r).name === id; }) ?? `ac_${id}`;
+// An app's `web` block lives in the folder whose build.json::name is its id, which for the terminals is not ac_<id> (cloud-terminal-nix is
+// ac_cloud-nix-on-droid). Only the web page is read from there: the app's nav data still comes from dirOf().
+const acDirs = listDir('').filter((d) => d.startsWith('ac_'));
+const named = (id, raw) => raw ?? acDirs.map((d) => readRaw(`${d}/build.json`)).find((r) => r && JSON.parse(r).name === id) ?? null;
 const apps = [];
 const appsUi = {};
 for (const e of ui.external_apps ?? []) {
@@ -114,8 +119,8 @@ for (const e of ui.external_apps ?? []) {
     category: b.category ?? null,
     description: b.description ?? null,
     kind: sections.length ? 'app' : portals[e.id] ? 'portal' : 'card',
-    // #2456 only a wasm generated from the app's own source (build.json web.kind wasm with shared true), shipped as /cloud-web/apps/<portal_slug>/
-    wasm: b.web && (b.web.kind ?? 'wasm') === 'wasm' && b.web.shared === true && b.web.portal_slug ? b.web.portal_slug : null,
+    // #2456 #2490 the web build generated from the app's own source, shipped as /cloud-web/apps/<portal_slug>/ (lib/wasm-slug.mjs)
+    wasm: wasmSlug((raw ? b : JSON.parse(named(e.id, raw) ?? '{}')).web),
     default_section: aui.default_section ?? aui.bottom_nav?.[0] ?? sections[0]?.id ?? null,
     bottom_nav: aui.bottom_nav ?? sections.map((s) => s.id),
     top_bar: strip(aui.top_bar ?? null),
