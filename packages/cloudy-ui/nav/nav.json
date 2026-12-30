@@ -1809,7 +1809,7 @@
               },
               {
                 "id": "inbox",
-                "label": "Cloud Chat",
+                "label": "Cloud Inbox",
                 "icon": "ic_p_chat_inbox",
                 "target": "extapp:cloud-inbox"
               },
@@ -10219,8 +10219,8 @@
       "id": "cloud-inbox",
       "dir": "ac_cloud-inbox",
       "package": "com.diegonmarcos.cloudinbox",
-      "name": "Cloud Chat",
-      "label": "Cloud Chat",
+      "name": "Cloud Inbox",
+      "label": "Cloud Inbox",
       "icon": "ic_p_chat_inbox",
       "group": "Communication",
       "category": "android",
@@ -10231,7 +10231,6 @@
       "bottom_nav": [
         "messages",
         "workspaces",
-        "home",
         "accounts",
         "spaces"
       ],

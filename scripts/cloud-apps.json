@@ -61,7 +61,7 @@
         },
         {
           "id": "inbox",
-          "label": "Cloud Chat",
+          "label": "Cloud Inbox",
           "icon": "ic_p_chat_inbox",
           "target": "extapp:cloud-inbox"
         },
