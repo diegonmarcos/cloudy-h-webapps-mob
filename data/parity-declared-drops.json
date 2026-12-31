@@ -111,6 +111,7 @@
   }
  ],
  "routes": [
+  {"prefix": "cloud-kg-store/", "reason": "#2502 the app is retired: its pages are Cloud Search's and this URL redirects there"},
   {"prefix": "c3-morpheus/", "reason": "#2495 the app is retired: Cloud C3 > AGI > Self Healing has its pages and this URL redirects there"},
   {"prefix": "c3-watchdog/", "reason": "#2495 the app is retired: Cloud C3 > AGI > Self Healing has its pages and this URL redirects there"},
   {"prefix": "c3-watchtower/", "reason": "#2495 the app is retired: Cloud C3 > AGI > Self Healing has its pages and this URL redirects there"},
@@ -423,6 +424,7 @@
   {"id": "cloud-wallet", "reason": "owner order 2026-12-26 #2456: hand-made web app deleted"},
   {"id": "cloud-wiki", "reason": "owner order 2026-12-26 #2456: hand-made web app deleted"},
   {"id": "hardtech-cad", "reason": "owner order 2026-12-26 #2456: hand-made web app deleted"},
+  {"id": "cloud-kg-store", "reason": "#2502 the app is retired: its pages are Cloud Search's and this URL redirects there"},
   {"id": "c3-morpheus", "reason": "#2495 the app is retired: Cloud C3 > AGI > Self Healing has its pages and this URL redirects there (web edition already removed by #2463)"},
   {"id": "c3-watchdog", "reason": "#2495 the app is retired: Cloud C3 > AGI > Self Healing has its pages and this URL redirects there (web edition already removed by #2463)"},
   {"id": "c3-watchtower", "reason": "#2495 the app is retired: Cloud C3 > AGI > Self Healing has its pages and this URL redirects there (web edition already removed by #2463)"},

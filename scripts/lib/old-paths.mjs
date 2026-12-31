@@ -60,6 +60,7 @@ export const STUB_RENAMES = {
   'c3-mcp-apis': '/cloudy-c3/portal/mcp/',
   'c3-observability': '/cloudy-c3/ops/obs/',
   'c3-security-network': '/cloudy-c3/portal/architecture/',
+  'cloud-kg-store': '/cloud-webapps/cloud-kg-store/',   // #2502 retired into Cloud Search: lib/retired.mjs sends it to data/retired-pages.json moved_apps
   'cloud-media': '/cloud-webapps/cloud-media-center/',
   'cloud-superapp': '/cloud-webapps/',
   'cloud-terminal': '/cloud-webapps/cloud-terminal-termux/',
