@@ -10811,18 +10811,20 @@
         "nav_ui"
       ],
       "not_shown": {
-        "verticals": [
-          "house",
-          "jobs",
-          "groceries",
-          "things",
-          "commercial",
-          "business",
-          "suppliers",
-          "services",
-          "electronics",
-          "clothing"
+        "verticals": [],
+        "subpages": [
+          "analysis",
+          "feed",
+          "calculators",
+          "things"
         ]
+      },
+      "me": {
+        "owner": "diegonmarcos",
+        "repo": "Projects-Library-KG",
+        "ref": "main",
+        "entry": "index.html",
+        "entry_fallback": "first *.html at the clone root"
       }
     },
     "cloud-superintel": {

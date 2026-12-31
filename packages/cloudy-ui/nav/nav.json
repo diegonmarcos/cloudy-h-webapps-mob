@@ -21460,6 +21460,180 @@
               "icon": "menu_book"
             }
           ]
+        },
+        {
+          "id": "api",
+          "label": "API",
+          "icon": "public",
+          "background": "theme",
+          "pages": [
+            {
+              "id": "web_news",
+              "label": "News",
+              "icon": "rss_feed"
+            },
+            {
+              "id": "web_media",
+              "label": "Media",
+              "icon": "play_circle"
+            },
+            {
+              "id": "web_shopping",
+              "label": "Shopping",
+              "icon": "payments"
+            },
+            {
+              "id": "web_realestate",
+              "label": "Real Estate",
+              "icon": "home"
+            },
+            {
+              "id": "web_jobs",
+              "label": "Jobs",
+              "icon": "work"
+            },
+            {
+              "id": "web_business",
+              "label": "Business",
+              "icon": "account_balance"
+            }
+          ]
+        },
+        {
+          "id": "me",
+          "label": "Me",
+          "icon": "person",
+          "background": "theme",
+          "pages": [
+            {
+              "id": "me_library",
+              "label": "Library",
+              "icon": "menu_book"
+            }
+          ]
+        },
+        {
+          "id": "cloud",
+          "label": "Cloud",
+          "icon": "cloud",
+          "background": "theme",
+          "nav_mode": "horizontal_two_rows",
+          "groups": [
+            {
+              "id": "application",
+              "label": "Application",
+              "icon": "apps",
+              "pages": [
+                "app_binary",
+                "app_debug",
+                "app_mcp",
+                "app_api_data",
+                "app_api_debug"
+              ]
+            },
+            {
+              "id": "repo",
+              "label": "Repo",
+              "icon": "code",
+              "pages": [
+                "repo_code",
+                "repo_cgc",
+                "repo_mcp",
+                "repo_semantic",
+                "repo_graph"
+              ]
+            },
+            {
+              "id": "assistant",
+              "label": "Assistant",
+              "icon": "assistant",
+              "pages": [
+                "kg_ask",
+                "kg_models",
+                "kg_backend"
+              ]
+            }
+          ],
+          "pages": [
+            {
+              "id": "app_binary",
+              "label": "Binary",
+              "icon": "inventory_2"
+            },
+            {
+              "id": "app_debug",
+              "label": "Web/Debug",
+              "icon": "language"
+            },
+            {
+              "id": "app_mcp",
+              "label": "MCP",
+              "icon": "miscellaneous_services"
+            },
+            {
+              "id": "app_api_data",
+              "label": "API Data",
+              "icon": "api"
+            },
+            {
+              "id": "app_api_debug",
+              "label": "API Debug",
+              "icon": "build"
+            },
+            {
+              "id": "repo_code",
+              "label": "Code",
+              "icon": "code"
+            },
+            {
+              "id": "repo_cgc",
+              "label": "CGC",
+              "icon": "hub"
+            },
+            {
+              "id": "repo_mcp",
+              "label": "MCP",
+              "icon": "miscellaneous_services"
+            },
+            {
+              "id": "repo_semantic",
+              "label": "API Semantic",
+              "icon": "auto_awesome"
+            },
+            {
+              "id": "repo_graph",
+              "label": "API GraphRAG",
+              "icon": "account_tree"
+            },
+            {
+              "id": "kg_ask",
+              "label": "Ask",
+              "icon": "assistant"
+            },
+            {
+              "id": "kg_models",
+              "label": "Models",
+              "icon": "layers"
+            },
+            {
+              "id": "kg_backend",
+              "label": "Backend",
+              "icon": "dns"
+            }
+          ]
+        },
+        {
+          "id": "phone",
+          "label": "Phone",
+          "icon": "smartphone",
+          "background": "theme",
+          "pages": [
+            {
+              "id": "phone_apps",
+              "label": "Apps",
+              "icon": "android"
+            }
+          ]
         }
       ]
     },
