@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-camera.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "265d095c",
-  "date": "2026-12-31T06:14:45Z",
+  "sha": "7add7a9f",
+  "date": "2026-12-31T09:35:36Z",
   "page": "/cloud-web/apps/cloud-camera/"
 }
