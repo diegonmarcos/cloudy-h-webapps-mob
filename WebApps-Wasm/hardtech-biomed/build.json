@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "hardtech-biomed.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "e23b188f",
-  "date": "2026-12-30T20:32:22Z",
+  "sha": "0900daf4",
+  "date": "2026-12-31T01:13:25Z",
   "page": "/cloud-web/apps/hardtech-biomed/"
 }
