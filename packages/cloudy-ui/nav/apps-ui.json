@@ -6331,6 +6331,16 @@
           "services": "projects"
         },
         "pages": {
+          "stores_tickets_open": "stores/stores_tickets_backlog",
+          "stores/stores_tickets_open": "stores/stores_tickets_backlog",
+          "stores_tickets_all": "stores/stores_tickets_history",
+          "stores/stores_tickets_all": "stores/stores_tickets_history",
+          "stores_tickets_owner": "stores/stores_tickets_history",
+          "stores/stores_tickets_owner": "stores/stores_tickets_history",
+          "stores_tickets_phone": "stores/stores_tickets_history",
+          "stores/stores_tickets_phone": "stores/stores_tickets_history",
+          "stores_tickets_done": "stores/stores_tickets_history",
+          "stores/stores_tickets_done": "stores/stores_tickets_history",
           "morpheus": "agi/agi_healing_morpheus",
           "c3-morpheus": "agi/agi_healing_morpheus",
           "watchdog": "agi/agi_healing_watchdog",

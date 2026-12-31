@@ -18775,15 +18775,29 @@
           "nav_mode": "horizontal_two_rows",
           "groups": [
             {
+              "id": "roadmaps",
+              "label": "RoadMaps",
+              "icon": "ic_p_c3_reports",
+              "pages": [
+                "stores_roadmap_items",
+                "stores_roadmap_project",
+                "stores_roadmap_repo",
+                "stores_roadmap_category",
+                "stores_roadmap_family",
+                "stores_roadmap_scope",
+                "stores_roadmap_priority",
+                "stores_roadmap_timeline"
+              ]
+            },
+            {
               "id": "tickets",
               "label": "Tickets",
               "icon": "ic_p_c3_reports",
               "pages": [
-                "stores_tickets_open",
-                "stores_tickets_all",
-                "stores_tickets_owner",
-                "stores_tickets_phone",
-                "stores_tickets_done"
+                "stores_tickets_summary",
+                "stores_tickets_hold",
+                "stores_tickets_backlog",
+                "stores_tickets_history"
               ]
             },
             {
@@ -18833,43 +18847,104 @@
           ],
           "pages": [
             {
-              "id": "stores_tickets_open",
-              "label": "Open",
+              "id": "stores_tickets_summary",
+              "label": "Summary",
               "icon": "ic_p_c3_reports",
               "datasets": [
-                "tickets_open"
+                "tickets_summary"
               ]
             },
             {
-              "id": "stores_tickets_all",
-              "label": "All",
+              "id": "stores_tickets_hold",
+              "label": "On Hold",
               "icon": "ic_p_c3_reports",
+              "separator_before": true,
               "datasets": [
-                "tickets_all"
+                "tickets_hold"
               ]
             },
             {
-              "id": "stores_tickets_owner",
-              "label": "Owner-pending",
+              "id": "stores_tickets_backlog",
+              "label": "Backlog",
               "icon": "ic_p_c3_reports",
+              "separator_before": true,
               "datasets": [
-                "tickets_owner"
+                "tickets_backlog"
               ]
             },
             {
-              "id": "stores_tickets_phone",
-              "label": "Awaiting phone check",
+              "id": "stores_tickets_history",
+              "label": "History",
               "icon": "ic_p_c3_reports",
+              "separator_before": true,
               "datasets": [
-                "tickets_phone"
+                "tickets_history"
               ]
             },
             {
-              "id": "stores_tickets_done",
-              "label": "Completed",
+              "id": "stores_roadmap_items",
+              "label": "Items",
               "icon": "ic_p_c3_reports",
               "datasets": [
-                "tickets_done"
+                "roadmap_items"
+              ]
+            },
+            {
+              "id": "stores_roadmap_project",
+              "label": "By project",
+              "icon": "ic_p_c3_reports",
+              "separator_before": true,
+              "datasets": [
+                "roadmap_project"
+              ]
+            },
+            {
+              "id": "stores_roadmap_repo",
+              "label": "By repo",
+              "icon": "ic_p_c3_reports",
+              "datasets": [
+                "roadmap_repo"
+              ]
+            },
+            {
+              "id": "stores_roadmap_category",
+              "label": "By category",
+              "icon": "ic_p_c3_reports",
+              "datasets": [
+                "roadmap_category"
+              ]
+            },
+            {
+              "id": "stores_roadmap_family",
+              "label": "By family",
+              "icon": "ic_p_c3_reports",
+              "datasets": [
+                "roadmap_family"
+              ]
+            },
+            {
+              "id": "stores_roadmap_scope",
+              "label": "By scope",
+              "icon": "ic_p_c3_reports",
+              "datasets": [
+                "roadmap_scope"
+              ]
+            },
+            {
+              "id": "stores_roadmap_priority",
+              "label": "By priority",
+              "icon": "ic_p_c3_reports",
+              "datasets": [
+                "roadmap_priority"
+              ]
+            },
+            {
+              "id": "stores_roadmap_timeline",
+              "label": "Timeline",
+              "icon": "ic_p_c3_reports",
+              "separator_before": true,
+              "datasets": [
+                "roadmap_timeline"
               ]
             },
             {
@@ -19329,7 +19404,7 @@
                     "role": "Ticket: the Product Backlog is the system of record",
                     "state": "Opened by people and agent sessions; no agent opens one from an alert yet.",
                     "live": "",
-                    "target": "page:stores/stores_tickets_open",
+                    "target": "page:stores/stores_tickets_summary",
                     "target_label": "Stores > Tickets"
                   }
                 ],
