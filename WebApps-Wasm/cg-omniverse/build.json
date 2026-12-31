@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cg-omniverse.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "7a45bdc6",
-  "date": "2026-12-31T01:11:35Z",
+  "sha": "7243ddae",
+  "date": "2026-12-31T05:04:06Z",
   "page": "/cloud-web/apps/cg-omniverse/"
 }
