@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-nav.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "4a37ba56",
-  "date": "2026-12-30T23:35:24Z",
+  "sha": "42acc8d7",
+  "date": "2026-12-31T02:47:18Z",
   "page": "/cloud-web/apps/cloud-nav/"
 }
