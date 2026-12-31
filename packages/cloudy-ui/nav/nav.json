@@ -23742,19 +23742,106 @@
           "icon": "layers",
           "pages": [
             {
-              "id": "mcad",
-              "label": "MCAD",
+              "id": "all",
+              "label": "All",
+              "icon": "table_chart"
+            },
+            {
+              "id": "boats",
+              "label": "Boats",
+              "icon": "layers"
+            },
+            {
+              "id": "civil",
+              "label": "Civil Engineering",
+              "icon": "layers"
+            },
+            {
+              "id": "mechanics",
+              "label": "Mechanics",
               "icon": "build"
             },
             {
-              "id": "bim",
-              "label": "BIM",
-              "icon": "layers"
+              "id": "lib-boats",
+              "label": "Boats",
+              "icon": "inventory_2"
+            },
+            {
+              "id": "lib-architecture",
+              "label": "Architecture",
+              "icon": "inventory_2"
+            },
+            {
+              "id": "freecad",
+              "label": "FreeCAD",
+              "icon": "build"
+            },
+            {
+              "id": "autocad",
+              "label": "AutoCAD",
+              "icon": "build"
             },
             {
               "id": "solidworks",
               "label": "SolidWorks",
               "icon": "inventory_2"
+            },
+            {
+              "id": "rhino",
+              "label": "Rhino",
+              "icon": "layers"
+            },
+            {
+              "id": "sketchup",
+              "label": "SketchUp",
+              "icon": "home"
+            },
+            {
+              "id": "bim",
+              "label": "BIM (IFC, Bonsai)",
+              "icon": "layers"
+            },
+            {
+              "id": "blender-mcp",
+              "label": "Blender MCP",
+              "icon": "layers"
+            }
+          ],
+          "nav_mode": "horizontal_two_rows",
+          "groups": [
+            {
+              "id": "models",
+              "label": "Models",
+              "icon": "layers",
+              "pages": [
+                "all",
+                "boats",
+                "civil",
+                "mechanics"
+              ]
+            },
+            {
+              "id": "libraries",
+              "label": "Libraries",
+              "icon": "inventory_2",
+              "pages": [
+                "lib-boats",
+                "lib-architecture"
+              ]
+            },
+            {
+              "id": "tools",
+              "label": "Tools",
+              "icon": "build",
+              "pages": [
+                "freecad",
+                "autocad",
+                "solidworks",
+                "rhino",
+                "sketchup",
+                "bim",
+                "blender-mcp"
+              ]
             }
           ]
         },
@@ -23770,8 +23857,43 @@
           "icon": "insights",
           "pages": [
             {
+              "id": "sailytics",
+              "label": "Sailytics",
+              "icon": "insights"
+            },
+            {
+              "id": "mujoco",
+              "label": "MuJoCo",
+              "icon": "speed"
+            },
+            {
+              "id": "gazebo",
+              "label": "Gazebo",
+              "icon": "speed"
+            },
+            {
               "id": "sap2000",
               "label": "SAP2000",
+              "icon": "assessment"
+            },
+            {
+              "id": "ansys",
+              "label": "Ansys",
+              "icon": "speed"
+            },
+            {
+              "id": "freecad-fem",
+              "label": "FreeCAD FEM",
+              "icon": "build"
+            },
+            {
+              "id": "openfoam",
+              "label": "OpenFOAM",
+              "icon": "insights"
+            },
+            {
+              "id": "measurements",
+              "label": "Measurements",
               "icon": "assessment"
             },
             {
@@ -23780,9 +23902,64 @@
               "icon": "table_chart"
             },
             {
-              "id": "ansys",
-              "label": "Ansys",
-              "icon": "speed"
+              "id": "sim-vs-real",
+              "label": "Sim vs Real",
+              "icon": "table_chart"
+            },
+            {
+              "id": "calibration",
+              "label": "Calibration",
+              "icon": "build"
+            }
+          ],
+          "nav_mode": "horizontal_two_rows",
+          "groups": [
+            {
+              "id": "marine",
+              "label": "Marine",
+              "icon": "insights",
+              "pages": [
+                "sailytics"
+              ]
+            },
+            {
+              "id": "robotics",
+              "label": "Robotics",
+              "icon": "speed",
+              "pages": [
+                "mujoco",
+                "gazebo"
+              ]
+            },
+            {
+              "id": "structures",
+              "label": "Structures",
+              "icon": "build",
+              "pages": [
+                "sap2000",
+                "ansys",
+                "freecad-fem"
+              ]
+            },
+            {
+              "id": "fluids",
+              "label": "Fluids",
+              "icon": "insights",
+              "pages": [
+                "openfoam",
+                "ansys"
+              ]
+            },
+            {
+              "id": "reality",
+              "label": "Reality",
+              "icon": "assessment",
+              "pages": [
+                "measurements",
+                "matlab",
+                "sim-vs-real",
+                "calibration"
+              ]
             }
           ]
         },
