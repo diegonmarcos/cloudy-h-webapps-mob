@@ -23034,10 +23034,7 @@
               "label": "Galaxies",
               "icon": "public",
               "pages": [
-                "galaxy",
-                "galaxy-earth",
-                "galaxy-gaia",
-                "galaxy-x1"
+                "galaxy"
               ]
             },
             {
@@ -23045,8 +23042,6 @@
               "label": "Favs",
               "icon": "star",
               "pages": [
-                "cyber-city-orion",
-                "floor796",
                 "messenger"
               ]
             }
@@ -23056,31 +23051,6 @@
               "id": "galaxy",
               "label": "Galaxy",
               "icon": "public"
-            },
-            {
-              "id": "galaxy-earth",
-              "label": "Galaxy Earth",
-              "icon": "public"
-            },
-            {
-              "id": "galaxy-gaia",
-              "label": "Galaxy Gaia",
-              "icon": "public"
-            },
-            {
-              "id": "galaxy-x1",
-              "label": "Galaxy X1",
-              "icon": "public"
-            },
-            {
-              "id": "cyber-city-orion",
-              "label": "Cyber City Orion",
-              "icon": "star"
-            },
-            {
-              "id": "floor796",
-              "label": "floor796",
-              "icon": "star"
             },
             {
               "id": "messenger",
@@ -23892,6 +23862,11 @@
               "icon": "insights"
             },
             {
+              "id": "ansys-fluids",
+              "label": "Ansys",
+              "icon": "speed"
+            },
+            {
               "id": "measurements",
               "label": "Measurements",
               "icon": "assessment"
@@ -23947,7 +23922,7 @@
               "icon": "insights",
               "pages": [
                 "openfoam",
-                "ansys"
+                "ansys-fluids"
               ]
             },
             {
