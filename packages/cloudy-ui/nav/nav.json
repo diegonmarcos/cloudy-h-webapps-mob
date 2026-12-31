@@ -11749,13 +11749,38 @@
             },
             {
               "id": "companies",
-              "label": "LLCs",
+              "label": "Designers",
               "icon": "ic_world",
               "pages": [
                 "leafy",
                 "nexus",
-                "stark",
-                "terrariumsai"
+                "stark"
+              ]
+            },
+            {
+              "id": "products",
+              "label": "Products",
+              "icon": "inventory_2",
+              "pages": [
+                "terrariumsai",
+                "kombuchaspirits"
+              ]
+            },
+            {
+              "id": "experiences",
+              "label": "Experiences",
+              "icon": "place",
+              "pages": [
+                "wellness-retreats",
+                "creativelab-sauna"
+              ]
+            },
+            {
+              "id": "ngo",
+              "label": "NGO",
+              "icon": "public",
+              "pages": [
+                "education-sustainability"
               ]
             },
             {
@@ -11812,6 +11837,26 @@
             {
               "id": "terrariumsai",
               "label": "TerrariumSai",
+              "icon": "ic_world"
+            },
+            {
+              "id": "kombuchaspirits",
+              "label": "KOMbucha&Spirits",
+              "icon": "ic_world"
+            },
+            {
+              "id": "wellness-retreats",
+              "label": "Wellness&Retreats",
+              "icon": "ic_world"
+            },
+            {
+              "id": "creativelab-sauna",
+              "label": "CreativeLab&Sauna",
+              "icon": "ic_world"
+            },
+            {
+              "id": "education-sustainability",
+              "label": "Education & Sustainability",
               "icon": "ic_world"
             },
             {
