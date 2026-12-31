@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-contacts.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "f18e79a2",
-  "date": "2026-12-31T09:36:19Z",
+  "sha": "0255bbd5",
+  "date": "2026-12-31T16:44:34Z",
   "page": "/cloud-web/apps/cloud-contacts/"
 }
