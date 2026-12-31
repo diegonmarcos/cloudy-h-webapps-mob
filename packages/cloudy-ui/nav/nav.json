@@ -5608,7 +5608,7 @@
           {
             "id": "dns",
             "parent": "Device",
-            "label": "DNS",
+            "label": "DNS Local Router",
             "icon": "ic_world",
             "group": "Network",
             "subgroup": ""
