@@ -11172,10 +11172,7 @@
               "label": "Connect",
               "icon": "ic_p_identities",
               "pages": [
-                "pers-vcard-personal",
-                "dms-top",
-                "pers-websites",
-                "pers-qrcode"
+                "pers-vcard-personal"
               ]
             }
           ],
@@ -11307,11 +11304,6 @@
             {
               "id": "personal-hub",
               "label": "Personal",
-              "icon": "ic_p_identities"
-            },
-            {
-              "id": "dms-top",
-              "label": "DMs",
               "icon": "ic_p_identities"
             },
             {
@@ -11522,16 +11514,6 @@
               "id": "pers-vcard-personal",
               "label": "VCard Personal",
               "icon": "ic_p_identities"
-            },
-            {
-              "id": "pers-websites",
-              "label": "Websites",
-              "icon": "ic_link_tile"
-            },
-            {
-              "id": "pers-qrcode",
-              "label": "QR Codes",
-              "icon": "ic_link_tile"
             }
           ],
           "details": [
@@ -11788,8 +11770,7 @@
               "label": "Contact",
               "icon": "ic_p_identities",
               "pages": [
-                "contact-vcard-professional",
-                "contact-websites"
+                "contact-vcard-professional"
               ]
             }
           ],
@@ -11863,11 +11844,6 @@
               "id": "contact-vcard-professional",
               "label": "VCard Professional",
               "icon": "ic_nav_me"
-            },
-            {
-              "id": "contact-websites",
-              "label": "Websites",
-              "icon": "ic_world"
             }
           ]
         },
