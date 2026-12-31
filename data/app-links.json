@@ -200,11 +200,6 @@
       "reason": "Code: VS Code in the browser (code-server)"
     },
     {
-      "id": "cloud-kg-store",
-      "kind": "phone-only",
-      "reason": "KG Store: a browser for fleet APIs on the phone; the KG store is a database with no web UI"
-    },
-    {
       "id": "cloud-tools-small-llms",
       "kind": "phone-only",
       "reason": "Tools: small-LLM text jobs on the phone"

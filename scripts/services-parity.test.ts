@@ -31,7 +31,9 @@ describe('Services parity with the launcher', () => {
   });
   it('every previous Services tile is still present (rule 16)', () => {
     const ids = allTiles.map((t) => t.id);
-    for (const id of snap.previous.tile_ids) expect(ids, id).toContain(id);
+    // #2502 the one way a previous tile may be gone: a tile drop declared with its reason (the retired app's tile), never a silent one
+    const dropped = new Set(read('data/parity-declared-drops.json').tiles.filter((d: { reason?: string }) => d.reason).map((d: { id: string }) => d.id));
+    for (const id of snap.previous.tile_ids.filter((i: string) => !dropped.has(i))) expect(ids, id).toContain(id);
   });
   it('every previous Phone > Services folder is still present, by label or as its launcher rename', () => {
     const labels = phoneAll.folders.map((x: { label: string }) => x.label);

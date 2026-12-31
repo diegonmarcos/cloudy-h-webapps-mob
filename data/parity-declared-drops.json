@@ -2,6 +2,10 @@
  "_doc": "#1958 what the regenerated site no longer carries compared with data/parity-baseline-1958.json, each with the reason. The site mirrors the SuperApp declaration (aa_cloud-superapp/build.json and the ac_* build.json files of cloudy-u-android); an entry here is something that declaration dropped or moved, never something the web side removed by itself. scripts/webapps-parity.test.ts fails on any loss not listed here AND on any entry listed here that is still present (a stale declaration).",
  "tiles": [
   {
+   "id": "kg-store",
+   "reason": "#2502 Cloud KG Store is retired: its pages are Cloud Search's (the AGI Search tile) and its web URLs redirect there"
+  },
+  {
    "id": "circusverse",
    "reason": "#2500 the Circusverse placeholder is the Zirkusverse app tile now (id zirkusverse, same row and icon, extapp:cg-zirkusverse); nothing else changed"
   },
@@ -95,6 +99,10 @@
   }
  ],
  "nav_slugs": [
+  {
+   "slug": "cloud-kg-store",
+   "reason": "#2502 Cloud KG Store is retired: its pages are Cloud Search's (the AGI Search tile) and its web URLs redirect there"
+  },
   {
    "slug": "cloud-writer",
    "reason": "no Cloud > App tile targets extapp:cloud-writer any more (Writer lives in Keyboard); the old stub URL redirects to cloud-keyboard/writer/ (STUB_RENAMES)"
