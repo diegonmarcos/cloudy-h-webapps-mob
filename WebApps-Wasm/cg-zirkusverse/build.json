@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cg-zirkusverse.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "303900c5",
-  "date": "2026-12-30T21:49:09Z",
+  "sha": "f544f7c9",
+  "date": "2026-12-31T03:00:46Z",
   "page": "/cloud-web/apps/cg-zirkusverse/"
 }
