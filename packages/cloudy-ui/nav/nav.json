@@ -22114,6 +22114,137 @@
           ]
         },
         {
+          "id": "cloudtools",
+          "label": "Tools",
+          "icon": "build",
+          "link_app": "com.diegonmarcos.cloudtoolssmallllms",
+          "ml_pages": {
+            "ml_lite": "libs-l-ml",
+            "ml_tiny": "libs-t-ml"
+          },
+          "pages": [
+            {
+              "id": "tool_models",
+              "label": "Models",
+              "icon": "memory",
+              "link": "cloudtools://page/models",
+              "kind": "models",
+              "pages": [
+                {
+                  "id": "small",
+                  "label": "Small",
+                  "icon": "bolt",
+                  "pages": []
+                },
+                {
+                  "id": "medium",
+                  "label": "Medium",
+                  "icon": "layers",
+                  "pages": []
+                },
+                {
+                  "id": "retrieval",
+                  "label": "Retrieval",
+                  "icon": "search",
+                  "pages": []
+                }
+              ]
+            },
+            {
+              "id": "tool_mls",
+              "label": "MLs",
+              "icon": "hub",
+              "link": "cloudtools://page/mls",
+              "kind": "mls",
+              "pages": [
+                {
+                  "id": "ml_lite",
+                  "label": "Lite MLs",
+                  "icon": "speed",
+                  "pages": []
+                },
+                {
+                  "id": "ml_tiny",
+                  "label": "Tiny MLs",
+                  "icon": "bolt",
+                  "pages": []
+                }
+              ]
+            },
+            {
+              "id": "tool_apps",
+              "label": "Apps",
+              "icon": "apps",
+              "link": "cloudtools://page/apps",
+              "kind": "apps",
+              "pages": [
+                {
+                  "id": "apps_grid",
+                  "label": "Grid",
+                  "icon": "apps",
+                  "pages": []
+                },
+                {
+                  "id": "apps_list",
+                  "label": "List",
+                  "icon": "checklist",
+                  "pages": []
+                }
+              ]
+            },
+            {
+              "id": "tool_store",
+              "label": "Store",
+              "icon": "inventory_2",
+              "link": "cloudtools://page/store",
+              "kind": "link",
+              "pages": [],
+              "links": [
+                {
+                  "id": "tool_store_installed",
+                  "label": "Installed",
+                  "icon": "download_done",
+                  "link": "cloudtools://page/installed"
+                },
+                {
+                  "id": "tool_store_loaded",
+                  "label": "Loaded",
+                  "icon": "bolt",
+                  "link": "cloudtools://page/loaded"
+                },
+                {
+                  "id": "tool_store_all",
+                  "label": "All",
+                  "icon": "apps",
+                  "link": "cloudtools://page/all"
+                }
+              ]
+            },
+            {
+              "id": "tool_sensors",
+              "label": "Sensors",
+              "icon": "sensors",
+              "link": "cloudtools://page/sensors",
+              "kind": "link",
+              "pages": [],
+              "links": [
+                {
+                  "id": "tool_sensors_sensors_inbuilt",
+                  "label": "Inbuilt",
+                  "icon": "smartphone",
+                  "link": "cloudtools://page/sensors_inbuilt"
+                },
+                {
+                  "id": "tool_sensors_sensors_connected",
+                  "label": "Connected",
+                  "icon": "bluetooth",
+                  "link": "cloudtools://page/sensors_connected"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "configs",
           "label": "Settings",
           "icon": "settings",

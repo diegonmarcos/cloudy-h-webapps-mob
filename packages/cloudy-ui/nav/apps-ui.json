@@ -10853,6 +10853,7 @@
       ]
     },
     "cloud-tools-small-llms": {
+      "link_base": "cloudtools://page/",
       "configs_ui": [
         "nav_ui"
       ],
