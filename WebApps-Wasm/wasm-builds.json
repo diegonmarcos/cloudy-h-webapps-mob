@@ -18,8 +18,8 @@
       "date": "2026-12-31T00:55:19Z"
     },
     "cloud-c3": {
-      "sha": "7ca6a7de",
-      "date": "2026-12-31T01:03:05Z"
+      "sha": "cb66ba46",
+      "date": "2026-12-31T01:30:28Z"
     },
     "cloud-c3-webserver": {
       "sha": "a8b7066a",
@@ -58,8 +58,8 @@
       "date": "2026-12-31T00:09:22Z"
     },
     "cloud-me": {
-      "sha": "6b057849",
-      "date": "2026-12-31T01:19:34Z"
+      "sha": "8eed80e6",
+      "date": "2026-12-31T01:24:56Z"
     },
     "cloud-media-center": {
       "sha": "3fea9c0f",
@@ -90,8 +90,8 @@
       "date": "2026-12-31T00:48:34Z"
     },
     "cloud-terminal-nix": {
-      "sha": "3c2f1ff2",
-      "date": "2026-12-30T20:01:10Z"
+      "sha": "94504ff1",
+      "date": "2026-12-31T01:37:10Z"
     },
     "cloud-terminal-termux": {
       "sha": "2fb7b857",
