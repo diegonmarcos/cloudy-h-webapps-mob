@@ -378,12 +378,6 @@
           "icon": "ic_cloud_search",
           "tint": false,
           "target": "extapp:cloud-search"
-        },
-        {
-          "id": "kg-store",
-          "label": "KG Store",
-          "icon": "ic_kgs",
-          "target": "extapp:cloud-kg-store"
         }
       ]
     },

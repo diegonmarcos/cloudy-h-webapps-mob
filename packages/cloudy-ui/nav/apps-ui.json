@@ -10832,26 +10832,6 @@
         "nav_ui"
       ]
     },
-    "cloud-kg-store": {
-      "scrapped": {
-        "source": "../ac_cloud-browser/build.json",
-        "path": [
-          "ui",
-          "domains",
-          "headless"
-        ]
-      },
-      "me": {
-        "owner": "diegonmarcos",
-        "repo": "Projects-Library-KG",
-        "ref": "main",
-        "entry": "index.html",
-        "entry_fallback": "first *.html at the clone root"
-      },
-      "configs_ui": [
-        "nav_ui"
-      ]
-    },
     "cloud-tools-small-llms": {
       "link_base": "cloudtools://page/",
       "configs_ui": [
