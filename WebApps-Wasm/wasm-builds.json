@@ -54,8 +54,8 @@
       "date": "2026-12-31T03:34:16Z"
     },
     "cloud-me": {
-      "sha": "e058d898",
-      "date": "2026-12-31T04:19:56Z"
+      "sha": "f0a70435",
+      "date": "2026-12-31T04:50:00Z"
     },
     "cloud-media-center": {
       "sha": "333f8fbd",
@@ -86,8 +86,8 @@
       "date": "2026-12-31T04:42:22Z"
     },
     "cloud-terminal-nix": {
-      "sha": "94504ff1",
-      "date": "2026-12-31T01:37:10Z"
+      "sha": "00622f36",
+      "date": "2026-12-31T05:02:02Z"
     },
     "cloud-terminal-termux": {
       "sha": "0d88f61f",
