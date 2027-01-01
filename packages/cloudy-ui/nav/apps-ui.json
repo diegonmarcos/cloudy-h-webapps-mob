@@ -3196,7 +3196,7 @@
             "sections": [
               {
                 "section": "id",
-                "folder": "Identity"
+                "folder": "ID"
               },
               {
                 "section": "secrets",
@@ -3204,7 +3204,7 @@
               },
               {
                 "section": "money",
-                "folder": "Identity"
+                "folder": "Money"
               }
             ]
           },
