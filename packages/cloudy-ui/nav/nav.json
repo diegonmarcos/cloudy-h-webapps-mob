@@ -11172,7 +11172,9 @@
               "label": "Connect",
               "icon": "ic_p_identities",
               "pages": [
-                "pers-vcard-personal"
+                "pers-vcard-personal",
+                "pers-id-es",
+                "pers-id-br"
               ]
             }
           ],
@@ -11513,6 +11515,16 @@
             {
               "id": "pers-vcard-personal",
               "label": "VCard Personal",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "pers-id-es",
+              "label": "EU Spain ID",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "pers-id-br",
+              "label": "Brasil ID",
               "icon": "ic_p_identities"
             }
           ],
@@ -21763,17 +21775,79 @@
           "id": "models",
           "label": "Models",
           "icon": "memory",
+          "nav_mode": "horizontal_two_rows",
+          "page_views": {
+            "tools_pickers": "agents"
+          },
+          "page_aliases": {
+            "tools_pickers": "router",
+            "tools_models": "llm_frontier"
+          },
           "pages": [
             {
-              "id": "tools_pickers",
-              "label": "Agents",
-              "icon": "smart_toy",
+              "id": "router",
+              "label": "Cloudy AI Router",
+              "icon": "route",
               "pages": []
             },
             {
-              "id": "tools_models",
-              "label": "Models",
-              "icon": "psychology",
+              "id": "apis",
+              "label": "OpenRouter API",
+              "icon": "api",
+              "pages": []
+            },
+            {
+              "id": "llm_frontier",
+              "label": "Frontier",
+              "icon": "star",
+              "pages": []
+            },
+            {
+              "id": "llm_text",
+              "label": "Text",
+              "icon": "edit_note",
+              "pages": []
+            },
+            {
+              "id": "llm_search",
+              "label": "Search",
+              "icon": "search",
+              "pages": []
+            },
+            {
+              "id": "llm_audio",
+              "label": "Audio & Speech",
+              "icon": "mic",
+              "pages": []
+            },
+            {
+              "id": "llm_image",
+              "label": "Image",
+              "icon": "palette",
+              "pages": []
+            },
+            {
+              "id": "llm_video",
+              "label": "Video",
+              "icon": "video",
+              "pages": []
+            },
+            {
+              "id": "llm_small",
+              "label": "Small",
+              "icon": "bolt",
+              "pages": []
+            },
+            {
+              "id": "specialists_lite",
+              "label": "Lite",
+              "icon": "memory",
+              "pages": []
+            },
+            {
+              "id": "specialists_tiny",
+              "label": "Tiny",
+              "icon": "memory",
               "pages": []
             },
             {
@@ -21781,52 +21855,40 @@
               "label": "Tasks",
               "icon": "edit_note",
               "pages": []
-            },
-            {
-              "id": "specialists_lite",
-              "label": "Specialists Lite",
-              "icon": "memory",
-              "pages": []
-            },
-            {
-              "id": "specialists_tiny",
-              "label": "Specialists Tiny",
-              "icon": "memory",
-              "pages": []
-            },
-            {
-              "id": "apis",
-              "label": "API",
-              "icon": "api",
-              "pages": []
-            },
-            {
-              "id": "router",
-              "label": "Router",
-              "icon": "route",
-              "pages": []
             }
           ],
           "groups": [
             {
-              "id": "agents_models_tasks",
-              "label": "Agents, Models, Tasks, Specialists",
-              "icon": "memory",
+              "id": "routers",
+              "label": "ROUTERS",
+              "icon": "route",
               "pages": [
-                "tools_pickers",
-                "tools_models",
-                "tools_tasks",
-                "specialists_lite",
-                "specialists_tiny"
+                "router",
+                "apis"
               ]
             },
             {
-              "id": "api",
-              "label": "API",
-              "icon": "api",
+              "id": "llm",
+              "label": "LLM",
+              "icon": "psychology",
               "pages": [
-                "apis",
-                "router"
+                "llm_frontier",
+                "llm_text",
+                "llm_search",
+                "llm_audio",
+                "llm_image",
+                "llm_video"
+              ]
+            },
+            {
+              "id": "not_llm",
+              "label": "NOT LLM",
+              "icon": "memory",
+              "pages": [
+                "llm_small",
+                "specialists_lite",
+                "specialists_tiny",
+                "tools_tasks"
               ]
             }
           ]
