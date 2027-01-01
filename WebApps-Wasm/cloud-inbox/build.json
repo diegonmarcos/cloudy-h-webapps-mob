@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-inbox.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "5e28fa1e",
-  "date": "2026-12-31T17:18:41Z",
+  "sha": "adcdd63c",
+  "date": "2027-01-01T12:52:08Z",
   "page": "/cloud-web/apps/cloud-inbox/"
 }
