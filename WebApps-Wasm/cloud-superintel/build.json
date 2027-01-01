@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-superintel.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "39633a13",
-  "date": "2027-01-01T13:51:59Z",
+  "sha": "de022a2d",
+  "date": "2027-01-01T14:13:42Z",
   "page": "/cloud-web/apps/cloud-superintel/"
 }
