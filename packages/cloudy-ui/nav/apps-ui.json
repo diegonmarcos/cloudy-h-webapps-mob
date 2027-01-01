@@ -10751,6 +10751,20 @@
           }
         },
         {
+          "id": "sensors_inbuilt",
+          "label": "Inbuilt",
+          "icon": "smartphone",
+          "tab": "sensors_inbuilt",
+          "kind": "tools_sensors"
+        },
+        {
+          "id": "sensors_connected",
+          "label": "Connected",
+          "icon": "bluetooth",
+          "tab": "sensors_connected",
+          "kind": "tools_sensors"
+        },
+        {
           "id": "sx_all",
           "label": "All sensors",
           "short": "All",

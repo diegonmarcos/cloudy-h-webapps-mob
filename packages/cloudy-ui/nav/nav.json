@@ -21134,7 +21134,9 @@
                         "label": "Sensors",
                         "icon": "sensors",
                         "pages": [
-                          "phone"
+                          "phone",
+                          "sensors_inbuilt",
+                          "sensors_connected"
                         ]
                       }
                     ]
@@ -21189,6 +21191,15 @@
                 "nfc",
                 "lfrfid"
               ]
+            },
+            {
+              "id": "sensors",
+              "label": "Sensors",
+              "icon": "sensors",
+              "pages": [
+                "sensors_inbuilt",
+                "sensors_connected"
+              ]
             }
           ],
           "pages": [
@@ -21226,6 +21237,16 @@
               "id": "lfrfid",
               "label": "LF-RFID-Tags",
               "icon": "nfc"
+            },
+            {
+              "id": "sensors_inbuilt",
+              "label": "Inbuilt",
+              "icon": "smartphone"
+            },
+            {
+              "id": "sensors_connected",
+              "label": "Connected",
+              "icon": "bluetooth"
             }
           ]
         },
