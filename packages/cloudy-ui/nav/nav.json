@@ -22958,7 +22958,7 @@
       "icon": "ic_p_sol_cloud",
       "group": "Projects",
       "category": "android",
-      "description": "The Zirkusverse (registry 2.2 Zirkus) as an APK, in Rust and static web only: a Tauri 2 app whose webview shows the fleet first row and bottom bar over five mobile pages (Music Prod, Video Prod, Home, Game Prod, Web Games), built from the registry and the CG-circus repo pinned at one commit. The same pages are the web build.",
+      "description": "The Zirkusverse (registry 2.2 Zirkus) as an APK, in Rust and static web only: a Tauri 2 app whose webview shows the fleet first row and bottom bar whose bottom bar is Scripts, Music Prod, Video Prod, Music, Videos, Games. Scripts, Music, Videos and Games are the public CG-circus websites shown embedded; the production pages and Home are built from the registry and the CG-circus repo pinned at one commit. The same pages are the web build.",
       "kind": "card",
       "wasm": "cg-zirkusverse",
       "default_section": null,
