@@ -3163,7 +3163,7 @@
           {
             "role": "buro",
             "label": "Buro",
-            "repo": "cloud-me-pvt-buro",
+            "repo": "cloud-me_buro",
             "target": "cloud-me_buro",
             "visibility": "private",
             "online": false,
@@ -3189,6 +3189,10 @@
             "target": "cloud-me_vault",
             "visibility": "private",
             "online": false,
+            "packs": {
+              "role": "buro",
+              "file": "Buro/Packs/packs.json"
+            },
             "sections": [
               {
                 "section": "id",
