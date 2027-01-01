@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-terminal-termux.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "cd18e909",
-  "date": "2026-12-31T21:49:07Z",
+  "sha": "f7d7cfcb",
+  "date": "2027-01-01T17:25:26Z",
   "page": "/cloud-web/apps/cloud-terminal-termux/"
 }

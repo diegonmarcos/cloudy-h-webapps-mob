@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-tasks.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "eb9d51d1",
-  "date": "2026-12-31T20:41:05Z",
+  "sha": "70e0ef3a",
+  "date": "2027-01-01T17:26:13Z",
   "page": "/cloud-web/apps/cloud-tasks/"
 }

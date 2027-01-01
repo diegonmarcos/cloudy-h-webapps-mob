@@ -90,16 +90,16 @@
       "date": "2027-01-01T16:09:23Z"
     },
     "cloud-tasks": {
-      "sha": "eb9d51d1",
-      "date": "2026-12-31T20:41:05Z"
+      "sha": "70e0ef3a",
+      "date": "2027-01-01T17:26:13Z"
     },
     "cloud-terminal-nix": {
-      "sha": "290f959e",
-      "date": "2026-12-31T18:40:02Z"
+      "sha": "f00f5988",
+      "date": "2027-01-01T17:25:12Z"
     },
     "cloud-terminal-termux": {
-      "sha": "cd18e909",
-      "date": "2026-12-31T21:49:07Z"
+      "sha": "f7d7cfcb",
+      "date": "2027-01-01T17:25:26Z"
     },
     "cloud-tools-small-llms": {
       "sha": "8155a990",
