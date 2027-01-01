@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-me.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "d2fbb44a",
-  "date": "2027-01-01T17:56:58Z",
+  "sha": "3b08ac6d",
+  "date": "2027-01-01T18:19:43Z",
   "page": "/cloud-web/apps/cloud-me/"
 }
