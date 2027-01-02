@@ -2798,8 +2798,13 @@
           "buro/dd-shareholder": "id/dd-shareholder",
           "buro/personal-dd": "id/personal-dd",
           "buro/autocomplete": "id/autocomplete",
-          "buro/wallet": "id/wallet",
-          "buro/account": "id/account",
+          "buro/wallet": "id/id-scroll",
+          "buro/account": "id/ids",
+          "id/wallet": "id/id-scroll",
+          "id/id-events": "id/id-tickets",
+          "id/acct-ids": "id/ids",
+          "id/account": "id/ids",
+          "id/vault-repo": "cfg-infra/vault-repo",
           "buro/paycards": "pay/paycards",
           "money/paycards": "pay/paycards",
           "id/acct-cards": "pay/paycards",
@@ -2848,8 +2853,8 @@
       },
       "account_parity": {
         "vault/ids": {
-          "me": "id/acct-ids",
-          "mode": "native",
+          "me": "id/ids",
+          "mode": "native_merged",
           "ui_section": "personal",
           "ui_page": "ids"
         },
