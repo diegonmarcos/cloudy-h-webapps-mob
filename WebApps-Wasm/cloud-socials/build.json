@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-socials.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "d10c90f0",
-  "date": "2027-01-02T00:06:59Z",
+  "sha": "1ee9a801",
+  "date": "2027-01-02T05:27:55Z",
   "page": "/cloud-web/apps/cloud-socials/"
 }
