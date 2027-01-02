@@ -1794,9 +1794,6 @@
           {
             "title": "Communication",
             "glyph": "○",
-            "store_apps": [
-              "socials"
-            ],
             "tiles": [
               {
                 "id": "mail",
@@ -2054,7 +2051,7 @@
               {
                 "id": "social",
                 "label": "Social",
-                "icon": "ic_sparkles",
+                "icon": "ic_socials",
                 "target": "extapp:cloud-socials"
               },
               {
@@ -3863,7 +3860,7 @@
               {
                 "label": "Social",
                 "icon_obj": "ic_qm_obj_megaphone",
-                "icon_res": "ic_sparkles",
+                "icon_res": "ic_socials",
                 "opens_folder": "media_social",
                 "packages": []
               },
@@ -10042,7 +10039,7 @@
       "package": "com.diegonmarcos.cloudsocials",
       "name": "Cloud Socials",
       "label": "Social",
-      "icon": "ic_sparkles",
+      "icon": "ic_socials",
       "group": "Services · Leisure",
       "category": "android",
       "description": "Cloud Socials (#2527): every social account in one app, grouped by tab (Media, Music, Books, Feed, Pro, Food, Others), a row of apps and a row of accounts under each, and each account's page embedded with its own sign-in store. Feed, Search, Player (Web, Self-hosted, Custom), Compose and Insights pages. The accounts are declared once in app/src/main/assets/socials/socials.json.",

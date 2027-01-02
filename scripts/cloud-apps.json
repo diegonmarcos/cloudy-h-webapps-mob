@@ -46,9 +46,6 @@
     {
       "title": "Communication",
       "glyph": "○",
-      "store_apps": [
-        "socials"
-      ],
       "tiles": [
         {
           "id": "mail",
@@ -306,7 +303,7 @@
         {
           "id": "social",
           "label": "Social",
-          "icon": "ic_sparkles",
+          "icon": "ic_socials",
           "target": "extapp:cloud-socials"
         },
         {
