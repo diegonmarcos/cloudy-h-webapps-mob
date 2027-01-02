@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-drive.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "11244893",
-  "date": "2027-01-01T23:29:55Z",
+  "sha": "688aa39d",
+  "date": "2027-01-02T11:09:08Z",
   "page": "/cloud-web/apps/cloud-drive/"
 }

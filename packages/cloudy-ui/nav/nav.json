@@ -10595,11 +10595,13 @@
       "wasm": "cloud-news",
       "default_section": "feed",
       "bottom_nav": [
-        "media",
-        "events",
         "feed",
-        "saved",
-        "configs"
+        "media",
+        "topics",
+        "events",
+        "research",
+        "digest",
+        "saved"
       ],
       "top_bar": null,
       "nav_ui": null,
@@ -10607,6 +10609,28 @@
         "nav_ui"
       ],
       "sections": [
+        {
+          "id": "feed",
+          "label": "News",
+          "icon": "rss_feed",
+          "pages": [
+            {
+              "id": "papers",
+              "label": "Papers",
+              "icon": "feed"
+            },
+            {
+              "id": "gdelt",
+              "label": "GDELT",
+              "icon": "public"
+            },
+            {
+              "id": "sentiment",
+              "label": "Sentiment",
+              "icon": "insights"
+            }
+          ]
+        },
         {
           "id": "media",
           "label": "Media",
@@ -10616,6 +10640,18 @@
               "id": "media",
               "label": "Media",
               "icon": "play_circle"
+            }
+          ]
+        },
+        {
+          "id": "topics",
+          "label": "Topics",
+          "icon": "label",
+          "pages": [
+            {
+              "id": "topics",
+              "label": "Topics",
+              "icon": "label"
             }
           ]
         },
@@ -10632,14 +10668,26 @@
           ]
         },
         {
-          "id": "feed",
-          "label": "News",
-          "icon": "rss_feed",
+          "id": "research",
+          "label": "Research",
+          "icon": "trending_up",
           "pages": [
             {
-              "id": "feed",
-              "label": "News",
-              "icon": "rss_feed"
+              "id": "research",
+              "label": "Research",
+              "icon": "trending_up"
+            }
+          ]
+        },
+        {
+          "id": "digest",
+          "label": "Digest",
+          "icon": "mail",
+          "pages": [
+            {
+              "id": "digest",
+              "label": "Digest",
+              "icon": "mail"
             }
           ]
         },

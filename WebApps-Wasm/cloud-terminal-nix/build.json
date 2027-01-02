@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-terminal-nix.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "1743ecc9",
-  "date": "2027-01-01T22:51:27Z",
+  "sha": "fdd74e99",
+  "date": "2027-01-02T12:17:31Z",
   "page": "/cloud-web/apps/cloud-terminal-nix/"
 }
