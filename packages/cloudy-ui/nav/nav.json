@@ -11255,10 +11255,38 @@
               "icon": "ic_p_identities",
               "pages": [
                 "personal-hub",
-                "pers-profiles",
-                "social",
-                "astro",
+                "pers-cards"
+              ]
+            },
+            {
+              "id": "socials",
+              "label": "Socials",
+              "icon": "ic_p_identities",
+              "pages": [
+                "personal",
+                "story",
+                "ig0",
+                "ig1",
+                "ig2",
+                "face0",
+                "pinterest",
+                "youtube",
+                "tidal",
+                "linkedin",
+                "orkut",
+                "icq",
+                "dms",
+                "social"
+              ]
+            },
+            {
+              "id": "scanners",
+              "label": "Scanners",
+              "icon": "ic_world",
+              "pages": [
+                "biomed",
                 "prakriti",
+                "astro",
                 "heritage"
               ]
             },
@@ -11442,76 +11470,74 @@
               "icon": "ic_p_identities"
             },
             {
-              "id": "pers-profiles",
-              "label": "Media",
-              "icon": "ic_p_identities",
-              "pages": [
-                {
-                  "id": "personal",
-                  "label": "Personal",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "story",
-                  "label": "Story",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "ig0",
-                  "label": "ig0",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "ig1",
-                  "label": "ig1",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "ig2",
-                  "label": "ig2",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "face0",
-                  "label": "face0",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "pinterest",
-                  "label": "Pinterest",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "youtube",
-                  "label": "YouTube",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "tidal",
-                  "label": "Tidal",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "linkedin",
-                  "label": "LinkedIn",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "orkut",
-                  "label": "Orkut",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "icq",
-                  "label": "ICQ",
-                  "icon": "ic_p_identities"
-                },
-                {
-                  "id": "dms",
-                  "label": "DMs",
-                  "icon": "ic_p_identities"
-                }
-              ]
+              "id": "pers-cards",
+              "label": "Personal Cards",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "personal",
+              "label": "MySocials",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "story",
+              "label": "Story",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "ig0",
+              "label": "ig0",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "ig1",
+              "label": "ig1",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "ig2",
+              "label": "ig2",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "face0",
+              "label": "face0",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "pinterest",
+              "label": "Pinterest",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "youtube",
+              "label": "YouTube",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "tidal",
+              "label": "Tidal",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "linkedin",
+              "label": "LinkedIn",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "orkut",
+              "label": "Orkut",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "icq",
+              "label": "ICQ",
+              "icon": "ic_p_identities"
+            },
+            {
+              "id": "dms",
+              "label": "DMs",
+              "icon": "ic_p_identities"
             },
             {
               "id": "social",
@@ -11519,13 +11545,18 @@
               "icon": "ic_p_identities"
             },
             {
-              "id": "astro",
-              "label": "Astro",
-              "icon": "ic_world"
+              "id": "biomed",
+              "label": "BioMed",
+              "icon": "ic_p_health_vitals"
             },
             {
               "id": "prakriti",
               "label": "Prakriti",
+              "icon": "ic_world"
+            },
+            {
+              "id": "astro",
+              "label": "Astro",
               "icon": "ic_world"
             },
             {
