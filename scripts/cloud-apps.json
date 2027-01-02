@@ -46,6 +46,9 @@
     {
       "title": "Communication",
       "glyph": "○",
+      "store_apps": [
+        "socials"
+      ],
       "tiles": [
         {
           "id": "mail",
@@ -304,7 +307,7 @@
           "id": "social",
           "label": "Social",
           "icon": "ic_sparkles",
-          "target": "https://diegonmarcos.github.io/mySocials/"
+          "target": "extapp:cloud-socials"
         },
         {
           "id": "games",

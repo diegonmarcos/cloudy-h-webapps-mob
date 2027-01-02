@@ -2311,6 +2311,11 @@
         "nav_ui"
       ]
     },
+    "cloud-socials": {
+      "configs_ui": [
+        "nav_ui"
+      ]
+    },
     "cloud-inbox": {
       "configs_ui": [
         "nav_ui"
@@ -2621,8 +2626,8 @@
           ],
           [
             "id",
-            "secrets",
-            "money"
+            "pay",
+            "secrets"
           ],
           [
             "text",
@@ -2687,7 +2692,8 @@
           "health": "pers",
           "experiences": "prof",
           "socials": "lnktree",
-          "proj": "lnktree"
+          "proj": "lnktree",
+          "money": "pay"
         },
         "pages": {
           "lnktree/lt-professional": "prof/prof-linkedin",
@@ -2794,7 +2800,10 @@
           "buro/autocomplete": "id/autocomplete",
           "buro/wallet": "id/wallet",
           "buro/account": "id/account",
-          "buro/paycards": "money/paycards",
+          "buro/paycards": "pay/paycards",
+          "money/paycards": "pay/paycards",
+          "id/acct-cards": "pay/paycards",
+          "pay/acct-cards": "pay/paycards",
           "buro/logins": "secrets/logins",
           "buro/totp": "secrets/totp",
           "buro/passkeys": "secrets/passkeys",
@@ -2845,8 +2854,8 @@
           "ui_page": "ids"
         },
         "vault/cards": {
-          "me": "id/acct-cards",
-          "mode": "native",
+          "me": "pay/paycards",
+          "mode": "native_merged",
           "ui_section": "personal",
           "ui_page": "cards"
         },
@@ -3199,12 +3208,12 @@
                 "folder": "ID"
               },
               {
-                "section": "secrets",
-                "folder": "Shared"
+                "section": "pay",
+                "folder": "Pay|Money"
               },
               {
-                "section": "money",
-                "folder": "Money"
+                "section": "secrets",
+                "folder": "Secrets|Shared"
               }
             ]
           },
@@ -3309,8 +3318,8 @@
           "buro",
           "llc",
           "id",
+          "pay",
           "secrets",
-          "money",
           "declarative",
           "profile",
           "configs"
