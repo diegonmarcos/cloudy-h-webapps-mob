@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-calc.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "a293ef9b",
-  "date": "2027-01-01T13:38:20Z",
+  "sha": "427ffc84",
+  "date": "2027-01-01T22:18:59Z",
   "page": "/cloud-web/apps/cloud-calc/"
 }

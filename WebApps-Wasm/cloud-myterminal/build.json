@@ -4,7 +4,7 @@
   "framework": "kotlin-wasm",
   "asset": "cloud-myterminal.wasm.zip",
   "release": "diegonmarcos/cloudy-u-android@latest",
-  "sha": "f055ef88",
-  "date": "2027-01-01T15:56:47Z",
+  "sha": "c553ac20",
+  "date": "2027-01-01T21:26:39Z",
   "page": "/cloud-web/apps/cloud-myterminal/"
 }
